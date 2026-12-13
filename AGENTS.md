@@ -26,7 +26,7 @@ Record the reasoning, not just the outcome. "Kept 1.0.0 rather than 1.0" is far 
 - **Feature branches** (`feature/<name>`): used when implementing a new feature. Branch off `develop`, integrate back into `develop` (rebase or merge per feature), then delete.
 - **Release branches** (`release/x.y.z`): branch off `develop` when preparing a release ("Release branches method"). Version bumps and release-only fixes happen here. When done: tag the release, merge into `main`, merge back into `develop`, then delete the branch.
 
-Sapientia's version numbering restarts at `1.0.0` — the inherited Foqos `2.x`/`3.x` numbering does not carry over. Current version is **1.1.1**, shipped to TestFlight; no release branch is in progress.
+Sapientia's version numbering restarts at `1.0.0` — the inherited Foqos `2.x`/`3.x` numbering does not carry over. Current version is **1.2.0** (the prayer-book redesign), shipped to TestFlight from `release/1.2.0`.
 
 ## App Store Connect status on session start
 

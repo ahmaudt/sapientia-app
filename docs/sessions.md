@@ -2,6 +2,37 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-13 — The prayer-book redesign, released as 1.2.0
+
+**Shipped** — `feature/prayer-book-redesign` (`4d66994`) squashed to `develop` as `56aee28`;
+`release/1.2.0` bumps the version and uploaded 1.2.0 (2) to TestFlight (delivery
+`a7017c6b-3184-416e-bc12-20fdebc660d8`).
+
+- The design is the "Sapientia redesign" Claude Design canvas (97 boards, every screen), drawn
+  from the St. Bede Guild Reader: vellum by day, Compline by night, rubric red for labels and the
+  marks of the office, steel for actions, gold as ornament only.
+- EB Garamond (static instances cut from the OFL variable font) and Cinzel replace Barlow.
+  `garamondScale` (1.1) keeps the Barlow-tuned call-site sizes reading at the same size.
+- Old token names survive as roles (`accent` steel fill, `accent700` action type, `accent900`
+  the rite ground), so most screens changed by palette alone. The office reader moved off the rite
+  ground onto the reading ground, like the St. Bede reader; prayer, scan and durations stay dark.
+- `ActionButton`, `RoundedButton` and `SectionTitle` now draw the theme's styles, and the root
+  view sets Garamond and steel as the default font and tint, so fields and system controls follow.
+
+**Decided**
+
+- Labels are tracked capitals; actions are sentence case. Mixed-case kickers need an explicit
+  `.textCase(.uppercase)` — `sapientiaKicker()` only tracks.
+- The white band under the status bar was the window, not the scroll edge: the ground is now set
+  behind the root view.
+
+**Open**
+
+- `make testflight`'s export failed with "Copy failed" because Homebrew's rsync 3.x shadows
+  Apple's. The `export` recipe now puts `/usr/bin` first.
+- External Beta App Review still has to be submitted by hand in App Store Connect.
+- Morning and Evening Prayer are next.
+
 ## 2026-09-24 — Collect reminders that keep the saints (spec, verified)
 
 **Shipped** — squash-merged to `develop` as `611cec4` (from `spec/collect-reminders-saints`, 7
