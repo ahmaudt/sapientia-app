@@ -40,7 +40,7 @@ struct BlockedProfileAppSelector: View {
     } else if shouldShowWarning {
       Text("Selected categories expand to individual apps. Apple's 50-app limit applies.")
         .font(.sapientiaBody(13))
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .foregroundColor(SapientiaTheme.muted)
         .padding(.top, 4)
     }
   }

@@ -81,7 +81,7 @@ struct SchedulePicker: View {
             .foregroundColor(SapientiaTheme.text)
           Text("The rule begins and ends without you.")
             .font(.sapientiaBody(13))
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .foregroundColor(SapientiaTheme.muted)
         }
 
         BlueprintFormSection(title: "Days") { daysStrip }
@@ -183,8 +183,8 @@ struct SchedulePicker: View {
       .frame(maxWidth: .infinity)
 
       Text(":")
-        .font(.headline)
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .font(.sapientiaBodyMedium(17))
+        .foregroundColor(SapientiaTheme.muted)
 
       Picker("Minute", selection: minute) {
         ForEach(minutes, id: \.self) { m in
@@ -203,7 +203,7 @@ struct SchedulePicker: View {
       .pickerStyle(.wheel)
       .frame(maxWidth: .infinity)
     }
-    .font(.title3)
+    .font(.sapientiaHeading(20))
   }
 
   private func loadFromBinding() {

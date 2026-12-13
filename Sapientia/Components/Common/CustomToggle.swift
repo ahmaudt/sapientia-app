@@ -20,7 +20,7 @@ struct CustomToggle: View {
             .foregroundColor(SapientiaTheme.text)
           Text(description)
             .font(.sapientiaBody(13))
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .foregroundColor(SapientiaTheme.muted)
             .fixedSize(horizontal: false, vertical: true)
           if isDisabled, let errorMessage {
             Text(errorMessage)

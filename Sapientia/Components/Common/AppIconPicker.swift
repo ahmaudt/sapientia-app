@@ -32,7 +32,7 @@ struct AppIconPicker: View {
                 }
 
               Text(icon.displayName)
-                .font(.caption)
+                .font(.sapientiaBody(13))
                 .foregroundColor(SapientiaTheme.text)
                 .lineLimit(1)
             }
@@ -49,8 +49,8 @@ struct AppIconPicker: View {
 
       if !UIApplication.shared.supportsAlternateIcons {
         Text("Alternate app icons are not available on this device.")
-          .font(.caption)
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .font(.sapientiaBody(13))
+          .foregroundColor(SapientiaTheme.muted)
       }
     }
     .alert("Unable to Change App Icon", isPresented: $showError) {

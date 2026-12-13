@@ -27,13 +27,13 @@ struct PauseDurationView: View {
       // Header
       VStack(alignment: .leading, spacing: 12) {
         Text(title)
-          .font(.title2).bold()
+          .font(.sapientiaHeading(24))
 
         Text(
           description ?? "Select how long you want to allow access when pausing \(profileName)."
         )
         .font(.callout)
-        .foregroundColor(.secondary)
+        .foregroundColor(SapientiaTheme.muted)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.top, 16)
@@ -59,13 +59,13 @@ struct PauseDurationView: View {
   private var timeDisplay: some View {
     VStack(spacing: 8) {
       Text(formattedDuration)
-        .font(.system(size: 56, weight: .bold, design: .rounded))
+        .font(.sapientiaHeading(56))
         .contentTransition(.numericText())
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: durationMinutes)
 
       Text("access duration")
-        .font(.subheadline)
-        .foregroundColor(.secondary)
+        .font(.sapientiaBody(15))
+        .foregroundColor(SapientiaTheme.muted)
     }
     .frame(maxWidth: .infinity)
     .padding(.vertical, 16)
@@ -106,12 +106,12 @@ struct PauseDurationView: View {
           // Min/Max labels
           HStack {
             Text("5m")
-              .font(.caption2)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(12))
+              .foregroundColor(SapientiaTheme.muted)
             Spacer()
             Text("1h")
-              .font(.caption2)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(12))
+              .foregroundColor(SapientiaTheme.muted)
           }
         }
 

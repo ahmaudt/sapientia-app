@@ -9,15 +9,15 @@ struct IntroStep {
 final class IntroViewModel: ObservableObject {
   static let steps: [IntroStep] = [
     IntroStep(
-      number: "01",
+      number: "I",
       title: "Choose what to set aside",
       detail: "Apps, categories and websites, held by Screen Time."),
     IntroStep(
-      number: "02",
+      number: "II",
       title: "Pair a tag or a code",
       detail: "The session opens and closes by touch, not by will."),
     IntroStep(
-      number: "03",
+      number: "III",
       title: "Meet the hour with a prayer",
       detail: "Every blocked app answers with the Collect or the Prayer of St. Benedict."),
   ]
@@ -38,8 +38,8 @@ final class IntroViewModel: ObservableObject {
   }
 }
 
-/// Screen 01 — dark accent-900 onboarding: cross mark, display title,
-/// three numbered steps, Begin.
+/// The first screen: the mark and wordmark in rubric on vellum, the Prayer of
+/// St. Benedict's opening, three steps numbered in rubric roman, Begin.
 struct SapientiaIntroView: View {
   @StateObject private var model: IntroViewModel
 
@@ -61,7 +61,7 @@ struct SapientiaIntroView: View {
       }
       .scrollBounceBehavior(.basedOnSize)
     }
-    .background(SapientiaTheme.accent900.ignoresSafeArea())
+    .background(SapientiaTheme.background.ignoresSafeArea())
   }
 
   private var content: some View {
@@ -69,19 +69,20 @@ struct SapientiaIntroView: View {
       VStack(alignment: .leading, spacing: 0) {
         crossMark
         Text("Sapientia")
-          .font(.sapientiaHeading(56))
-          .kerning(1.1)
+          .font(.sapientiaCapital(34))
+          .kerning(6.8)
           .textCase(.uppercase)
-          .foregroundColor(SapientiaTheme.paper)
+          .foregroundColor(SapientiaTheme.rubric)
+          .accessibilityAddTraits(.isHeader)
           // The wordmark shrinks rather than breaking across lines at
           // large Dynamic Type sizes.
           .lineLimit(1)
           .minimumScaleFactor(0.5)
           .padding(.top, SapientiaTheme.space8)
         Text("Wisdom to perceive thee, diligence to seek thee, patience to wait for thee.")
-          .font(.sapientiaBody(17))
+          .font(.sapientiaItalic(18))
           .lineSpacing(4)
-          .foregroundColor(SapientiaTheme.onDark(0.72))
+          .foregroundColor(SapientiaTheme.secondaryText)
           .frame(maxWidth: 280, alignment: .leading)
           .padding(.top, SapientiaTheme.space4)
       }
@@ -90,27 +91,27 @@ struct SapientiaIntroView: View {
 
       VStack(alignment: .leading, spacing: 0) {
         Rectangle()
-          .fill(SapientiaTheme.onDark(0.16))
+          .fill(SapientiaTheme.divider)
           .frame(height: 1)
 
         ForEach(Array(IntroViewModel.steps.enumerated()), id: \.element.number) {
           index, step in
           HStack(alignment: .top, spacing: SapientiaTheme.space4) {
             Text(step.number)
-              .font(.sapientiaHeading(15))
-              .foregroundColor(SapientiaTheme.onDark(0.5))
+              .font(.sapientiaBody(17))
+              .foregroundColor(SapientiaTheme.rubric)
               // minWidth, not a fixed width: the numeral must not clip
               // when Dynamic Type scales it past the 20pt column.
               .fixedSize()
               .frame(minWidth: 20, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
               Text(step.title)
-                .font(.sapientiaHeading(20))
-                .foregroundColor(SapientiaTheme.paper)
+                .font(.sapientiaHeading(19))
+                .foregroundColor(SapientiaTheme.text)
               Text(step.detail)
                 .font(.sapientiaBody(14))
                 .lineSpacing(3)
-                .foregroundColor(SapientiaTheme.onDark(0.6))
+                .foregroundColor(SapientiaTheme.muted)
             }
             // Wrap to as many lines as the detail needs; never truncate.
             .fixedSize(horizontal: false, vertical: true)
@@ -118,7 +119,7 @@ struct SapientiaIntroView: View {
           .padding(.vertical, SapientiaTheme.space4)
           if index < IntroViewModel.steps.count - 1 {
             Rectangle()
-              .fill(SapientiaTheme.onDark(0.12))
+              .fill(SapientiaTheme.divider)
               .frame(height: 1)
           }
         }
@@ -133,8 +134,8 @@ struct SapientiaIntroView: View {
           model.alreadyHaveTag()
         } label: {
           Text("I already have a tag")
-            .font(.sapientiaBody(14))
-            .foregroundColor(SapientiaTheme.onDark(0.6))
+            .font(.sapientiaBody(15))
+            .foregroundColor(SapientiaTheme.accent700)
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
@@ -148,8 +149,8 @@ struct SapientiaIntroView: View {
   }
 
   private var crossMark: some View {
-    SapientiaMark.steel(showLetters: false)
-      .frame(width: 48, height: 48)
+    SapientiaMark.rubric()
+      .frame(width: 40, height: 40)
   }
 }
 

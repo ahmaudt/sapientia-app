@@ -239,10 +239,10 @@ struct GuidedBlockedProfileCreationView: View {
       progressBar
 
       Text("Step \(currentStepIndex + 1) of \(steps.count)")
-        .font(.sapientiaHeading(13))
-        .kerning(1.0)
+        .font(.sapientiaLabel(12))
+        .kerning(1.9)
         .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .foregroundColor(SapientiaTheme.muted)
         .contentTransition(.numericText())
         .animation(.easeInOut(duration: 0.16), value: currentStepIndex)
 
@@ -482,14 +482,14 @@ private struct GuidedProfileReviewContent: View {
   private func reviewRow(title: String, value: String) -> some View {
     HStack(alignment: .firstTextBaseline, spacing: 16) {
       Text(title)
-        .font(.body)
+        .font(.sapientiaBody(17))
         .fontWeight(.medium)
         .foregroundColor(SapientiaTheme.text)
         .frame(width: 118, alignment: .leading)
 
       Text(value)
-        .font(.body)
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .font(.sapientiaBody(17))
+        .foregroundColor(SapientiaTheme.muted)
         .multilineTextAlignment(.trailing)
         .lineLimit(2)
         .minimumScaleFactor(0.85)

@@ -378,7 +378,7 @@ struct ProfileInsightsView: View {
             HStack(spacing: 4) {
               Image(systemName: filterMenuIcon)
               Text(filterMenuTitle)
-                .font(.subheadline.weight(.medium))
+                .font(.sapientiaBodyMedium(15))
             }
             .foregroundStyle(.primary)
           }

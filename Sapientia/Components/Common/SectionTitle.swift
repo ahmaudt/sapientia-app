@@ -19,9 +19,8 @@ struct SectionTitle: View {
   var body: some View {
     HStack {
       Text(title)
-        .font(.headline)
-        .fontWeight(.medium)
-        .foregroundColor(.secondary)
+        .sapientiaKicker(color: SapientiaTheme.muted)
+        .textCase(.uppercase)
 
       Spacer()
 

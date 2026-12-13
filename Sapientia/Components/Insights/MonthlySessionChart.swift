@@ -106,8 +106,8 @@ struct MonthlySessionChart: View {
             .cornerRadius(2)
 
           Text(label)
-            .font(.caption2)
-            .foregroundColor(.secondary)
+            .font(.sapientiaBody(12))
+            .foregroundColor(SapientiaTheme.muted)
         }
       }
     }
@@ -206,21 +206,21 @@ struct MonthlySessionChart: View {
         HStack {
           VStack(alignment: .leading, spacing: 2) {
             Text(DateFormatters.formatSelectedDayHeader(selectedDay.date))
-              .font(.caption)
+              .font(.sapientiaBody(13))
               .fontWeight(.semibold)
-              .foregroundStyle(.secondary)
+              .foregroundStyle(SapientiaTheme.muted)
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
               Text(DateFormatters.formatDurationHoursMinutes(selectedDay.totalSessionTime))
-                .font(.system(size: 40, weight: .bold, design: .rounded))
+                .font(.sapientiaHeading(40))
                 .fontWeight(.bold)
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText())
 
               Text("total")
-                .font(.title3)
+                .font(.sapientiaHeading(20))
                 .fontWeight(.semibold)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SapientiaTheme.muted)
             }
 
           }
@@ -231,8 +231,8 @@ struct MonthlySessionChart: View {
             clearSelection()
           } label: {
             Image(systemName: "arrow.counterclockwise")
-              .font(.title3)
-              .foregroundStyle(.secondary)
+              .font(.sapientiaHeading(20))
+              .foregroundStyle(SapientiaTheme.muted)
           }
           .buttonStyle(.plain)
           .padding(.trailing, 8)
@@ -241,12 +241,12 @@ struct MonthlySessionChart: View {
       } else {
         VStack(alignment: .leading, spacing: 2) {
           Text("Avg Focus Session")
-            .font(.caption)
+            .font(.sapientiaBody(13))
             .fontWeight(.semibold)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(SapientiaTheme.muted)
 
           Text(DateFormatters.formatDurationHoursMinutes(monthlySummary.averageSessionDuration))
-            .font(.system(size: 40, weight: .bold, design: .rounded))
+            .font(.sapientiaHeading(40))
             .fontWeight(.bold)
             .foregroundStyle(.primary)
             .contentTransition(.numericText())

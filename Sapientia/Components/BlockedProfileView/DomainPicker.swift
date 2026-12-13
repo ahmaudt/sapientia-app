@@ -73,7 +73,7 @@ struct DomainPicker: View {
       if domains.isEmpty {
         Text("No websites yet")
           .font(.sapientiaBody(15))
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
           .padding(.vertical, SapientiaTheme.space4)
       } else {
         ForEach(domains, id: \.self) { domain in

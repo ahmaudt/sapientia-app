@@ -60,6 +60,12 @@ struct sapientiaApp: App {
   var body: some Scene {
     WindowGroup {
       HomeView()
+        // The ground runs under the status bar; without this the window shows white there.
+        .background(SapientiaTheme.background.ignoresSafeArea())
+        // Anything not given a face of its own (fields, pickers, system
+        // controls' labels) reads in Garamond with steel controls.
+        .font(.sapientiaBody(17))
+        .tint(SapientiaTheme.accent700)
         .onOpenURL { url in
           handleUniversalLink(url)
         }

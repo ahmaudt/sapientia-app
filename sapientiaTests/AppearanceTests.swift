@@ -5,8 +5,8 @@ import XCTest
 @testable import sapientia
 
 /// Covers the light/dark refresh: the `AppearanceSetting` mapping and the
-/// appearance-aware theme tokens (the paper/ink swap), plus the fixed tokens
-/// that keep the rite steel in either mode.
+/// appearance-aware theme tokens (vellum and Compline), plus the fixed tokens
+/// that keep the rite dark in either mode.
 final class AppearanceTests: XCTestCase {
 
   private func rgba(
@@ -64,54 +64,59 @@ final class AppearanceTests: XCTestCase {
     XCTAssertNil(AppearanceSetting(rawValue: "nonsense"))
   }
 
-  // MARK: - Appearance-aware tokens (the two grounds swap)
+  // MARK: - Appearance-aware tokens (vellum by day, Compline by night)
 
   func testBackgroundSwapsGrounds() {
-    assertHex(SapientiaTheme.background, .light, 0xF2F2F3, "background light")
-    assertHex(SapientiaTheme.background, .dark, 0x1D1F20, "background dark")
+    assertHex(SapientiaTheme.background, .light, 0xFAF7F0, "background light")
+    assertHex(SapientiaTheme.background, .dark, 0x12161A, "background dark")
   }
 
   func testTextSwapsGrounds() {
-    assertHex(SapientiaTheme.text, .light, 0x1D1F20, "text light")
-    assertHex(SapientiaTheme.text, .dark, 0xF2F2F3, "text dark")
+    assertHex(SapientiaTheme.text, .light, 0x1E1B16, "text light")
+    assertHex(SapientiaTheme.text, .dark, 0xECE7DC, "text dark")
   }
 
-  func testDividerReversesWithGround() {
-    assertHex(SapientiaTheme.divider, .light, 0x1D1F20, "divider light", alpha: 0.16)
-    assertHex(SapientiaTheme.divider, .dark, 0xF2F2F3, "divider dark", alpha: 0.18)
+  func testDividerFollowsGround() {
+    assertHex(SapientiaTheme.divider, .light, 0xDED6C6, "divider light")
+    assertHex(SapientiaTheme.divider, .dark, 0x2A3139, "divider dark")
   }
 
-  func testAccentTypeDeepOnPaperLightOnInk() {
-    assertHex(SapientiaTheme.accent700, .light, 0x416180, "accent700 light")
-    assertHex(SapientiaTheme.accent700, .dark, 0xB5D9FD, "accent700 dark")
+  func testRubricLightensForCompline() {
+    assertHex(SapientiaTheme.rubric, .light, 0xA3271C, "rubric light")
+    assertHex(SapientiaTheme.rubric, .dark, 0xEC8A7D, "rubric dark")
   }
 
-  func testAccentPressedStepsPastBasePerMode() {
-    assertHex(SapientiaTheme.accentPressed, .light, 0x597EA3, "accentPressed light")
-    assertHex(SapientiaTheme.accentPressed, .dark, 0x94BCE3, "accentPressed dark")
+  func testAccentTypeDeepOnVellumPaleOnCompline() {
+    assertHex(SapientiaTheme.accent700, .light, 0x2C4F6E, "accent700 light")
+    assertHex(SapientiaTheme.accent700, .dark, 0x9CC4E0, "accent700 dark")
+  }
+
+  func testAccentPressedPerMode() {
+    assertHex(SapientiaTheme.accentPressed, .light, 0x23405A, "accentPressed light")
+    assertHex(SapientiaTheme.accentPressed, .dark, 0x3A6386, "accentPressed dark")
   }
 
   // MARK: - Fixed tokens (the rite reads the same in both modes)
 
   func testAccentFillHoldsInBothModes() {
-    assertHex(SapientiaTheme.accent, .light, 0x5980A6, "accent light")
-    assertHex(SapientiaTheme.accent, .dark, 0x5980A6, "accent dark")
+    assertHex(SapientiaTheme.accent, .light, 0x2C4F6E, "accent light")
+    assertHex(SapientiaTheme.accent, .dark, 0x2C4F6E, "accent dark")
   }
 
-  func testSteelFieldHoldsInBothModes() {
-    assertHex(SapientiaTheme.accent900, .light, 0x1D2D3D, "steel light")
-    assertHex(SapientiaTheme.accent900, .dark, 0x1D2D3D, "steel dark")
+  func testRiteGroundHoldsInBothModes() {
+    assertHex(SapientiaTheme.accent900, .light, 0x14181C, "rite light")
+    assertHex(SapientiaTheme.accent900, .dark, 0x14181C, "rite dark")
   }
 
-  func testOnDarkIsPaperInBothModes() {
-    assertHex(SapientiaTheme.onDark(), .light, 0xF2F2F3, "onDark light")
-    assertHex(SapientiaTheme.onDark(), .dark, 0xF2F2F3, "onDark dark")
+  func testOnDarkIsRiteInkInBothModes() {
+    assertHex(SapientiaTheme.onDark(), .light, 0xECE7DC, "onDark light")
+    assertHex(SapientiaTheme.onDark(), .dark, 0xECE7DC, "onDark dark")
   }
 
   func testPaperAndInkAreFixed() {
-    assertHex(SapientiaTheme.paper, .light, 0xF2F2F3, "paper light")
-    assertHex(SapientiaTheme.paper, .dark, 0xF2F2F3, "paper dark")
-    assertHex(SapientiaTheme.ink, .light, 0x1D1F20, "ink light")
-    assertHex(SapientiaTheme.ink, .dark, 0x1D1F20, "ink dark")
+    assertHex(SapientiaTheme.paper, .light, 0xFAF7F0, "paper light")
+    assertHex(SapientiaTheme.paper, .dark, 0xFAF7F0, "paper dark")
+    assertHex(SapientiaTheme.ink, .light, 0x1E1B16, "ink light")
+    assertHex(SapientiaTheme.ink, .dark, 0x1E1B16, "ink dark")
   }
 }

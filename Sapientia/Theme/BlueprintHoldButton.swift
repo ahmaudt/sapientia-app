@@ -14,16 +14,18 @@ struct BlueprintHoldButton: View {
 
   @State private var progress: CGFloat = 0
 
-  private var borderColor: Color { onDark ? SapientiaTheme.paper : SapientiaTheme.accent }
-  private var baseInk: Color { onDark ? SapientiaTheme.paper : SapientiaTheme.accent }
-  private var filledInk: Color { onDark ? SapientiaTheme.accent900 : SapientiaTheme.paper }
+  private var borderColor: Color {
+    onDark ? SapientiaTheme.riteInk.opacity(0.45) : SapientiaTheme.border
+  }
+  private var baseInk: Color { onDark ? SapientiaTheme.riteInk : SapientiaTheme.text }
+  private var filledInk: Color { onDark ? SapientiaTheme.ink : SapientiaTheme.paper }
 
   var body: some View {
     GeometryReader { geo in
       let w = geo.size.width
       ZStack(alignment: .leading) {
         Rectangle()
-          .fill(SapientiaTheme.accent)
+          .fill(onDark ? SapientiaTheme.riteInk : SapientiaTheme.accent)
           .frame(width: w * progress)
 
         label(color: baseInk).frame(width: w)
@@ -38,9 +40,11 @@ struct BlueprintHoldButton: View {
           )
       }
       .frame(width: w, height: geo.size.height)
-      .border(borderColor, width: 1)
+      .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+      .overlay(
+        RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(borderColor, lineWidth: 1))
     }
-    .frame(height: 56)
+    .frame(height: 52)
     .contentShape(Rectangle())
     .onLongPressGesture(
       minimumDuration: holdDuration,
@@ -62,9 +66,7 @@ struct BlueprintHoldButton: View {
 
   private func label(color: Color) -> some View {
     Text(title)
-      .font(.sapientiaHeading(18))
-      .kerning(1.0)
-      .textCase(.uppercase)
+      .font(.sapientiaBody(17))
       .foregroundColor(color)
       .frame(maxWidth: .infinity)
   }

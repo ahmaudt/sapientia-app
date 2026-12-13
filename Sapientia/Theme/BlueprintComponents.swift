@@ -1,119 +1,85 @@
 import SwiftUI
 
-// Blueprint-style components: squared corners, hairline borders,
-// registration marks. Mirrors .blueprint/.corner/.btn/.seg in the
-// design system's styles.css.
+// Shared components in the prayer-book style: hairlines rather than boxes, a
+// tinted panel with a 2pt bar for anything that needs setting apart, sentence-case
+// Garamond on buttons, and tracked capitals only for labels. The "Blueprint" names
+// are kept from the previous design system so call sites need not change.
 
-// MARK: - Registration corner marks
+// MARK: - Card
 
-/// A small cross ("registration mark") drawn at each corner of a blueprint
-/// element, offset outward by 6pt, matching `.blueprint > .corner`.
-struct BlueprintCornerMarks: View {
-  var color: Color = SapientiaTheme.text.opacity(0.55)
-
-  var body: some View {
-    GeometryReader { geo in
-      let positions: [CGPoint] = [
-        CGPoint(x: 0, y: 0),
-        CGPoint(x: geo.size.width, y: 0),
-        CGPoint(x: 0, y: geo.size.height),
-        CGPoint(x: geo.size.width, y: geo.size.height),
-      ]
-      ForEach(0..<4, id: \.self) { index in
-        CrossMark()
-          .stroke(color, lineWidth: 1)
-          .frame(width: 11, height: 11)
-          .position(positions[index])
-      }
-    }
-    .allowsHitTesting(false)
-  }
-}
-
-private struct CrossMark: Shape {
-  func path(in rect: CGRect) -> Path {
-    var path = Path()
-    path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-    path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-    path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-    path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-    return path
-  }
-}
-
-// MARK: - Blueprint card
-
-/// Hairline-bordered, squared card with registration marks at its corners.
+/// A quiet panel: the tinted row ground with a 2pt bar on its leading edge,
+/// the way the canvas sets apart the collect, a notice or a held session.
 struct BlueprintCard<Content: View>: View {
   var padding: CGFloat = SapientiaTheme.space4
-  var markColor: Color = SapientiaTheme.text.opacity(0.55)
-  var borderColor: Color = SapientiaTheme.divider
+  var bar: Color = SapientiaTheme.gold
   @ViewBuilder var content: () -> Content
 
   var body: some View {
-    content()
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(padding)
-      .border(borderColor, width: 1)
-      .overlay(BlueprintCornerMarks(color: markColor))
+    HStack(alignment: .top, spacing: 0) {
+      Rectangle().fill(bar).frame(width: 2)
+      content()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(padding)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+    .background(SapientiaTheme.surface)
   }
 }
 
 // MARK: - Buttons
 
-/// Solid accent, uppercase condensed type, squared, with corner marks.
+/// The steel action, or on the rite ground the light one ("Amen", "Begin").
 struct BlueprintPrimaryButtonStyle: ButtonStyle {
-  var fontSize: CGFloat = 20
-  /// Registration-mark colour. Defaults to the light-ground ink; on the
-  /// accent-900 rite screens that resolves to near-black and the marks vanish,
-  /// so those pass `.onDark`.
-  var markColor: Color = SapientiaTheme.text.opacity(0.55)
+  var fontSize: CGFloat = 17
+  var fill: Color = SapientiaTheme.accent
+  var pressedFill: Color = SapientiaTheme.accentPressed
+  var ink: Color = SapientiaTheme.paper
 
-  /// The variant for accent-900 grounds.
+  /// The variant for the rite ground.
   static var onDark: BlueprintPrimaryButtonStyle {
-    BlueprintPrimaryButtonStyle(markColor: SapientiaTheme.paper.opacity(0.55))
+    BlueprintPrimaryButtonStyle(
+      fill: SapientiaTheme.riteActionFill,
+      pressedFill: SapientiaTheme.riteActionFill.opacity(0.85),
+      ink: SapientiaTheme.riteActionInk)
   }
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .font(.sapientiaHeading(fontSize))
-      .kerning(fontSize * 0.06)
-      .textCase(.uppercase)
-      .foregroundColor(SapientiaTheme.paper)
-      .frame(maxWidth: .infinity)
-      .padding(SapientiaTheme.space4)
-      .background(
-        configuration.isPressed ? SapientiaTheme.accentPressed : SapientiaTheme.accent
-      )
-      .border(SapientiaTheme.accent, width: 1)
-      .overlay(BlueprintCornerMarks(color: markColor))
+      .font(.sapientiaBody(fontSize))
+      .kerning(0.4)
+      .foregroundColor(ink)
+      .frame(maxWidth: .infinity, minHeight: 52)
+      .padding(.horizontal, SapientiaTheme.space4)
+      .background(configuration.isPressed ? pressedFill : fill)
+      .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+      .contentShape(Rectangle())
   }
 }
 
-/// Hairline-bordered transparent button.
+/// An outlined secondary action.
 struct BlueprintSecondaryButtonStyle: ButtonStyle {
-  var fontSize: CGFloat = 14
+  var fontSize: CGFloat = 15
   var foreground: Color = SapientiaTheme.text
-  var borderColor: Color = SapientiaTheme.divider
+  var borderColor: Color = SapientiaTheme.border
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .font(.sapientiaHeading(fontSize))
-      .kerning(fontSize * 0.06)
+      .font(.sapientiaBody(fontSize))
       .foregroundColor(foreground)
       .padding(.vertical, SapientiaTheme.space2)
-      .padding(.horizontal, SapientiaTheme.space3 * 1.2)
-      .background(
-        configuration.isPressed ? SapientiaTheme.text.opacity(0.07) : Color.clear
+      .padding(.horizontal, SapientiaTheme.space4)
+      .frame(minHeight: 36)
+      .background(configuration.isPressed ? SapientiaTheme.surface : Color.clear)
+      .overlay(
+        RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(borderColor, lineWidth: 1)
       )
-      .border(borderColor, width: 1)
+      .contentShape(Rectangle())
   }
 }
 
 // MARK: - Segmented picker
 
-/// Squared segmented control matching `.seg`/`.seg-opt`: selected segment
-/// fills with accent, options divided by hairlines.
+/// Segments divided by hairlines; the chosen one fills with steel.
 struct SapientiaSegmentedPicker<Option: Hashable>: View {
   let options: [Option]
   let label: (Option) -> String
@@ -129,47 +95,48 @@ struct SapientiaSegmentedPicker<Option: Hashable>: View {
           if !disabled { selection = option }
         } label: {
           Text(label(option))
-            .font(.sapientiaHeading(16))
-            .textCase(.uppercase)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 7)
+            .font(.sapientiaBody(15))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: 40)
             .foregroundColor(
               selected
                 ? SapientiaTheme.paper
-                : SapientiaTheme.text.opacity(disabled ? 0.35 : 1)
+                : (disabled ? SapientiaTheme.muted.opacity(0.6) : SapientiaTheme.secondaryText)
             )
             .background(selected ? SapientiaTheme.accent : Color.clear)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
         if index < options.count - 1 {
           Rectangle()
-            .fill(SapientiaTheme.divider)
+            .fill(SapientiaTheme.border)
             .frame(width: 1)
         }
       }
     }
     .fixedSize(horizontal: false, vertical: true)
-    .border(SapientiaTheme.divider, width: 1)
+    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+    .overlay(
+      RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(
+        SapientiaTheme.border, lineWidth: 1))
   }
 }
 
 // MARK: - Toggle
 
-/// Squared 44×26 toggle matching the mockup's switch rows.
+/// A 50x30 switch: steel when on, an outlined hairline track when off.
 struct BlueprintToggleStyle: ToggleStyle {
-  /// Off-state colours. The defaults are the light-ground ones; the accent-900
-  /// rite screens override them, since `surface` and `background` there render
-  /// as a pale blob against the steel field.
-  var offTrack: Color = SapientiaTheme.surface
-  var offBorder: Color = SapientiaTheme.divider
-  var offKnob: Color = SapientiaTheme.background
+  var offTrack: Color = SapientiaTheme.divider
+  var offBorder: Color = SapientiaTheme.border
+  var offKnob: Color = Color(hex: "#FFFDF8")
 
-  /// The on-dark variant used by the rite screens.
+  /// The variant for the rite ground.
   static var onDark: BlueprintToggleStyle {
     BlueprintToggleStyle(
       offTrack: .clear,
-      offBorder: SapientiaTheme.paper.opacity(0.45),
-      offKnob: SapientiaTheme.paper.opacity(0.85))
+      offBorder: SapientiaTheme.riteInk.opacity(0.45),
+      offKnob: SapientiaTheme.riteInk.opacity(0.85))
   }
 
   func makeBody(configuration: Configuration) -> some View {
@@ -177,51 +144,53 @@ struct BlueprintToggleStyle: ToggleStyle {
       configuration.label
       Spacer()
       ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-        Rectangle()
+        Capsule()
           .fill(configuration.isOn ? SapientiaTheme.accent : offTrack)
-          .border(
-            configuration.isOn ? SapientiaTheme.accent : offBorder,
-            width: 1)
-        Rectangle()
-          .fill(configuration.isOn ? SapientiaTheme.paper : offKnob)
-          .border(
-            configuration.isOn ? Color.clear : offBorder, width: 1
-          )
-          .frame(width: 18, height: 18)
+          .overlay(Capsule().stroke(configuration.isOn ? Color.clear : offBorder, lineWidth: 1))
+        Circle()
+          .fill(configuration.isOn ? Color(hex: "#FFFDF8") : offKnob)
+          .shadow(color: .black.opacity(0.22), radius: 1, y: 1)
+          .frame(width: 24, height: 24)
           .padding(3)
       }
-      .frame(width: 44, height: 26)
+      .frame(width: 50, height: 30)
       .onTapGesture {
         withAnimation(.easeInOut(duration: 0.15)) {
           configuration.isOn.toggle()
         }
       }
     }
+    .accessibilityElement(children: .combine)
+    .accessibilityValue(configuration.isOn ? "On" : "Off")
+    .accessibilityAddTraits(.isButton)
+    .accessibilityAction { configuration.isOn.toggle() }
   }
 }
 
 // MARK: - Section header
 
-/// Uppercase section label with a hairline rule beneath, matching the
-/// mockup's h6 + border-bottom section headers.
+/// A tracked-capital label with a hairline beneath, opening a list.
 struct SectionHeaderLabel: View {
   let title: String
+  var color: Color = SapientiaTheme.accent700
 
   var body: some View {
-    VStack(alignment: .leading, spacing: SapientiaTheme.space3) {
+    VStack(alignment: .leading, spacing: SapientiaTheme.space2) {
       Text(title)
-        .sapientiaKicker()
+        .sapientiaKicker(color: color)
+        .textCase(.uppercase)
+        .accessibilityAddTraits(.isHeader)
       Rectangle()
         .fill(SapientiaTheme.divider)
         .frame(height: 1)
     }
+    .padding(.top, SapientiaTheme.space4)
   }
 }
 
 // MARK: - Radio row
 
-/// Circular radio matching `.radio .dot` (the one intentionally round
-/// element in the system).
+/// A round radio with a title and optional caption.
 struct SapientiaRadioRow: View {
   let title: String
   let subtitle: String?
@@ -230,16 +199,16 @@ struct SapientiaRadioRow: View {
 
   var body: some View {
     Button(action: action) {
-      HStack(spacing: SapientiaTheme.space3) {
+      HStack(spacing: SapientiaTheme.space4) {
         ZStack {
           Circle()
             .strokeBorder(
-              isSelected ? SapientiaTheme.accent : SapientiaTheme.divider,
+              isSelected ? SapientiaTheme.accent700 : SapientiaTheme.border,
               lineWidth: 1.5)
           if isSelected {
             Circle()
-              .fill(SapientiaTheme.accent)
-              .padding(4)
+              .fill(SapientiaTheme.accent700)
+              .padding(5)
           }
         }
         .frame(width: 20, height: 20)
@@ -250,14 +219,15 @@ struct SapientiaRadioRow: View {
           if let subtitle {
             Text(subtitle)
               .font(.sapientiaBody(13))
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
           }
         }
         Spacer()
       }
-      .padding(.vertical, SapientiaTheme.space4)
+      .padding(.vertical, SapientiaTheme.space3)
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
+    .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
   }
 }

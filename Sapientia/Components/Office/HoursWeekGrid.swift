@@ -11,8 +11,8 @@ struct HoursWeekGrid: View {
     BlueprintCard(padding: SapientiaTheme.space4) {
       VStack(alignment: .leading, spacing: 0) {
         Text("This week")
-          .font(.sapientiaHeading(12))
-          .kerning(1.2)
+          .font(.sapientiaLabel(12))
+          .kerning(1.9)
           .textCase(.uppercase)
           .foregroundColor(SapientiaTheme.accent)
 
@@ -30,8 +30,8 @@ struct HoursWeekGrid: View {
         HStack(spacing: 3) {
           ForEach(columns, id: \.self) { label in
             Text(label)
-              .font(.sapientiaHeading(11))
-              .kerning(1.1)
+              .font(.sapientiaLabel(10))
+              .kerning(1.6)
               .textCase(.uppercase)
               .foregroundColor(SapientiaTheme.text.opacity(0.45))
               .frame(maxWidth: .infinity)
@@ -42,7 +42,7 @@ struct HoursWeekGrid: View {
         Text("Rows are Terce, Sext, None. \(week.caption)")
           .font(.sapientiaBody(13))
           .lineSpacing(3)
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
           .fixedSize(horizontal: false, vertical: true)
           .padding(.top, SapientiaTheme.space3)
       }

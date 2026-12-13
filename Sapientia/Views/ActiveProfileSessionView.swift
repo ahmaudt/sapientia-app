@@ -107,7 +107,7 @@ struct ActiveProfileSessionView: View {
 
   private var header: some View {
     HStack(alignment: .center) {
-      Text(stateLabel).sapientiaKicker()
+      Text(stateLabel).sapientiaKicker(color: SapientiaTheme.rubric).textCase(.uppercase)
       Spacer()
       iconButton("chart.line.uptrend.xyaxis", "Insights") { showProfileInsights = true }
       iconButton("xmark", "Close") { dismiss() }
@@ -136,7 +136,7 @@ struct ActiveProfileSessionView: View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space2) {
       Text("\(profile.name) · \(strategyName)")
         .font(.sapientiaBody(15))
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .foregroundColor(SapientiaTheme.muted)
 
       Text(DateFormatters.formatDurationClock(displayTime))
         .font(.sapientiaHeading(58))
@@ -241,7 +241,7 @@ private struct SoftUnblockActiveGrantsCard: View {
             if overflowCount > 0 {
               Text("+\(overflowCount) more open")
                 .font(.sapientiaBody(13))
-                .foregroundColor(SapientiaTheme.text.opacity(0.55))
+                .foregroundColor(SapientiaTheme.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, SapientiaTheme.space3)
             }

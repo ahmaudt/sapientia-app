@@ -35,38 +35,39 @@ struct StrategyRow: View {
       VStack(alignment: .leading, spacing: 8) {
         HStack(alignment: .center, spacing: 8) {
           BlockingStrategyIconImage(strategy: strategy)
-            .font(.subheadline)
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .font(.sapientiaBody(15))
+            .foregroundColor(SapientiaTheme.muted)
             .frame(width: 34, height: 34)
 
           Text(strategy.name)
-            .font(.headline)
+            .font(.sapientiaBodyMedium(17))
             .foregroundStyle(
-              accessoryStyle == .selection && isSelected ? SapientiaTheme.accent : SapientiaTheme.text)
+              accessoryStyle == .selection && isSelected
+                ? SapientiaTheme.accent : SapientiaTheme.text)
 
           Spacer(minLength: 8)
 
           if accessoryStyle == .selection {
             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-              .foregroundColor(isSelected ? SapientiaTheme.accent : SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(isSelected ? SapientiaTheme.accent : SapientiaTheme.muted)
               .font(.system(size: 20))
           } else if accessoryStyle == .chevron {
             Image(systemName: "chevron.right")
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
               .font(.system(size: 14, weight: .semibold))
           }
         }
 
         Text(strategy.description)
-          .font(.subheadline)
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .font(.sapientiaBody(15))
+          .foregroundColor(SapientiaTheme.muted)
           .lineLimit(2)
 
         if !strategy.tags.isEmpty {
           HStack(spacing: 6) {
             ForEach(strategy.tags, id: \.self) { tag in
               Text(tag.title)
-                .font(.caption2)
+                .font(.sapientiaBody(12))
                 .fontWeight(tag == .beta ? .semibold : .medium)
                 .foregroundStyle(foregroundColor(for: tag))
                 .padding(.horizontal, 8)

@@ -51,14 +51,14 @@ struct AppPicker: View {
         .padding(.top, SapientiaTheme.space6)
 
         HStack {
-          Text("Chosen through Apple's own picker. Sapientia never sees which apps you named — only how many.")
-            .font(.sapientiaBody(13))
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          Text(
+            "Chosen through Apple's own picker. Sapientia never sees which apps you named — only how many."
+          )
+          .font(.sapientiaBody(13))
+          .foregroundColor(SapientiaTheme.muted)
           Spacer(minLength: SapientiaTheme.space3)
           Button("Refresh") { refreshID = UUID() }
-            .font(.sapientiaHeading(13))
-            .kerning(1.0)
-            .textCase(.uppercase)
+            .font(.sapientiaBody(15))
             .foregroundColor(SapientiaTheme.accent700)
             .buttonStyle(.plain)
         }
@@ -91,7 +91,8 @@ struct AppPicker: View {
       Button("OK") { isPresented = false }
     } message: {
       Text(
-        "You have selected more than 50 apps and sites. This can lead to issues due to Apple's hard limit of 50.")
+        "You have selected more than 50 apps and sites. This can lead to issues due to Apple's hard limit of 50."
+      )
     }
   }
 }

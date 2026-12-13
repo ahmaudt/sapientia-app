@@ -44,7 +44,7 @@ private struct HomeAlertCard: View {
 
       VStack(alignment: .leading, spacing: 4) {
         Text(alert.title)
-          .font(.headline)
+          .font(.sapientiaBodyMedium(17))
           .fontWeight(.bold)
           .foregroundStyle(.white)
           .lineLimit(2)
@@ -79,7 +79,7 @@ struct HomeAlertDetailView: View {
 
         Image(systemName: alert.iconName)
           .font(.system(size: 50, weight: .semibold))
-          .foregroundStyle(.red)
+          .foregroundStyle(SapientiaTheme.alert)
           .frame(width: 104, height: 104)
 
         VStack(spacing: 10) {
@@ -89,8 +89,8 @@ struct HomeAlertDetailView: View {
             .multilineTextAlignment(.center)
 
           Text(alert.detailMessage)
-            .font(.body)
-            .foregroundStyle(.secondary)
+            .font(.sapientiaBody(17))
+            .foregroundStyle(SapientiaTheme.muted)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -99,7 +99,7 @@ struct HomeAlertDetailView: View {
         if let disabledReason {
           Text(disabledReason)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(SapientiaTheme.muted)
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(

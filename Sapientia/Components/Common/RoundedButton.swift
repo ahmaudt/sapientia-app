@@ -31,71 +31,29 @@ struct RoundedButton: View {
     self.imageName = imageName
   }
 
+  /// A small outlined action in the prayer-book style. The colour and font
+  /// parameters are kept for source compatibility; the look is the theme's.
   var body: some View {
     Button(action: {
-      let impactFeedback = UIImpactFeedbackGenerator(style: .light)
-      impactFeedback.impactOccurred()
-
+      UIImpactFeedbackGenerator(style: .light).impactOccurred()
       action()
     }) {
       HStack(spacing: 6) {
-        if let iconName = iconName {
-          Image(systemName: iconName)
-            .font(font)
-            .fontWeight(fontWeight)
-        }
-
         if let imageName = imageName {
           Image(imageName)
             .resizable()
             .renderingMode(.original)
             .scaledToFit()
             .frame(width: 18, height: 18)
+        } else if text.isEmpty, let iconName = iconName {
+          Image(systemName: iconName)
         }
-
         if !text.isEmpty {
-          Text(text)
-            .font(font)
-            .fontWeight(fontWeight)
-            .lineLimit(1)
+          Text(text).lineLimit(1)
         }
       }
-      .foregroundColor(textColor)
-      .padding(.horizontal, 12)
-      .padding(.vertical, 8)
-      .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-      .glassButtonBackground(cornerRadius: 16)
-      .overlay(
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
-          .strokeBorder(.white.opacity(0.15))
-      )
     }
-    .buttonStyle(PlainButtonStyle())
-  }
-}
-
-extension View {
-  @ViewBuilder
-  fileprivate func glassButtonBackground(cornerRadius: CGFloat) -> some View {
-    if #available(iOS 26.0, *) {
-      self.modifier(GlassBackgroundModifier(cornerRadius: cornerRadius))
-    } else {
-      self
-        .background(
-          .ultraThinMaterial,
-          in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        )
-    }
-  }
-}
-
-@available(iOS 26.0, *)
-private struct GlassBackgroundModifier: ViewModifier {
-  let cornerRadius: CGFloat
-
-  func body(content: Content) -> some View {
-    content
-      .glassEffect(in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    .buttonStyle(BlueprintSecondaryButtonStyle())
   }
 }
 

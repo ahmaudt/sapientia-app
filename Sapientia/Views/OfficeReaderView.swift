@@ -3,9 +3,9 @@ import SwiftUI
 /// The office itself — screens 26–28 and 30.
 ///
 /// The reader owns its chrome rather than using `BlueprintStage`: the utility
-/// stages centre a title between a Cancel and a Done, while the rite's header
-/// is two uppercase kickers, the hour and the day, with nothing between them.
-/// The ground, spacing and type all still come from `SapientiaTheme`.
+/// stages centre a title between a Cancel and a Done, while the office's header
+/// is the hour in rubric and the day, with nothing between them. It is set on
+/// the reading ground, like the St. Bede reader, not on the dark rite.
 struct OfficeReaderView: View {
   let hour: LittleHour
   /// The day the office is being prayed for. Recorded against this, never
@@ -33,7 +33,7 @@ struct OfficeReaderView: View {
 
   var body: some View {
     ZStack {
-      SapientiaTheme.accent900.ignoresSafeArea()
+      SapientiaTheme.background.ignoresSafeArea()
 
       if let current, pageIndex < pages.count {
         VStack(spacing: 0) {
@@ -71,38 +71,43 @@ struct OfficeReaderView: View {
         dismiss()
       } label: {
         Image(systemName: "xmark")
-          .font(.system(size: 13, weight: .light))
-          .foregroundColor(SapientiaTheme.onDark(0.55))
+          .font(.system(size: 15, weight: .light))
+          .foregroundColor(SapientiaTheme.muted)
+          .frame(width: 44, height: 44)
+          .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityLabel("Leave the office")
 
       Text(page.headerLeading)
-        .font(.sapientiaHeading(13))
-        .kerning(2.1)
+        .font(.sapientiaLabel(12))
+        .kerning(1.9)
         .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.onDark(0.65))
-        .padding(.leading, SapientiaTheme.space3)
+        .foregroundColor(SapientiaTheme.rubric)
 
       Spacer(minLength: SapientiaTheme.space4)
 
       Text(page.headerTrailing)
-        .font(.sapientiaHeading(13))
-        .kerning(1.3)
+        .font(.sapientiaLabel(11))
+        .kerning(1.8)
         .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.onDark(0.45))
+        .foregroundColor(SapientiaTheme.muted)
         .multilineTextAlignment(.trailing)
     }
-    .padding(.horizontal, SapientiaTheme.space8)
-    .padding(.top, SapientiaTheme.space6)
-    .padding(.bottom, SapientiaTheme.space4)
+    .padding(.leading, SapientiaTheme.space6 - 12)
+    .padding(.trailing, SapientiaTheme.space8)
+    .padding(.top, SapientiaTheme.space3)
+    .padding(.bottom, SapientiaTheme.space2)
+    .overlay(alignment: .bottom) {
+      Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
+    }
   }
 
   @ViewBuilder
   private func footer(_ page: OfficeReaderPage) -> some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space4) {
       Rectangle()
-        .fill(SapientiaTheme.onDark(0.16))
+        .fill(SapientiaTheme.divider)
         .frame(height: 1)
 
       if page.isFinal {
@@ -114,15 +119,12 @@ struct OfficeReaderView: View {
         HStack(alignment: .center, spacing: SapientiaTheme.space4) {
           if let note = page.footerNote {
             Text(note)
-              .font(.sapientiaBody(14))
-              .foregroundColor(SapientiaTheme.onDark(0.55))
+              .font(.sapientiaItalic(14))
+              .foregroundColor(SapientiaTheme.muted)
           }
           Spacer(minLength: 0)
           Button(page.actionLabel) { advance() }
-            .buttonStyle(
-              BlueprintSecondaryButtonStyle(
-                foreground: SapientiaTheme.paper,
-                borderColor: SapientiaTheme.onDark(0.45)))
+            .buttonStyle(BlueprintSecondaryButtonStyle(fontSize: 16))
         }
         .padding(.horizontal, SapientiaTheme.space8)
       }
@@ -133,17 +135,13 @@ struct OfficeReaderView: View {
   private var unavailable: some View {
     VStack(spacing: SapientiaTheme.space4) {
       Text("The office is unavailable.")
-        .font(.sapientiaHeading(20))
-        .foregroundColor(SapientiaTheme.onDark())
+        .font(.sapientiaHeading(22))
+        .foregroundColor(SapientiaTheme.text)
       Text("Its texts could not be read from the app bundle.")
         .font(.sapientiaBody(15))
-        .foregroundColor(SapientiaTheme.onDark(0.62))
+        .foregroundColor(SapientiaTheme.muted)
       Button("Close") { dismiss() }
-        .buttonStyle(
-          BlueprintSecondaryButtonStyle(
-            foreground: SapientiaTheme.paper,
-            borderColor: SapientiaTheme.onDark(0.45))
-        )
+        .buttonStyle(BlueprintSecondaryButtonStyle())
         .padding(.top, SapientiaTheme.space4)
     }
     .padding(SapientiaTheme.space8)

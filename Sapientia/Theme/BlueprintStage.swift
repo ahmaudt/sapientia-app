@@ -25,13 +25,13 @@ struct BlueprintStage<Content: View, Bottom: View>: View {
     field == .dark ? SapientiaTheme.accent900 : SapientiaTheme.background
   }
   private var ink: Color {
-    field == .dark ? SapientiaTheme.paper : SapientiaTheme.text
+    field == .dark ? SapientiaTheme.riteInk : SapientiaTheme.text
   }
   private var actionColor: Color {
-    field == .dark ? SapientiaTheme.paper.opacity(0.85) : SapientiaTheme.accent700
+    field == .dark ? SapientiaTheme.riteInk.opacity(0.75) : SapientiaTheme.accent700
   }
   private var dividerColor: Color {
-    field == .dark ? SapientiaTheme.paper.opacity(0.16) : SapientiaTheme.divider
+    field == .dark ? SapientiaTheme.riteHair : SapientiaTheme.divider
   }
 
   var body: some View {
@@ -45,6 +45,7 @@ struct BlueprintStage<Content: View, Bottom: View>: View {
             .padding(.bottom, SapientiaTheme.space8)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .sapientiaScrollEdge()
       } else {
         content()
           .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -62,10 +63,11 @@ struct BlueprintStage<Content: View, Bottom: View>: View {
       headerButton(leadingLabel, leadingAction)
       Spacer()
       Text(title)
-        .font(.sapientiaHeading(13))
-        .kerning(1.6)
+        .font(.sapientiaLabel(12))
+        .kerning(1.9)
         .textCase(.uppercase)
-        .foregroundColor(ink.opacity(0.55))
+        .foregroundColor(
+          field == .dark ? SapientiaTheme.riteInk.opacity(0.62) : SapientiaTheme.muted)
       Spacer()
       // Balance the leading control; use the trailing action or a hidden twin.
       if trailingLabel != nil {
@@ -86,7 +88,8 @@ struct BlueprintStage<Content: View, Bottom: View>: View {
   private func headerButton(_ label: String?, _ action: (() -> Void)?) -> some View {
     if let label {
       Button(label) { action?() }
-        .font(.sapientiaBody(15))
+        .font(.sapientiaBody(16))
+        .frame(minHeight: 44)
         .foregroundColor(actionColor)
         .buttonStyle(.plain)
         .disabled(action == nil)

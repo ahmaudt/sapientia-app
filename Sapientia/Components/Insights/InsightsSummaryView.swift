@@ -8,18 +8,18 @@ struct InsightsSummaryRow: View {
   var body: some View {
     HStack(spacing: 12) {
       Image(systemName: icon)
-        .font(.body)
-        .foregroundStyle(.secondary)
+        .font(.sapientiaBody(17))
+        .foregroundStyle(SapientiaTheme.muted)
         .frame(width: 20)
 
       Text(label)
-        .font(.body)
-        .foregroundStyle(.secondary)
+        .font(.sapientiaBody(17))
+        .foregroundStyle(SapientiaTheme.muted)
 
       Spacer()
 
       Text(value)
-        .font(.body)
+        .font(.sapientiaBody(17))
         .fontWeight(.medium)
         .foregroundStyle(.primary)
     }

@@ -29,8 +29,8 @@ struct PrayerInterstitialView: View {
       Spacer()
 
       Text(prayer.title)
-        .font(.sapientiaHeading(13))
-        .kerning(2.0)
+        .font(.sapientiaLabel(12))
+        .kerning(1.9)
         .textCase(.uppercase)
         .foregroundColor(SapientiaTheme.accent300)
 

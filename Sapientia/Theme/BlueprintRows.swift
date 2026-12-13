@@ -1,9 +1,7 @@
 import SwiftUI
 
-// Blueprint list rows and stat grid — the "rules replace containers"
-// primitives from the conversion spec. A list is an uppercase header with a
-// rule under it and a rule under each row; a stat grid is hairline-divided
-// cells. Nothing rounded, nothing filled.
+// List rows and the stat grid: a list is a tracked-capital label with a hairline
+// under it and a hairline under each row; a stat grid is hairline-divided cells.
 
 // MARK: - List row
 
@@ -29,7 +27,7 @@ struct BlueprintListRow<Trailing: View>: View {
           if let caption {
             Text(caption)
               .font(.sapientiaBody(13))
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
           }
         }
         Spacer(minLength: SapientiaTheme.space3)
@@ -58,7 +56,7 @@ extension BlueprintListRow where Trailing == SwiftUI.EmptyView {
 /// Convenience trailing: a muted value string (right-aligned meta).
 struct BlueprintRowValue: View {
   let value: String
-  var color: Color = SapientiaTheme.text.opacity(0.55)
+  var color: Color = SapientiaTheme.muted
   var body: some View {
     Text(value)
       .font(.sapientiaBody(15))
@@ -72,9 +70,7 @@ struct BlueprintRowAction: View {
   let action: () -> Void
   var body: some View {
     Button(label, action: action)
-      .font(.sapientiaHeading(13))
-      .kerning(1.0)
-      .textCase(.uppercase)
+      .font(.sapientiaBody(15))
       .foregroundColor(SapientiaTheme.accent700)
       .buttonStyle(.plain)
   }
@@ -100,7 +96,7 @@ struct BlueprintFormSection<Content: View>: View {
         Text(footer)
           .font(.sapientiaBody(13))
           .lineSpacing(3)
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
           .padding(.top, SapientiaTheme.space3)
       }
     }
@@ -116,8 +112,8 @@ struct BlueprintStatCell: Identifiable {
   let action: (() -> Void)?
 }
 
-/// Two or three cells, 1px gutters over a divider ground, numeral in Barlow
-/// Condensed over an uppercase label. Each cell has its OWN optional tap.
+/// Two or three cells divided by hairlines: a Garamond numeral over a
+/// tracked-capital label. Each cell has its OWN optional tap.
 struct BlueprintStatGrid: View {
   let cells: [BlueprintStatCell]
   var numeralSize: CGFloat = 30
@@ -133,13 +129,13 @@ struct BlueprintStatGrid: View {
               .font(.sapientiaHeading(numeralSize))
               .foregroundColor(SapientiaTheme.text)
             Text(cell.label)
-              .font(.sapientiaHeading(12))
-              .kerning(1.0)
+              .font(.sapientiaLabel(11))
+              .kerning(1.6)
               .textCase(.uppercase)
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
           }
           .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-          .padding(.vertical, SapientiaTheme.space3)
+          .padding(.vertical, SapientiaTheme.space4)
           .padding(.horizontal, SapientiaTheme.space4)
           .background(SapientiaTheme.background)
           .contentShape(Rectangle())
@@ -149,7 +145,8 @@ struct BlueprintStatGrid: View {
       }
     }
     .background(SapientiaTheme.divider)
-    .border(SapientiaTheme.divider, width: 1)
+    .overlay(alignment: .top) { Rectangle().fill(SapientiaTheme.divider).frame(height: 1) }
+    .overlay(alignment: .bottom) { Rectangle().fill(SapientiaTheme.divider).frame(height: 1) }
     .fixedSize(horizontal: false, vertical: true)
   }
 }

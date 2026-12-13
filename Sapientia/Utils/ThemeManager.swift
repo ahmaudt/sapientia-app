@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Sapientia uses one fixed, intentional palette (the Industry design
-/// system's slate blue). The class API survives because the ShieldConfig
+/// Sapientia uses one fixed, intentional palette (the prayer-book design's
+/// steel action colour, `SapientiaTheme.accent`). The class API survives because the ShieldConfig
 /// extension reads `themeColor`; the old 19-color picker is gone. The
 /// legacy stored color-name key is intentionally ignored (never read) so
 /// upgrading users cannot crash on a stale value.
@@ -12,7 +12,7 @@ class ThemeManager: ObservableObject {
 
   // Kept for API compatibility with call sites that enumerate colors.
   static let availableColors: [(name: String, color: Color)] = [
-    (fixedColorName, Color(hex: "#5980a6"))
+    (fixedColorName, SapientiaTheme.accent)
   ]
 
   var selectedColorName: String {

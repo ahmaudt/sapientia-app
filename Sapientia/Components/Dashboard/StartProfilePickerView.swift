@@ -40,7 +40,7 @@ struct StartProfilePickerView: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack {
-        Text("Start a rule").sapientiaKicker()
+        Text("Start a rule").sapientiaKicker().textCase(.uppercase)
         Spacer()
       }
       .padding(.horizontal, 16)
@@ -53,7 +53,7 @@ struct StartProfilePickerView: View {
       if profiles.isEmpty {
         Text("Create a rule before starting a session.")
           .font(.sapientiaBody(15))
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
           .frame(maxWidth: .infinity, maxHeight: .infinity)
           .padding()
       } else {

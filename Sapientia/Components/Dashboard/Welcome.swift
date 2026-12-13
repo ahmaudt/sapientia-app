@@ -10,13 +10,13 @@ struct Welcome: View {
     BlueprintCard(padding: 0) {
       VStack(alignment: .leading, spacing: 0) {
         Text("Your first rule")
-          .font(.sapientiaHeading(12))
-          .kerning(1.2)
+          .font(.sapientiaLabel(12))
+          .kerning(1.9)
           .textCase(.uppercase)
           .foregroundColor(SapientiaTheme.accent)
 
         Text("Choose what to set aside")
-          .font(.sapientiaHeading(30))
+          .font(.sapientiaHeading(26))
           .foregroundColor(SapientiaTheme.text)
           .padding(.top, SapientiaTheme.space2)
 

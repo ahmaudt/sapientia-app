@@ -28,10 +28,10 @@ struct LabeledCodeScannerView: View {
   var body: some View {
     VStack(alignment: .leading) {
       Text(heading)
-        .font(.title2)
+        .font(.sapientiaHeading(24))
         .bold()
       Text(subtitle)
-        .font(.subheadline)
+        .font(.sapientiaBody(15))
         .foregroundColor(.gray)
         .padding(.bottom)
 
@@ -82,12 +82,12 @@ struct LabeledCodeScannerView: View {
               .font(.system(size: 30))
 
             Text("Camera Access Required")
-              .font(.headline)
+              .font(.sapientiaBodyMedium(17))
 
             Text("To scan QR codes, you need to grant camera access to Sapientia.")
-              .font(.subheadline)
+              .font(.sapientiaBody(15))
               .multilineTextAlignment(.center)
-              .foregroundColor(.secondary)
+              .foregroundColor(SapientiaTheme.muted)
               .padding(.horizontal)
 
             ActionButton(
@@ -105,13 +105,13 @@ struct LabeledCodeScannerView: View {
           .padding(.vertical, 30)
         } else {
           Text("Error: \(errorMessage ?? "Unknown error")")
-            .foregroundColor(.red)
+            .foregroundColor(SapientiaTheme.alert)
             .padding()
         }
       } else {
 
         Text("Scanner Paused or Not Available")
-          .foregroundColor(.secondary)
+          .foregroundColor(SapientiaTheme.muted)
           .padding()
       }
 

@@ -64,7 +64,7 @@ struct BlockedProfileStrategyFields: View {
           .foregroundColor(SapientiaTheme.accent700)
         Spacer()
         Image(systemName: "chevron.right")
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
       }
     }
     .disabled(disabled)
@@ -149,7 +149,8 @@ struct BlockedProfileAppsSection: View {
   var body: some View {
     BlueprintFormSection(
       title: draft.enableAllowMode ? "Set apart" : "Set aside",
-      footer: "Chosen through Apple's Screen Time picker. Sapientia never sees which apps you named."
+      footer:
+        "Chosen through Apple's Screen Time picker. Sapientia never sees which apps you named."
     ) {
       BlockedProfileAppsFields(
         draft: draft,

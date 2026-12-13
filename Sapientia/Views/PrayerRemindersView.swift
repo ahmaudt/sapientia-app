@@ -78,9 +78,7 @@ struct PrayerRemindersView: View {
           .font(.sapientiaBody(14))
           .multilineTextAlignment(.leading)
         Text("Open")
-          .font(.sapientiaHeading(13))
-          .kerning(1.0)
-          .textCase(.uppercase)
+          .font(.sapientiaBody(15))
       }
       .foregroundColor(SapientiaTheme.accent700)
       .fixedSize(horizontal: false, vertical: true)
@@ -102,7 +100,7 @@ struct PrayerRemindersView: View {
               .foregroundColor(SapientiaTheme.text)
             Text(row.caption)
               .font(.sapientiaBody(13))
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
           }
           Spacer(minLength: SapientiaTheme.space3)
 
@@ -182,9 +180,7 @@ struct PrayerRemindersView: View {
             refreshCollect()
           } label: {
             Text("Add a time")
-              .font(.sapientiaHeading(15))
-              .kerning(1.2)
-              .textCase(.uppercase)
+              .font(.sapientiaBody(15))
               .foregroundColor(SapientiaTheme.accent700)
           }
           .buttonStyle(.plain)
@@ -213,7 +209,7 @@ struct PrayerRemindersView: View {
 
         Text(PrayerRemindersModel.collectHorizonCaption)
           .font(.sapientiaBody(13))
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .foregroundColor(SapientiaTheme.muted)
           .fixedSize(horizontal: false, vertical: true)
           .padding(.top, SapientiaTheme.space3)
       }
@@ -242,7 +238,7 @@ struct PrayerRemindersView: View {
         Button(action: onRemove) {
           Image(systemName: "minus.circle")
             // 55% ink is 3.6:1 on paper: a control needs 3:1, 45% was 2.75.
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .foregroundColor(SapientiaTheme.muted)
             .frame(width: 44, height: 44)
             .contentShape(Rectangle())
         }
@@ -288,10 +284,10 @@ struct PrayerRemindersView: View {
       VStack(alignment: .leading, spacing: 0) {
         HStack {
           Text("The notice, as iOS shows it")
-            .font(.sapientiaHeading(12))
-            .kerning(1.2)
+            .font(.sapientiaLabel(12))
+            .kerning(1.9)
             .textCase(.uppercase)
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .foregroundColor(SapientiaTheme.muted)
           Spacer()
           Text("System UI")
             .font(.sapientiaBody(11))

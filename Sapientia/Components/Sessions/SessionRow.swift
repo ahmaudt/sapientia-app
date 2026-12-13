@@ -7,30 +7,30 @@ struct SessionRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(DateFormatters.formatSessionDate(session.startTime))
-        .font(.body)
+        .font(.sapientiaBody(17))
         .fontWeight(.semibold)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SapientiaTheme.muted)
 
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         Text(DateFormatters.formatDurationHoursMinutes(session.duration))
-          .font(.system(size: 24, weight: .bold, design: .rounded))
+          .font(.sapientiaHeading(24))
           .foregroundStyle(.primary)
 
         Text("total")
-          .font(.title3)
+          .font(.sapientiaHeading(20))
           .fontWeight(.semibold)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(SapientiaTheme.muted)
       }
 
       if let breakDuration = session.breakDuration, breakDuration > 0 {
         HStack(spacing: 6) {
           Image(systemName: "cup.and.saucer")
-            .font(.caption)
+            .font(.sapientiaBody(13))
           Text("\(Int(breakDuration / 60))m")
             .monospacedDigit()
         }
-        .font(.caption)
-        .foregroundStyle(.secondary)
+        .font(.sapientiaBody(13))
+        .foregroundStyle(SapientiaTheme.muted)
       }
     }
     .padding(.vertical, 6)

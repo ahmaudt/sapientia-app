@@ -82,7 +82,7 @@ struct SettingsView: View {
   private var appearanceSection: some View {
     BlueprintFormSection(
       title: "Appearance",
-      footer: "The prayer and the scan keep the steel ground in either setting."
+      footer: "The prayer and the scan keep their dark ground in either setting."
     ) {
       SapientiaSegmentedPicker(
         options: AppearanceSetting.allCases,
@@ -130,7 +130,7 @@ struct SettingsView: View {
         onTap: { showReminders = true }
       ) {
         Image(systemName: "chevron.right")
-          .font(.caption)
+          .font(.sapientiaBody(13))
           .foregroundColor(SapientiaTheme.text.opacity(0.4))
       }
     }
@@ -159,13 +159,13 @@ struct SettingsView: View {
     BlueprintFormSection(title: "Help") {
       BlueprintListRow(title: "Debug mode", onTap: { showDebugView = true }) {
         Image(systemName: "chevron.right")
-          .font(.caption)
+          .font(.sapientiaBody(13))
           .foregroundColor(SapientiaTheme.text.opacity(0.4))
       }
       Link(destination: URL(string: "https://www.sapientia.app/blocking-native-apps.html")!) {
         BlueprintListRow(title: "Blocking native apps") {
           Image(systemName: "arrow.up.right")
-            .font(.caption)
+            .font(.sapientiaBody(13))
             .foregroundColor(SapientiaTheme.text.opacity(0.4))
         }
       }
@@ -185,7 +185,7 @@ struct SettingsView: View {
       BlueprintListRow(title: "Made in") { BlueprintRowValue(value: "Calgary AB 🇨🇦") }
       BlueprintListRow(title: "Acknowledgements", onTap: { showAcknowledgements = true }) {
         Image(systemName: "chevron.right")
-          .font(.caption)
+          .font(.sapientiaBody(13))
           .foregroundColor(SapientiaTheme.text.opacity(0.4))
       }
     }
@@ -203,7 +203,7 @@ struct SettingsView: View {
     Link(destination: URL(string: url)!) {
       BlueprintListRow(title: name) {
         Image(systemName: "arrow.up.right")
-          .font(.caption)
+          .font(.sapientiaBody(13))
           .foregroundColor(SapientiaTheme.text.opacity(0.4))
       }
     }

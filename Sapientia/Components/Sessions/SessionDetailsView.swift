@@ -66,7 +66,7 @@ private struct TimingSection: View {
         )
       } else {
         InfoRow(label: "Ended", value: "In Progress")
-          .foregroundStyle(.secondary)
+          .foregroundStyle(SapientiaTheme.muted)
       }
 
       InfoRow(
@@ -169,7 +169,7 @@ private struct InfoRow: View {
         .foregroundStyle(.primary)
       Spacer()
       Text(value)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SapientiaTheme.muted)
     }
   }
 }

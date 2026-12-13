@@ -34,16 +34,16 @@ struct SoftUnblockConfigurationView: View {
           VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
               Text("Temporary Access")
-                .font(.title2.bold())
+                .font(.sapientiaHeading(24))
 
               Text("Choose how many times blocked apps can open, and for how long.")
                 .font(.callout)
-                .foregroundColor(.secondary)
+                .foregroundColor(SapientiaTheme.muted)
             }
 
             VStack(alignment: .leading, spacing: 12) {
               Text("Allowed Opens")
-                .font(.headline)
+                .font(.sapientiaBodyMedium(17))
 
               Stepper(
                 value: $maximumUnblockCount,
@@ -51,26 +51,26 @@ struct SoftUnblockConfigurationView: View {
               ) {
                 HStack(alignment: .firstTextBaseline) {
                   Text("\(maximumUnblockCount)")
-                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .font(.sapientiaHeading(40))
                     .contentTransition(.numericText())
 
                   Text(maximumUnblockCount == 1 ? "open" : "opens")
-                    .foregroundColor(.secondary)
+                    .foregroundColor(SapientiaTheme.muted)
                 }
               }
               .sensoryFeedback(.selection, trigger: maximumUnblockCount)
 
               Text("Each time you open a blocked app or category, it uses one.")
-                .font(.caption)
-                .foregroundColor(.secondary)
+                .font(.sapientiaBody(13))
+                .foregroundColor(SapientiaTheme.muted)
             }
 
             VStack(alignment: .leading, spacing: 12) {
               Text("Open Time")
-                .font(.headline)
+                .font(.sapientiaBodyMedium(17))
 
               Text(formattedDuration)
-                .font(.system(size: 40, weight: .bold, design: .rounded))
+                .font(.sapientiaHeading(40))
                 .contentTransition(.numericText())
 
               Slider(
@@ -88,13 +88,13 @@ struct SoftUnblockConfigurationView: View {
                 Spacer()
                 Text("1h")
               }
-              .font(.caption2)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(12))
+              .foregroundColor(SapientiaTheme.muted)
             }
 
             VStack(alignment: .leading, spacing: 12) {
               Text("Reset Opens")
-                .font(.headline)
+                .font(.sapientiaBodyMedium(17))
 
               Picker("Reset Opens", selection: $allowanceResetIntervalInHours) {
                 Text("Never").tag(Int?.none)
@@ -106,8 +106,8 @@ struct SoftUnblockConfigurationView: View {
               .pickerStyle(.segmented)
 
               Text(resetDescription)
-                .font(.caption)
-                .foregroundColor(.secondary)
+                .font(.sapientiaBody(13))
+                .foregroundColor(SapientiaTheme.muted)
             }
           }
           .padding(.horizontal, 24)

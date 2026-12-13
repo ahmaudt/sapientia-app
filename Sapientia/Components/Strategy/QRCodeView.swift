@@ -16,7 +16,7 @@ struct QRCodeView: View {
       VStack(spacing: 30) {
         // Profile name heading
         Text(profileName)
-          .font(.title)
+          .font(.sapientiaHeading(28))
           .fontWeight(.bold)
           .multilineTextAlignment(.center)
           .padding(.top)
@@ -35,9 +35,9 @@ struct QRCodeView: View {
 
         // Description text
         Text("Scan this code without the app running to start/stop this profile")
-          .font(.body)
+          .font(.sapientiaBody(17))
           .multilineTextAlignment(.center)
-          .foregroundColor(.secondary)
+          .foregroundColor(SapientiaTheme.muted)
           .padding(.horizontal)
           .fixedSize(horizontal: false, vertical: true)
 

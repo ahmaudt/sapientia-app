@@ -29,15 +29,15 @@ struct EmergencyView: View {
     VStack(alignment: .leading, spacing: 12) {
       HStack {
         Text("Emergency Access")
-          .font(.title2).bold()
+          .font(.sapientiaHeading(24))
 
         Spacer()
 
         HStack(spacing: 8) {
           HStack(spacing: 6) {
             Image(systemName: "clock.arrow.circlepath")
-              .font(.caption)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(13))
+              .foregroundColor(SapientiaTheme.muted)
 
             Group {
               if let nextResetDate = strategyManager.getNextResetDate() {
@@ -45,10 +45,10 @@ struct EmergencyView: View {
                 if timeUntilReset <= 24 * 60 * 60 {  // Less than 24 hours
                   let hoursRemaining = max(1, Int(ceil(timeUntilReset / 3600)))
                   Text("Resets in \(hoursRemaining)h")
-                    .font(.caption)
+                    .font(.sapientiaBody(13))
                 } else {
                   Text("Resets \(nextResetDate, format: .dateTime.month().day())")
-                    .font(.caption)
+                    .font(.sapientiaBody(13))
                 }
               }
             }
@@ -99,8 +99,8 @@ struct EmergencyView: View {
             }
           } label: {
             Image(systemName: "gearshape.fill")
-              .font(.caption)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(13))
+              .foregroundColor(SapientiaTheme.muted)
               .padding(8)
               .background(Circle().fill(Color.secondary.opacity(0.1)))
           }
@@ -111,7 +111,7 @@ struct EmergencyView: View {
         "Tap the glass to reveal the emergency unblock button. Use only when absolutely necessary."
       )
       .font(.callout)
-      .foregroundColor(.secondary)
+      .foregroundColor(SapientiaTheme.muted)
     }
     .padding(.top, 16)
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,14 +121,14 @@ struct EmergencyView: View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 12) {
         Image(systemName: hasRemaining ? "shield.lefthalf.filled" : "shield.slash")
-          .font(.title3)
+          .font(.sapientiaHeading(20))
           .foregroundColor(hasRemaining ? .green : .red)
         VStack(alignment: .leading, spacing: 4) {
           Text("Unblocks remaining")
-            .font(.subheadline)
-            .foregroundColor(.secondary)
+            .font(.sapientiaBody(15))
+            .foregroundColor(SapientiaTheme.muted)
           Text("\(emergencyUnblocksRemaining)")
-            .font(.title2).bold()
+            .font(.sapientiaHeading(24))
             .foregroundColor(hasRemaining ? .primary : .red)
         }
         Spacer()
@@ -136,7 +136,7 @@ struct EmergencyView: View {
 
       Text("You have a limited number of emergency unblocks.")
         .font(.footnote)
-        .foregroundColor(.secondary)
+        .foregroundColor(SapientiaTheme.muted)
 
       BreakGlassButton(tapsToShatter: 3) {
         ActionButton(
@@ -155,11 +155,11 @@ struct EmergencyView: View {
       if !hasRemaining {
         Text("No emergency unblocks remaining. You're out of luck.")
           .font(.footnote)
-          .foregroundColor(.red)
+          .foregroundColor(SapientiaTheme.alert)
       } else {
         Text("This will reduce your remaining count by 1.")
           .font(.footnote)
-          .foregroundColor(.secondary)
+          .foregroundColor(SapientiaTheme.muted)
       }
     }
     .padding(16)

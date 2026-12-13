@@ -49,18 +49,32 @@ enum Acknowledgements {
       url: "https://github.com/awaseem/foqos"
     ),
     Acknowledgement(
-      name: "Barlow & Barlow Condensed",
-      summary: "The typefaces used throughout Sapientia.",
+      name: "EB Garamond",
+      summary: "The typeface used throughout Sapientia.",
       licenseName: "SIL Open Font License 1.1",
       licenseText: """
-        Copyright (c) 2017 The Barlow Project Authors \
-        (https://github.com/jpt/barlow)
+        Copyright 2017 The EB Garamond Project Authors \
+        (https://github.com/octaviopardo/EBGaramond12)
 
         This Font Software is licensed under the SIL Open Font License, \
         Version 1.1. This license is available with a FAQ at: \
         https://openfontlicense.org
         """,
-      url: "https://fonts.google.com/specimen/Barlow"
+      url: "https://fonts.google.com/specimen/EB+Garamond"
+    ),
+    Acknowledgement(
+      name: "Cinzel",
+      summary: "The capitals of the wordmark.",
+      licenseName: "SIL Open Font License 1.1",
+      licenseText: """
+        Copyright 2020 The Cinzel Project Authors \
+        (https://github.com/NDISCOVER/Cinzel)
+
+        This Font Software is licensed under the SIL Open Font License, \
+        Version 1.1. This license is available with a FAQ at: \
+        https://openfontlicense.org
+        """,
+      url: "https://fonts.google.com/specimen/Cinzel"
     ),
     Acknowledgement(
       name: "Daily Office texts",
@@ -108,7 +122,7 @@ struct AcknowledgementsView: View {
           .padding(.top, SapientiaTheme.space3)
 
         if let licenseName = credit.licenseName {
-          Text(licenseName).sapientiaKicker()
+          Text(licenseName).sapientiaKicker().textCase(.uppercase)
         }
 
         if let licenseText = credit.licenseText {
@@ -125,7 +139,7 @@ struct AcknowledgementsView: View {
           Link(destination: link) {
             BlueprintListRow(title: url.replacingOccurrences(of: "https://", with: "")) {
               Image(systemName: "arrow.up.right")
-                .font(.caption)
+                .font(.sapientiaBody(13))
                 .foregroundColor(SapientiaTheme.text.opacity(0.4))
             }
           }

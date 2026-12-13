@@ -28,59 +28,25 @@ struct ActionButton: View {
     self.action = action
   }
 
+  /// The prayer-book primary button. Callers that asked for red get the alert
+  /// rubric; every other colour (including the old theme colour) is steel.
+  /// Icons are not drawn: the design sets buttons as words alone.
   var body: some View {
     Button(action: (isLoading || isDisabled) ? {} : action) {
-      HStack(spacing: 8) {
+      ZStack {
+        Text(title).opacity(isLoading ? 0 : 1)
         if isLoading {
-          ProgressView()
-            .progressViewStyle(CircularProgressViewStyle(tint: .white))
-            .scaleEffect(0.8)
-        } else {
-          if let iconName = iconName {
-            Image(systemName: iconName)
-              .font(.headline)
-              .foregroundColor(iconColor ?? .white)
-          }
-
-          Text(title)
-            .font(.headline)
-            .foregroundColor(.white)
+          ProgressView().tint(SapientiaTheme.paper)
         }
-      }.frame(maxWidth: .infinity)
-        .frame(height: 40)
-    }
-    .modifier(
-      GlassProminentIfAvailable(
-        backgroundColor: backgroundColor ?? Color.indigo,
-        isLoading: isLoading,
-        isDisabled: isDisabled
-      )
-    )
-    .disabled(isLoading || isDisabled)
-  }
-}
-
-private struct GlassProminentIfAvailable: ViewModifier {
-  let backgroundColor: Color
-  let isLoading: Bool
-  let isDisabled: Bool
-
-  func body(content: Content) -> some View {
-    Group {
-      if #available(iOS 26.0, *) {
-        content
-          .frame(height: 50)
-          .buttonStyle(.glassProminent)
-          .tint(backgroundColor)
-      } else {
-        content
-          .background(backgroundColor)
-          .opacity((isLoading || isDisabled) ? 0.6 : 1.0)
-          .clipShape(Capsule())
-          .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
-          .padding(.horizontal, 20)
       }
     }
+    .buttonStyle(BlueprintPrimaryButtonStyle(fill: fill, pressedFill: fill.opacity(0.85)))
+    .opacity(isDisabled ? 0.5 : 1)
+    .disabled(isLoading || isDisabled)
+  }
+
+  private var fill: Color {
+    backgroundColor == .red ? SapientiaTheme.alert : SapientiaTheme.accent
   }
 }
 

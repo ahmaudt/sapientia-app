@@ -135,7 +135,7 @@ struct ProfileSummaryContent: View {
     HStack(spacing: layout == .dashboard ? 12 : 10) {
       BlockingStrategyIconImage(strategy: blockingStrategy)
         .font(.system(size: iconFontSize, weight: .semibold))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SapientiaTheme.muted)
         .frame(width: iconSize, height: iconSize)
 
       VStack(alignment: .leading, spacing: contentSpacing) {
@@ -166,7 +166,7 @@ struct ProfileSummaryContent: View {
 
   private var activeChip: some View {
     Text("Active")
-      .font(.caption2)
+      .font(.sapientiaBody(12))
       .fontWeight(.bold)
       .foregroundStyle(.primary)
       .padding(.horizontal, 7)
@@ -279,9 +279,9 @@ private struct ProfileSummaryMetadataLine: View {
 
   var body: some View {
     Text(metadataText)
-      .font(.caption)
+      .font(.sapientiaBody(13))
       .fontWeight(.medium)
-      .foregroundStyle(.secondary)
+      .foregroundStyle(SapientiaTheme.muted)
       .lineLimit(1)
   }
 
@@ -314,10 +314,10 @@ private struct ProfileSummaryNextScheduleLine: View {
   var body: some View {
     if let message = schedule.nextStartMessage(includePrefix: false) {
       Text(message)
-        .font(.caption2)
+        .font(.sapientiaBody(12))
         .lineLimit(1)
         .minimumScaleFactor(0.82)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SapientiaTheme.muted)
     }
   }
 }
@@ -357,8 +357,8 @@ private struct ProfileSummaryCompactIndicators: View {
               .frame(width: 5, height: 5)
 
             Text(label)
-              .font(.caption2)
-              .foregroundColor(.secondary)
+              .font(.sapientiaBody(12))
+              .foregroundColor(SapientiaTheme.muted)
               .lineLimit(1)
           }
         }

@@ -89,7 +89,7 @@ struct LittleHoursSection: View {
             on: day, now: context.date, store: store, calendar: calendar)
         )
         .font(.sapientiaBody(13))
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .foregroundColor(SapientiaTheme.muted)
         .padding(.top, SapientiaTheme.space3)
 
         ForEach(rows, id: \.hour) { row in
@@ -103,12 +103,11 @@ struct LittleHoursSection: View {
     HStack(alignment: .firstTextBaseline) {
       Text("The Little Hours")
         .sapientiaKicker()
+        .textCase(.uppercase)
       Spacer()
       Button(action: onOpenHours) {
         Text("All hours")
-          .font(.sapientiaHeading(13))
-          .kerning(1.0)
-          .textCase(.uppercase)
+          .font(.sapientiaBody(15))
           .foregroundColor(SapientiaTheme.accent700)
       }
       .buttonStyle(.plain)
@@ -154,13 +153,12 @@ struct LittleHoursSection: View {
         .background(SapientiaTheme.accent100)
     case .current:
       Text("Pray")
-        .font(.sapientiaHeading(13))
-        .kerning(1.1)
-        .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.accent700)
-        .padding(.vertical, 4)
-        .padding(.horizontal, SapientiaTheme.space3)
-        .border(SapientiaTheme.accent, width: 1)
+        .font(.sapientiaBody(15))
+        .foregroundColor(SapientiaTheme.paper)
+        .padding(.vertical, 5)
+        .padding(.horizontal, SapientiaTheme.space4)
+        .background(SapientiaTheme.accent)
+        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
     case .upcoming:
       Text(row.trailingLabel)
         .font(.sapientiaBody(15))

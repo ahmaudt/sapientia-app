@@ -64,7 +64,7 @@ struct TheHoursView: View {
       )
       .font(.sapientiaBody(13))
       .lineSpacing(3)
-      .foregroundColor(SapientiaTheme.text.opacity(0.55))
+      .foregroundColor(SapientiaTheme.muted)
       .fixedSize(horizontal: false, vertical: true)
     }
   }
@@ -72,7 +72,8 @@ struct TheHoursView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space1) {
       Text(dateHeading)
-        .sapientiaKicker()
+        .sapientiaKicker(color: SapientiaTheme.rubric)
+        .textCase(.uppercase)
       Text(liturgy.day(for: day).dayName)
         .font(.sapientiaHeading(30))
         .foregroundColor(SapientiaTheme.text)
@@ -111,7 +112,7 @@ struct LittleHourRowView: View {
             .foregroundColor(
               row.state == .current
                 ? SapientiaTheme.accent700
-                : SapientiaTheme.text.opacity(0.55))
+                : SapientiaTheme.muted)
         }
         Spacer(minLength: SapientiaTheme.space3)
         trailing
@@ -141,13 +142,12 @@ struct LittleHourRowView: View {
         .background(SapientiaTheme.accent100)
     case .current:
       Text("Pray")
-        .font(.sapientiaHeading(14))
-        .kerning(1.1)
-        .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.accent700)
+        .font(.sapientiaBody(15))
+        .foregroundColor(SapientiaTheme.paper)
         .padding(.vertical, SapientiaTheme.space2)
-        .padding(.horizontal, SapientiaTheme.space3 * 1.2)
-        .border(SapientiaTheme.divider, width: 1)
+        .padding(.horizontal, SapientiaTheme.space4)
+        .background(SapientiaTheme.accent)
+        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
     case .upcoming:
       Text(row.trailingLabel)
         .font(.sapientiaBody(15))

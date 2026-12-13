@@ -29,8 +29,8 @@ struct WeeklySessionChart: View {
         AxisValueLabel {
           if let duration = value.as(TimeInterval.self) {
             Text(DateFormatters.formatDurationShort(duration))
-              .font(.caption2)
-              .foregroundStyle(.secondary)
+              .font(.sapientiaBody(12))
+              .foregroundStyle(SapientiaTheme.muted)
           }
         }
       }
@@ -40,9 +40,9 @@ struct WeeklySessionChart: View {
         AxisValueLabel {
           if let label = value.as(String.self) {
             Text(label)
-              .font(.caption)
+              .font(.sapientiaBody(13))
               .fontWeight(.medium)
-              .foregroundStyle(.secondary)
+              .foregroundStyle(SapientiaTheme.muted)
           }
         }
       }
@@ -73,21 +73,21 @@ struct WeeklySessionChart: View {
         HStack {
           VStack(alignment: .leading, spacing: 2) {
             Text(DateFormatters.formatSelectedDayHeader(selectedDay.date))
-              .font(.caption)
+              .font(.sapientiaBody(13))
               .fontWeight(.semibold)
-              .foregroundStyle(.secondary)
+              .foregroundStyle(SapientiaTheme.muted)
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
               Text(DateFormatters.formatDurationHoursMinutes(selectedDay.totalSessionTime))
-                .font(.system(size: 40, weight: .bold, design: .rounded))
+                .font(.sapientiaHeading(40))
                 .fontWeight(.bold)
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText())
 
               Text("total")
-                .font(.title3)
+                .font(.sapientiaHeading(20))
                 .fontWeight(.semibold)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SapientiaTheme.muted)
             }
           }
 
@@ -97,8 +97,8 @@ struct WeeklySessionChart: View {
             clearSelection()
           } label: {
             Image(systemName: "arrow.counterclockwise")
-              .font(.title3)
-              .foregroundStyle(.secondary)
+              .font(.sapientiaHeading(20))
+              .foregroundStyle(SapientiaTheme.muted)
           }
           .buttonStyle(.plain)
           .padding(.trailing, 8)
@@ -107,15 +107,15 @@ struct WeeklySessionChart: View {
       } else {
         VStack(alignment: .leading, spacing: 2) {
           Text("Avg Focus Session")
-            .font(.caption)
+            .font(.sapientiaBody(13))
             .fontWeight(.semibold)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(SapientiaTheme.muted)
 
           Text(
             DateFormatters.formatDurationHoursMinutes(
               viewModel.weeklySummary.averageSessionDuration)
           )
-          .font(.system(size: 40, weight: .bold, design: .rounded))
+          .font(.sapientiaHeading(40))
           .fontWeight(.bold)
           .foregroundStyle(.primary)
           .contentTransition(.numericText())

@@ -33,17 +33,34 @@ final class SapientiaThemeTests: XCTestCase {
   }
 
   func testCoreColorTokens() {
-    assertRGB(SapientiaTheme.background, 0xF2F2F3, "background")
-    assertRGB(SapientiaTheme.surface, 0xE9E9EA, "surface")
-    assertRGB(SapientiaTheme.text, 0x1D1F20, "text")
-    assertRGB(SapientiaTheme.accent, 0x5980A6, "accent")
+    assertRGB(SapientiaTheme.background, 0xFAF7F0, "background")
+    assertRGB(SapientiaTheme.surface, 0xF2EDE1, "surface")
+    assertRGB(SapientiaTheme.text, 0x1E1B16, "text")
+    assertRGB(SapientiaTheme.accent, 0x2C4F6E, "accent")
+    assertRGB(SapientiaTheme.rubric, 0xA3271C, "rubric")
+    assertRGB(SapientiaTheme.muted, 0x625C51, "muted")
   }
 
-  func testAccentRampEndpoints() {
-    assertRGB(SapientiaTheme.accent100, 0xEEF6FF, "accent100")
-    assertRGB(SapientiaTheme.accent300, 0xB5D9FD, "accent300")
-    assertRGB(SapientiaTheme.accent700, 0x416180, "accent700")
-    assertRGB(SapientiaTheme.accent900, 0x1D2D3D, "accent900")
+  func testRoleRamp() {
+    assertRGB(SapientiaTheme.accent300, 0xD9AE55, "accent300 (rite gold)")
+    assertRGB(SapientiaTheme.accent700, 0x2C4F6E, "accent700 (action type)")
+    assertRGB(SapientiaTheme.accent900, 0x14181C, "accent900 (rite ground)")
+    assertRGB(SapientiaTheme.riteInk, 0xECE7DC, "riteInk")
+  }
+
+  func testDarkAppearanceIsCompline() {
+    let dark = UITraitCollection(userInterfaceStyle: .dark)
+    func hex(_ c: Color) -> UInt32 {
+      var r: CGFloat = 0
+      var g: CGFloat = 0
+      var b: CGFloat = 0
+      var a: CGFloat = 0
+      UIColor(c).resolvedColor(with: dark).getRed(&r, green: &g, blue: &b, alpha: &a)
+      return UInt32(round(r * 255)) << 16 | UInt32(round(g * 255)) << 8 | UInt32(round(b * 255))
+    }
+    XCTAssertEqual(hex(SapientiaTheme.background), 0x12161A)
+    XCTAssertEqual(hex(SapientiaTheme.text), 0xECE7DC)
+    XCTAssertEqual(hex(SapientiaTheme.accent700), 0x9CC4E0)
   }
 
   func testSpacingScale() {
@@ -56,16 +73,15 @@ final class SapientiaThemeTests: XCTestCase {
   }
 
   func testCustomFontsAreRegistered() {
-    XCTAssertNotNil(UIFont(name: "Barlow-Regular", size: 15), "Barlow-Regular missing")
-    XCTAssertNotNil(UIFont(name: "Barlow-Medium", size: 15), "Barlow-Medium missing")
-    XCTAssertNotNil(UIFont(name: "Barlow-Bold", size: 15), "Barlow-Bold missing")
-    XCTAssertNotNil(
-      UIFont(name: "BarlowCondensed-Regular", size: 20), "BarlowCondensed-Regular missing")
-    XCTAssertNotNil(
-      UIFont(name: "BarlowCondensed-SemiBold", size: 20), "BarlowCondensed-SemiBold missing")
+    for name in [
+      "EBGaramond-Regular", "EBGaramond-Medium", "EBGaramond-SemiBold", "EBGaramond-Italic",
+      "Cinzel-Regular", "Cinzel-SemiBold",
+    ] {
+      XCTAssertNotNil(UIFont(name: name, size: 17), "\(name) missing")
+    }
   }
 
   func testThemeManagerReturnsFixedAccent() {
-    assertRGB(ThemeManager.shared.themeColor, 0x5980A6, "themeColor")
+    assertRGB(ThemeManager.shared.themeColor, 0x2C4F6E, "themeColor")
   }
 }

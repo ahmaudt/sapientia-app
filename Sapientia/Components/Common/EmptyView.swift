@@ -15,9 +15,9 @@ struct EmptyView: View {
         .foregroundColor(.gray)
 
       Text(headingText)
-        .font(.headline)
+        .font(.sapientiaBodyMedium(17))
         .multilineTextAlignment(.center)
-        .foregroundColor(.secondary)
+        .foregroundColor(SapientiaTheme.muted)
         .padding()
 
       Spacer()

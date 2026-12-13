@@ -69,9 +69,7 @@ struct TimerDurationView: View {
         .foregroundColor(SapientiaTheme.paper)
         .contentTransition(.numericText())
       Text("Hours · minutes")
-        .font(.sapientiaHeading(13))
-        .kerning(1.0)
-        .textCase(.uppercase)
+        .font(.sapientiaItalic(15))
         .foregroundColor(SapientiaTheme.onDark(0.55))
     }
     .frame(minWidth: 150)

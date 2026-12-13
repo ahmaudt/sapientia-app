@@ -56,8 +56,8 @@ struct BlockedProfilePhysicalUnblockSelector: View {
 
       if let disabledText = disabledText, disabled {
         Text(disabledText)
-          .foregroundStyle(.red)
-          .font(.caption)
+          .foregroundStyle(SapientiaTheme.alert)
+          .font(.sapientiaBody(13))
       }
     }
     .background(
@@ -115,20 +115,20 @@ struct BlockedProfilePhysicalUnblockSelector: View {
             .frame(width: 34, height: 34)
         } else {
           Image(systemName: systemImage)
-            .font(.title2)
+            .font(.sapientiaHeading(24))
             .foregroundColor(.gray)
         }
 
         HStack(spacing: 6) {
           Text(title)
-            .font(.subheadline)
+            .font(.sapientiaBody(15))
             .fontWeight(.medium)
             .foregroundColor(.primary)
 
           if !items.isEmpty {
             Image(systemName: "checkmark.circle.fill")
               .foregroundColor(themeManager.themeColor)
-              .font(.caption)
+              .font(.sapientiaBody(13))
           }
         }
       }
@@ -136,8 +136,8 @@ struct BlockedProfilePhysicalUnblockSelector: View {
 
       VStack(spacing: 8) {
         Text(description)
-          .font(.caption2)
-          .foregroundColor(.secondary)
+          .font(.sapientiaBody(12))
+          .foregroundColor(SapientiaTheme.muted)
           .multilineTextAlignment(.center)
           .fixedSize(horizontal: false, vertical: true)
       }
@@ -166,13 +166,13 @@ struct BlockedProfilePhysicalUnblockSelector: View {
     HStack(spacing: 10) {
       VStack(alignment: .leading, spacing: 2) {
         Text(item.name)
-          .font(.subheadline)
+          .font(.sapientiaBody(15))
           .foregroundStyle(.primary)
           .lineLimit(1)
 
         Text(shortCodeValue(item.codeValue))
-          .font(.caption2)
-          .foregroundStyle(.secondary)
+          .font(.sapientiaBody(12))
+          .foregroundStyle(SapientiaTheme.muted)
           .lineLimit(1)
       }
 
@@ -194,7 +194,7 @@ struct BlockedProfilePhysicalUnblockSelector: View {
         }
       } label: {
         Image(systemName: "ellipsis.circle")
-          .font(.title3)
+          .font(.sapientiaHeading(20))
           .foregroundStyle(themeManager.themeColor)
       }
       .disabled(disabled)
@@ -220,7 +220,7 @@ struct BlockedProfilePhysicalUnblockSelector: View {
           .font(.system(size: 16, weight: .medium))
         Text(title)
           .fontWeight(.semibold)
-          .font(.subheadline)
+          .font(.sapientiaBody(15))
       }
       .frame(maxWidth: .infinity)
       .padding(.vertical, 12)
@@ -312,7 +312,8 @@ struct BlockedProfilePhysicalUnblockSelector: View {
 #Preview {
   @Previewable @State var physicalUnblockItems: [PhysicalUnblockItem] = [
     PhysicalUnblockItem(name: "Tag 1", type: .nfc, codeValue: "04AABBCC11223344"),
-    PhysicalUnblockItem(name: "Tag 2", type: .nfc, codeValue: "https://sapientia.app/profile/tag-2"),
+    PhysicalUnblockItem(
+      name: "Tag 2", type: .nfc, codeValue: "https://sapientia.app/profile/tag-2"),
     PhysicalUnblockItem(
       name: "Office QR", type: .qrCode, codeValue: "https://sapientia.app/profile/office"),
   ]

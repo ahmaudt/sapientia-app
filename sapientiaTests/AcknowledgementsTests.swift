@@ -27,12 +27,14 @@ final class AcknowledgementsTests: XCTestCase {
       "MIT warranty disclaimer must be present")
   }
 
-  func testFontsOFLNoticeIsPresent() {
-    guard let barlow = credit("Barlow & Barlow Condensed") else {
-      return XCTFail("Barlow acknowledgement missing")
+  func testFontsOFLNoticesArePresent() {
+    for name in ["EB Garamond", "Cinzel"] {
+      guard let font = credit(name) else {
+        return XCTFail("\(name) acknowledgement missing")
+      }
+      XCTAssertEqual(font.licenseName, "SIL Open Font License 1.1")
+      XCTAssertTrue((font.licenseText ?? "").contains("SIL Open Font License"))
     }
-    XCTAssertEqual(barlow.licenseName, "SIL Open Font License 1.1")
-    XCTAssertTrue((barlow.licenseText ?? "").contains("SIL Open Font License"))
   }
 
   func testEveryCreditLinksToItsSource() {

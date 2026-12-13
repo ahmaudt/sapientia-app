@@ -36,7 +36,7 @@ struct BlockedProfileDataExportView: View {
         Section(header: Text("Profiles")) {
           if profiles.isEmpty {
             Text("No profiles yet")
-              .foregroundStyle(.secondary)
+              .foregroundStyle(SapientiaTheme.muted)
           } else {
             ForEach(profiles) { profile in
               let isSelected = selectedProfileIDs.contains(profile.id)

@@ -85,13 +85,15 @@ struct HomeScreenContent: View {
         }
       }
     }
+    .sapientiaScrollEdge()
     .background(SapientiaTheme.background.ignoresSafeArea())
   }
 
   private var header: some View {
     HStack(alignment: .center) {
       Text(dateHeading)
-        .sapientiaKicker()
+        .sapientiaKicker(color: SapientiaTheme.muted)
+        .textCase(.uppercase)
       Spacer()
       Button {
         actions.onSettings()
@@ -99,8 +101,7 @@ struct HomeScreenContent: View {
         Image(systemName: "slider.horizontal.3")
           .font(.system(size: 17, weight: .regular))
           .foregroundColor(SapientiaTheme.accent700)
-          .frame(width: 36, height: 36)
-          .border(SapientiaTheme.divider, width: 1)
+          .frame(width: 44, height: 44)
       }
       .buttonStyle(.plain)
       .accessibilityLabel("Settings")

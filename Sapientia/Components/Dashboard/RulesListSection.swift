@@ -18,14 +18,13 @@ struct RulesListSection: View {
       HStack {
         Text("Your rules")
           .sapientiaKicker()
+          .textCase(.uppercase)
         Spacer()
         Button {
           onManageTapped()
         } label: {
           Text("Manage")
-            .font(.sapientiaHeading(13))
-            .kerning(1.0)
-            .textCase(.uppercase)
+            .font(.sapientiaBody(15))
             .foregroundColor(SapientiaTheme.accent700)
         }
         .buttonStyle(.plain)
@@ -41,11 +40,11 @@ struct RulesListSection: View {
         HStack(alignment: .center) {
           VStack(alignment: .leading, spacing: 2) {
             Text(profile.name)
-              .font(.sapientiaHeading(20))
+              .font(.sapientiaHeading(18))
               .foregroundColor(SapientiaTheme.text)
             Text(meta(for: profile))
               .font(.sapientiaBody(13))
-              .foregroundColor(SapientiaTheme.text.opacity(0.55))
+              .foregroundColor(SapientiaTheme.muted)
           }
           .contentShape(Rectangle())
           .onTapGesture { onEditTapped(profile) }
@@ -61,7 +60,7 @@ struct RulesListSection: View {
               foreground: isActive ? SapientiaTheme.paper : SapientiaTheme.accent700)
           )
           .background(isActive ? SapientiaTheme.accent : Color.clear)
-          .textCase(.uppercase)
+          .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
           .disabled(!isActive && isBlocking)
           .opacity(!isActive && isBlocking ? 0.4 : 1)
         }

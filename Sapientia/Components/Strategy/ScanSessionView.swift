@@ -39,7 +39,8 @@ struct ScanSessionView: View {
           .buttonStyle(.plain)
         Spacer()
         Text(profileName)
-          .sapientiaKicker(color: SapientiaTheme.onDark(0.9))
+          .sapientiaKicker(color: SapientiaTheme.onDark(0.62))
+          .textCase(.uppercase)
         Spacer()
         Button("Cancel") {}
           .font(.sapientiaBody(15))

@@ -1,10 +1,8 @@
 import SwiftUI
 
-/// One page of the office, on the steel ground.
-///
-/// Every colour here is fixed rather than appearance-aware: the rite reads
-/// light-on-steel in both light and dark mode, by design
-/// (`SapientiaTheme.swift`). Do not swap these for `SapientiaTheme.text`.
+/// One page of the office, set like the page of a prayer book: ink on the
+/// ground (vellum, or Compline in dark mode), rubric red for the labels, the
+/// verse numbers, the ℣ ℟ marks and the asterisk where the psalm pauses.
 ///
 /// Every multi-line `Text` here carries `.fullyLaidOut()`. Without it SwiftUI
 /// treats prose as compressible and truncates it with an ellipsis when a
@@ -16,6 +14,45 @@ extension View {
   func fullyLaidOut() -> some View {
     fixedSize(horizontal: false, vertical: true)
   }
+
+  /// A spoken line of the office. Who is speaking is carried by weight of ink
+  /// alone; the people's part is also set in italic, as the canvas draws it.
+  func readingText(_ opacity: Double = 1.0, italic: Bool = false) -> some View {
+    font(italic ? .sapientiaItalic(18) : .sapientiaBody(18))
+      .lineSpacing(6)
+      .foregroundColor(SapientiaTheme.text.opacity(opacity))
+  }
+
+  /// A rubric: read, not said.
+  func readingRubric() -> some View {
+    font(.sapientiaItalic(14))
+      .lineSpacing(3)
+      .foregroundColor(SapientiaTheme.muted)
+  }
+}
+
+/// Pointed text: a leading verse number and every asterisk in rubric red.
+func pointedText(_ line: String) -> Text {
+  var number: Substring? = nil
+  var rest = Substring(line)
+  if let match = line.firstMatch(of: /^(\d+)\s+/) {
+    number = match.1
+    rest = line[match.range.upperBound...]
+  }
+  let parts = rest.split(separator: "*", omittingEmptySubsequences: false)
+  var text = Text("")
+  if let number {
+    text =
+      Text(number)
+      .font(.sapientiaLabel(12))
+      .foregroundColor(SapientiaTheme.rubric)
+      .baselineOffset(5) + Text(" ")
+  }
+  for (index, part) in parts.enumerated() {
+    if index > 0 { text = text + Text("*").foregroundColor(SapientiaTheme.rubric) }
+    text = text + Text(part)
+  }
+  return text
 }
 
 struct OfficePageView: View {
@@ -41,7 +78,7 @@ struct OfficePageView: View {
       kicker(devotion.title)
 
       Text(note)
-        .rubricText()
+        .readingRubric()
         .fullyLaidOut()
 
       VStack(alignment: .leading, spacing: SapientiaTheme.space3) {
@@ -53,7 +90,7 @@ struct OfficePageView: View {
       rule()
 
       Text(devotion.collect)
-        .prayerText()
+        .readingText()
         .fullyLaidOut()
     }
   }
@@ -70,8 +107,8 @@ struct OfficePageView: View {
         // there it stands on its own rather than completing a versicle.)
         ForEach(Array((responsory + gloria).enumerated()), id: \.offset) { _, line in
           Text(line.text)
-            // The officiant leads, the people answer: the response sits back.
-            .prayerText(line.speaker == "People" ? 0.70 : 1.0)
+            // The officiant leads, the people answer in italic.
+            .readingText(line.speaker == "People" ? 0.78 : 1.0, italic: line.speaker == "People")
             .fullyLaidOut()
         }
       }
@@ -82,11 +119,11 @@ struct OfficePageView: View {
         kicker("Office Hymn · \(hymn.latin)")
         ForEach(Array(hymn.verses.enumerated()), id: \.offset) { _, verse in
           Text(verse)
-            .prayerText()
+            .readingText()
             .fullyLaidOut()
         }
         Text(hymn.note)
-          .rubricText()
+          .readingRubric()
           .fullyLaidOut()
           .padding(.top, SapientiaTheme.space2)
       }
@@ -101,9 +138,9 @@ struct OfficePageView: View {
 
       VStack(alignment: .leading, spacing: SapientiaTheme.space2) {
         ForEach(Array(psalm.verses.enumerated()), id: \.offset) { index, verse in
-          Text(verse)
+          pointedText(verse)
             // The opening verse carries the psalm; the rest follow it.
-            .prayerText(index == 0 ? 1.0 : 0.78)
+            .readingText(index == 0 ? 1.0 : 0.86)
             .fullyLaidOut()
         }
       }
@@ -113,8 +150,8 @@ struct OfficePageView: View {
       // so the psalm proper still leads the page.
       VStack(alignment: .leading, spacing: SapientiaTheme.space2) {
         ForEach(Array(gloria.split(separator: "\n").enumerated()), id: \.offset) { _, line in
-          Text(String(line))
-            .prayerText(0.62)
+          pointedText(String(line))
+            .readingText(0.7, italic: true)
             .fullyLaidOut()
         }
       }
@@ -138,14 +175,14 @@ struct OfficePageView: View {
   private func versicleLine(_ line: Versicle) -> some View {
     HStack(alignment: .firstTextBaseline, spacing: SapientiaTheme.space2) {
       if !line.speaker.isEmpty {
-        Text(line.speaker)
-          .font(.sapientiaHeading(13))
-          .foregroundColor(SapientiaTheme.accent300)
+        Text(Self.mark(for: line.speaker))
+          .font(.sapientiaBody(16))
+          .foregroundColor(SapientiaTheme.rubric)
           .fullyLaidOut()
           .frame(width: 22, alignment: .leading)
       }
       Text(line.text)
-        .prayerText(line.speaker == "R" ? 0.72 : 1.0)
+        .readingText(line.speaker == "R" ? 0.78 : 1.0, italic: line.speaker == "R")
         .fullyLaidOut()
       Spacer(minLength: 0)
     }
@@ -153,8 +190,17 @@ struct OfficePageView: View {
 
   private func rule() -> some View {
     Rectangle()
-      .fill(SapientiaTheme.onDark(0.16))
+      .fill(SapientiaTheme.divider)
       .frame(height: 1)
+  }
+
+  /// The versicle and response marks of the prayer book.
+  static func mark(for speaker: String) -> String {
+    switch speaker {
+    case "V": return "℣."
+    case "R": return "℟."
+    default: return speaker
+    }
   }
 }
 
@@ -170,18 +216,18 @@ extension OfficeFinalSection {
           kicker(title)
         }
         Text(body)
-          .prayerText()
+          .readingText()
           .fullyLaidOut()
       }
 
     case .chapterVersicle:
       Text(body)
-        .prayerText(0.85)
+        .readingText(0.85)
         .fullyLaidOut()
 
     case .collectIntro:
       Text(body)
-        .prayerText(0.62)
+        .readingText(0.75, italic: true)
         .fullyLaidOut()
 
     case .collect:
@@ -190,18 +236,18 @@ extension OfficeFinalSection {
           kicker(title)
         }
         Text(body)
-          .prayerText()
+          .readingText()
           .fullyLaidOut()
       }
 
     case .faithfulDeparted:
       Text(body)
-        .prayerText(0.62)
+        .readingText(0.75, italic: true)
         .fullyLaidOut()
 
     case .conclusion:
       Text(body)
-        .prayerText(0.85)
+        .readingText(0.85)
         .fullyLaidOut()
     }
   }
@@ -209,12 +255,12 @@ extension OfficeFinalSection {
 
 // MARK: - Kicker
 
-/// The section label over each part of the rite: condensed, tracked, accent.
+/// The section label over each part of the office: tracked capitals in rubric.
 private func kicker(_ text: String) -> some View {
   Text(text)
-    .font(.sapientiaHeading(13))
-    .kerning(2.0)
+    .font(.sapientiaLabel(12))
+    .kerning(1.9)
     .textCase(.uppercase)
-    .foregroundColor(SapientiaTheme.accent300)
+    .foregroundColor(SapientiaTheme.rubric)
     .fullyLaidOut()
 }

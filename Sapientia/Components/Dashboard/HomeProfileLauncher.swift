@@ -35,7 +35,7 @@ struct HomeProfileLauncher: View {
             .lineLimit(1)
           Text(stateLabel)
             .font(.sapientiaBody(13))
-            .foregroundColor(SapientiaTheme.text.opacity(0.55))
+            .foregroundColor(SapientiaTheme.muted)
         }
         Spacer(minLength: SapientiaTheme.space3)
         Text(DateFormatters.formatDurationClock(displayTime))

@@ -125,13 +125,13 @@ struct ProfileFieldNotice: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text(title)
-        .font(.subheadline)
+        .font(.sapientiaBody(15))
         .fontWeight(.semibold)
         .foregroundColor(SapientiaTheme.text)
 
       Text(message)
-        .font(.caption)
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .font(.sapientiaBody(13))
+        .foregroundColor(SapientiaTheme.muted)
         .fixedSize(horizontal: false, vertical: true)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -266,12 +266,12 @@ struct BlockedProfileNotificationsFields: View {
         .multilineTextAlignment(.trailing)
         .frame(width: 50)
         .disabled(disabled)
-        .font(.subheadline)
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .font(.sapientiaBody(15))
+        .foregroundColor(SapientiaTheme.muted)
 
         Text("minutes")
-          .font(.subheadline)
-          .foregroundColor(SapientiaTheme.text.opacity(0.55))
+          .font(.sapientiaBody(15))
+          .foregroundColor(SapientiaTheme.muted)
       }
       .listRowSeparator(.visible)
 
@@ -285,7 +285,7 @@ struct BlockedProfileNotificationsFields: View {
           prompt: Text(strategyManager.defaultReminderMessage(forProfile: profile)),
           axis: .vertical
         )
-        .foregroundColor(SapientiaTheme.text.opacity(0.55))
+        .foregroundColor(SapientiaTheme.muted)
         .lineLimit(...3)
         .onChange(of: draft.customReminderMessage) { _, newValue in
           if newValue.count > 178 {
@@ -304,7 +304,7 @@ struct BlockedProfileNotificationsFields: View {
       } label: {
         Text("Manage notification settings")
           .foregroundColor(SapientiaTheme.accent700)
-          .font(.caption)
+          .font(.sapientiaBody(13))
       }
     }
   }
@@ -325,4 +325,3 @@ struct BlockedProfileNotificationsSection: View {
     }
   }
 }
-

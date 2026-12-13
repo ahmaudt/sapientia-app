@@ -18,19 +18,19 @@ struct StrictNFCWriteWarningView: View {
 
         VStack(spacing: 12) {
           Text("Before You Write")
-            .font(.title2)
+            .font(.sapientiaHeading(24))
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
 
           strictModeWarning
-            .font(.body)
-            .foregroundStyle(.secondary)
+            .font(.sapientiaBody(17))
+            .foregroundStyle(SapientiaTheme.muted)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
 
           Text(convenienceText)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(SapientiaTheme.muted)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -46,7 +46,7 @@ struct StrictNFCWriteWarningView: View {
 
           Button(action: onContinue) {
             Text("Continue")
-              .font(.headline)
+              .font(.sapientiaBodyMedium(17))
               .foregroundStyle(.primary)
               .frame(maxWidth: .infinity)
               .frame(height: 50)

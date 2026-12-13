@@ -6,16 +6,16 @@ struct FeastCard: View {
   @State private var isCollectExpanded = false
 
   var body: some View {
-    BlueprintCard(padding: 0) {
+    BlueprintCard(padding: 0, bar: SapientiaTheme.rubric) {
       VStack(alignment: .leading, spacing: 0) {
         Text("Ordinariate calendar")
-          .font(.sapientiaHeading(12))
-          .kerning(1.2)
+          .font(.sapientiaLabel(12))
+          .kerning(1.9)
           .textCase(.uppercase)
-          .foregroundColor(SapientiaTheme.accent)
+          .foregroundColor(SapientiaTheme.rubric)
 
         Text(day.dayName)
-          .font(.sapientiaHeading(30))
+          .font(.sapientiaHeading(22))
           .foregroundColor(SapientiaTheme.text)
           .padding(.top, SapientiaTheme.space2)
 
@@ -32,9 +32,9 @@ struct FeastCard: View {
           .padding(.vertical, SapientiaTheme.space4)
 
         Text(day.collect.text)
-          .font(.sapientiaBody(15))
+          .font(.sapientiaItalic(15))
           .lineSpacing(4)
-          .foregroundColor(SapientiaTheme.text)
+          .foregroundColor(SapientiaTheme.secondaryText)
           .lineLimit(isCollectExpanded ? nil : 2)
 
         Button {
@@ -43,9 +43,7 @@ struct FeastCard: View {
           }
         } label: {
           Text(isCollectExpanded ? "Fold the Collect" : "Read the Collect")
-            .font(.sapientiaHeading(15))
-            .kerning(1.2)
-            .textCase(.uppercase)
+            .font(.sapientiaBody(15))
             .foregroundColor(SapientiaTheme.accent700)
         }
         .buttonStyle(.plain)

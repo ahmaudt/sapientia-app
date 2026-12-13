@@ -32,7 +32,8 @@ struct SapientiaMark: View {
         FlaredCross()
           .stroke(
             crossColor,
-            style: StrokeStyle(lineWidth: lineWidth * s, lineJoin: .miter))
+            style: StrokeStyle(lineWidth: lineWidth * s, lineJoin: .miter)
+          )
           .frame(width: 200 * s, height: 200 * s)
 
         if showLetters {
@@ -92,6 +93,17 @@ extension SapientiaMark {
       ringColor: SapientiaTheme.paper,
       crossColor: SapientiaTheme.accent300,
       letterColor: SapientiaTheme.paper,
+      showLetters: showLetters
+    )
+  }
+
+  /// Rubric: the mark printed in red on the reading ground, as the canvas
+  /// sets it over the wordmark.
+  static func rubric(showLetters: Bool = false) -> some View {
+    SapientiaMark(
+      ringColor: SapientiaTheme.rubric,
+      crossColor: SapientiaTheme.rubric,
+      letterColor: SapientiaTheme.rubric,
       showLetters: showLetters
     )
   }
