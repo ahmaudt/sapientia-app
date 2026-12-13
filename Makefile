@@ -100,7 +100,8 @@ archive: ## Archive the iOS app for distribution
 
 export: ## Export a signed IPA from the archive
 	rm -rf '$(EXPORT_PATH)'
-	xcodebuild -exportArchive -archivePath '$(ARCHIVE_PATH)' \
+	# Xcode's IPA step needs Apple's rsync; Homebrew's rsync 3.x fails it with "Copy failed".
+	PATH="/usr/bin:$$PATH" xcodebuild -exportArchive -archivePath '$(ARCHIVE_PATH)' \
 		-exportPath '$(EXPORT_PATH)' -exportOptionsPlist '$(EXPORT_OPTIONS)' \
 		-allowProvisioningUpdates
 
