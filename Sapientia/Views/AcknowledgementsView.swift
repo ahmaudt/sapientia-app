@@ -77,9 +77,37 @@ enum Acknowledgements {
       url: "https://fonts.google.com/specimen/Cinzel"
     ),
     Acknowledgement(
+      name: "The Ordo",
+      summary:
+        "The psalms and lessons appointed for Morning and Evening Prayer each day follow the Ordo of the Personal Ordinariate of the Chair of Saint Peter.",
+      licenseName: nil,
+      licenseText: nil,
+      url: "http://ordo.covert.org/cspordo/"
+    ),
+    Acknowledgement(
+      name: "The Psalter",
+      summary:
+        "The psalms are Miles Coverdale's translation as printed in the 1928 Book of Common Prayer, in the public domain.",
+      licenseName: nil,
+      licenseText: nil,
+      url: "https://justus.anglican.org/resources/bcp/1928/Psalms1.htm"
+    ),
+    Acknowledgement(
+      name: "Holy Scripture",
+      summary:
+        "The lessons are from the Revised Standard Version of the Bible, Second Catholic Edition.",
+      licenseName: "Copyright notice",
+      licenseText: """
+        The Revised Standard Version of the Bible: Second Catholic Edition. \
+        Copyright © 2006 National Council of the Churches of Christ in the \
+        United States of America. All rights reserved.
+        """,
+      url: "https://nationalcouncilofchurches.us/"
+    ),
+    Acknowledgement(
       name: "Daily Office texts",
       summary:
-        "The Collects and prayers follow the tradition made available at prayer.covert.org.",
+        "The order of Morning and Evening Prayer and the prayers of the Little Hours follow the approved implementation of Divine Worship: Daily Office at prayer.covert.org.",
       licenseName: nil,
       licenseText: nil,
       url: "http://prayer.covert.org/"

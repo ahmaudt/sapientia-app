@@ -1,0 +1,147 @@
+{
+  "bcp/1662/easter.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/communion/easter.html",
+    "fetched_at": "2026-12-13T23:42:17+00:00",
+    "bytes": 43063,
+    "sha256": "6adaac122884dab7c190aa70f330a72f4716b7af916c56128d80bb4b596e289d"
+  },
+  "bcp/1662/evening.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/daily/evening.html",
+    "fetched_at": "2026-12-13T23:12:15+00:00",
+    "bytes": 22089,
+    "sha256": "92332f64f3eb270119acf547bff0bf3fc56249f9baec0112e1dd6c94b02ccc4c"
+  },
+  "bcp/1662/morning.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/daily/morning.html",
+    "fetched_at": "2026-12-13T23:12:14+00:00",
+    "bytes": 29885,
+    "sha256": "7902d0a48ace50a15688d392e3092e92cbd40525e6fd3829d89ffe69d8c791f3"
+  },
+  "bcp/1928/EP.htm": {
+    "url": "https://justus.anglican.org/resources/bcp/1928/EP.htm",
+    "fetched_at": "2026-12-13T23:12:14+00:00",
+    "bytes": 47386,
+    "sha256": "96c2a0066656011016b9dcd1f7238227f1b6eca9de690323e1b13517c9c08b53"
+  },
+  "bcp/1928/MP.htm": {
+    "url": "https://justus.anglican.org/resources/bcp/1928/MP.htm",
+    "fetched_at": "2026-12-13T23:12:13+00:00",
+    "bytes": 58758,
+    "sha256": "3b245e81a66b8c8d68302c58b0d5da5993f7cf48f3d881fde7bc71c7b5450136"
+  },
+  "covert/Psalter/Bk1.html": {
+    "url": "http://prayer.covert.org/Psalter/Bk1.html",
+    "fetched_at": "2026-12-13T23:30:18+00:00",
+    "bytes": 93085,
+    "sha256": "55b2b6cc2e63f65c4c9374f47b25e7681a68d3453a4751e14d060720bea004ee"
+  },
+  "covert/Psalter/Bk2.html": {
+    "url": "http://prayer.covert.org/Psalter/Bk2.html",
+    "fetched_at": "2026-12-13T23:30:19+00:00",
+    "bytes": 61603,
+    "sha256": "d3d82463d19a08ca493d86bc5aa634dccc6e4246a05e2af1a24467e861dce3ab"
+  },
+  "covert/Psalter/Bk3.html": {
+    "url": "http://prayer.covert.org/Psalter/Bk3.html",
+    "fetched_at": "2026-12-13T23:30:19+00:00",
+    "bytes": 44523,
+    "sha256": "f63df354a98f5814ffb5d155949f09d753d031c42dabed7263bcd7f3865b5a65"
+  },
+  "covert/Psalter/Bk4.html": {
+    "url": "http://prayer.covert.org/Psalter/Bk4.html",
+    "fetched_at": "2026-12-13T23:30:20+00:00",
+    "bytes": 43113,
+    "sha256": "810aa3dc913a47eeb2a3ac6c6e7329efe736b6587339e67f39627d3c63c4760e"
+  },
+  "covert/Psalter/Bk5.html": {
+    "url": "http://prayer.covert.org/Psalter/Bk5.html",
+    "fetched_at": "2026-12-13T23:30:21+00:00",
+    "bytes": 91666,
+    "sha256": "a1a91a8127baea2206c26b49efc620c314270f41930515c664dfbaa210a469d7"
+  },
+  "covert/cycle.js": {
+    "url": "http://prayer.covert.org/cycle.js",
+    "fetched_at": "2026-12-13T23:12:09+00:00",
+    "bytes": 463,
+    "sha256": "f5323536e4b00fa53082aabff8f2c1334b530dc535064371479580b36bfd08ab"
+  },
+  "covert/include/antiphons.js": {
+    "url": "http://prayer.covert.org/include/antiphons.js",
+    "fetched_at": "2026-12-13T23:12:09+00:00",
+    "bytes": 56399,
+    "sha256": "9296d8af700bcaee85944424fbcbca0e916cdc79c674dd90152cb531074983d0"
+  },
+  "covert/include/prayerscripts.js": {
+    "url": "http://prayer.covert.org/include/prayerscripts.js",
+    "fetched_at": "2026-12-13T23:12:09+00:00",
+    "bytes": 30494,
+    "sha256": "ada7a26720ed756838218f8282533d79644955293bb8dc7c11be5797ea966674"
+  },
+  "covert/index.html": {
+    "url": "http://prayer.covert.org/",
+    "fetched_at": "2026-12-13T23:12:09+00:00",
+    "bytes": 149962,
+    "sha256": "5fa5e752c0f7666fdcc5f8e7ebeef5fcf7961ce5fc921b26bac3dd3118c1aa94"
+  },
+  "ordo/2026/ordo.html": {
+    "url": "http://ordo.covert.org/cspordo/2026/",
+    "fetched_at": "2026-09-06T23:24:37.880626+00:00",
+    "via": "StBedeReader/sources/2026/ordo.html",
+    "bytes": 519936,
+    "sha256": "8ff71b34f3b9f4f130fb2f8bcc07aaf8011f9165462ccdf8ee922b9dd3e855ab"
+  },
+  "ordo/2027/ordo.html": {
+    "url": "http://ordo.covert.org/cspordo/2027/",
+    "fetched_at": "2026-12-13T23:12:08+00:00",
+    "bytes": 526358,
+    "sha256": "b9450caca94960557c6031290159453dab376859378a4a0b03cb69a1d3335ba0"
+  },
+  "psalter/1662/psalms_1.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/psalter/psalms_1.html",
+    "fetched_at": "2026-12-13T23:12:12+00:00",
+    "bytes": 75242,
+    "sha256": "dfe2bb3f73d9a500814e7a37268b7d56b181982d59c4b0b24510f474007681f4"
+  },
+  "psalter/1662/psalms_2.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/psalter/psalms_2.html",
+    "fetched_at": "2026-12-13T23:12:12+00:00",
+    "bytes": 77255,
+    "sha256": "9a0b09860d07e7e1b62052b74d1732306ff6453ff20f08ac88cdf491ed413f7c"
+  },
+  "psalter/1662/psalms_3.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/psalter/psalms_3.html",
+    "fetched_at": "2026-12-13T23:12:12+00:00",
+    "bytes": 76084,
+    "sha256": "03910708b6661998f867c3427043c4fe888ba12986b38521b3de06844e80cc55"
+  },
+  "psalter/1662/psalms_4.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/psalter/psalms_4.html",
+    "fetched_at": "2026-12-13T23:12:13+00:00",
+    "bytes": 64949,
+    "sha256": "21d686ecd138ebea4fd729c907cc6c3438d9239d1a8e0a0a4eabf6cf1ac60dee"
+  },
+  "psalter/1662/psalms_5.html": {
+    "url": "https://www.eskimo.com/~lhowell/bcp1662/psalter/psalms_5.html",
+    "fetched_at": "2026-12-13T23:12:13+00:00",
+    "bytes": 20784,
+    "sha256": "2612a92c31631fae80df996dc439710913251a9ea352ab47595b426bde620c49"
+  },
+  "psalter/1928/Psalms1.htm": {
+    "url": "https://justus.anglican.org/resources/bcp/1928/Psalms1.htm",
+    "fetched_at": "2026-12-13T23:12:10+00:00",
+    "bytes": 178041,
+    "sha256": "f1c07c55f15adcb72a94953297bbd20818096d510a82abe2b4517d2323951a5a"
+  },
+  "psalter/1928/Psalms2.htm": {
+    "url": "https://justus.anglican.org/resources/bcp/1928/Psalms2.htm",
+    "fetched_at": "2026-12-13T23:12:10+00:00",
+    "bytes": 173598,
+    "sha256": "4177104070d78c4cff61aec0929558ac5a85bea8f612b88aa07e1d4968c0d37f"
+  },
+  "psalter/1928/Psalms3.htm": {
+    "url": "https://justus.anglican.org/resources/bcp/1928/Psalms3.htm",
+    "fetched_at": "2026-12-13T23:12:11+00:00",
+    "bytes": 172950,
+    "sha256": "6956f14c63733cf9f6a9ab6ef72df67c8fd5bc80abf26171ea25b5915d916199"
+  }
+}

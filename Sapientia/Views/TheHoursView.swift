@@ -9,6 +9,7 @@ struct TheHoursView: View {
 
   @Environment(\.dismiss) private var dismiss
   @State private var hourToPray: LittleHour?
+  @State private var officeToPray: DailyOffice?
   @State private var showReminders = false
   /// Bumped after an Amen so the rows and grid re-read the store.
   @State private var refreshToken = 0
@@ -38,6 +39,11 @@ struct TheHoursView: View {
       )
       .onDisappear { refreshToken += 1 }
     }
+    .fullScreenCover(item: $officeToPray) { office in
+      DailyOfficeReaderView(
+        office: office, day: day,
+        sequence: DailyOfficeSequence(calendar: calendar, liturgy: liturgy))
+    }
     .fullScreenCover(isPresented: $showReminders) {
       PrayerRemindersView()
         .onDisappear { refreshToken += 1 }
@@ -47,6 +53,13 @@ struct TheHoursView: View {
   private func content(now: Date) -> some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space6) {
       header
+
+      VStack(alignment: .leading, spacing: 0) {
+        SectionHeaderLabel(title: "Morning and Evening Prayer")
+        ForEach([DailyOffice.matins, .evensong], id: \.self) { office in
+          DailyOfficeRowView(office: office) { officeToPray = office }
+        }
+      }
 
       VStack(alignment: .leading, spacing: 0) {
         SectionHeaderLabel(title: "The Little Hours")
@@ -158,6 +171,50 @@ struct LittleHourRowView: View {
         .foregroundColor(SapientiaTheme.text.opacity(0.28))
     }
   }
+}
+
+// MARK: - Morning and Evening Prayer rows
+
+struct DailyOfficeRowView: View {
+  let office: DailyOffice
+  let onTap: () -> Void
+
+  var body: some View {
+    Button(action: onTap) {
+      HStack(alignment: .center, spacing: SapientiaTheme.space4) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text("\(DailyOfficeReaderModel.name(office)) — \(office.displayName)")
+            .font(.sapientiaHeading(20))
+            .foregroundColor(SapientiaTheme.text)
+          Text(caption)
+            .font(.sapientiaBody(13))
+            .foregroundColor(SapientiaTheme.muted)
+        }
+        Spacer(minLength: SapientiaTheme.space3)
+        Text("Read")
+          .font(.sapientiaBody(15))
+          .foregroundColor(SapientiaTheme.accent700)
+      }
+      .padding(.vertical, SapientiaTheme.space4)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .overlay(alignment: .bottom) {
+      Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
+    }
+  }
+
+  private var caption: String {
+    switch office {
+    case .matins: return "The psalms and lessons of the day, the Te Deum or its canticle, the Benedictus."
+    case .evensong: return "The psalms and lessons of the day, the Magnificat and the Nunc dimittis."
+    case .compline: return ""
+    }
+  }
+}
+
+extension DailyOffice: Identifiable {
+  var id: String { rawValue }
 }
 
 // Lets `LittleHour` drive `.fullScreenCover(item:)`.

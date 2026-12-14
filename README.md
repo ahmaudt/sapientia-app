@@ -22,7 +22,7 @@ An alternative to Brick, Opal, ScreenZen, Unpluq, and Blok — for those who wan
 ### Prayer & Recollection
 
 - **Prayer of St. Benedict at the threshold** — attempting to open a restricted app presents the prayer above, turning a moment of temptation into a moment of recollection
-- **The Daily Office** — Morning and Evening Prayer in the tradition of the [Ordinariate Daily Office](http://prayer.covert.org/)
+- **The Daily Office** — Morning and Evening Prayer and the Little Hours of *Divine Worship: Daily Office*, with each day's psalms and lessons from the Ordinariate's Ordo, bundled in the app (built by `scripts/daily-office/`)
 - **The Holy Rosary** — pray the mysteries with guided structure
 - **Catholic Ordinariate prayers** — a treasury of prayers from the Personal Ordinariates' Anglican patrimony
 - **A modern, meditative interface** — clean, calm design in the spirit of apps like Hallow
@@ -62,7 +62,7 @@ A companion macOS menu-bar app lives under `SapientiaMac` (`make mac-dev` to bui
 
 ## Acknowledgements
 
-Sapientia is based on [Foqos](https://github.com/awaseem/foqos) by Ali Waseem, an open-source NFC/QR app blocker released under the MIT License (see [LICENSE](LICENSE)). The Daily Office texts follow the tradition made available at [prayer.covert.org](http://prayer.covert.org/).
+Sapientia is based on [Foqos](https://github.com/awaseem/foqos) by Ali Waseem, an open-source NFC/QR app blocker released under the MIT License (see [LICENSE](LICENSE)). The order of the Daily Office follows the approved implementation at [prayer.covert.org](http://prayer.covert.org/); the psalms and lessons appointed each day come from the [Ordinariate Ordo](http://ordo.covert.org/cspordo/), the psalms from the 1928 BCP Coverdale psalter, and the lessons from the RSV-2CE.
 
 ## License
 

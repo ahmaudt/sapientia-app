@@ -63,89 +63,20 @@ struct OfficeReaderView: View {
   // MARK: - Chrome
 
   private func header(_ page: OfficeReaderPage) -> some View {
-    HStack(alignment: .firstTextBaseline) {
-      // Screens 26–30 show no way out of the office. In a full-screen cover
-      // that would strand the user, and the plan requires leaving early to be
-      // possible (it records nothing), so a hairline dismiss is added here.
-      Button {
-        dismiss()
-      } label: {
-        Image(systemName: "xmark")
-          .font(.system(size: 15, weight: .light))
-          .foregroundColor(SapientiaTheme.muted)
-          .frame(width: 44, height: 44)
-          .contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .accessibilityLabel("Leave the office")
-
-      Text(page.headerLeading)
-        .font(.sapientiaLabel(12))
-        .kerning(1.9)
-        .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.rubric)
-
-      Spacer(minLength: SapientiaTheme.space4)
-
-      Text(page.headerTrailing)
-        .font(.sapientiaLabel(11))
-        .kerning(1.8)
-        .textCase(.uppercase)
-        .foregroundColor(SapientiaTheme.muted)
-        .multilineTextAlignment(.trailing)
-    }
-    .padding(.leading, SapientiaTheme.space6 - 12)
-    .padding(.trailing, SapientiaTheme.space8)
-    .padding(.top, SapientiaTheme.space3)
-    .padding(.bottom, SapientiaTheme.space2)
-    .overlay(alignment: .bottom) {
-      Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
+    OfficeReaderHeader(leading: page.headerLeading, trailing: page.headerTrailing) {
+      dismiss()
     }
   }
 
-  @ViewBuilder
   private func footer(_ page: OfficeReaderPage) -> some View {
-    VStack(alignment: .leading, spacing: SapientiaTheme.space4) {
-      Rectangle()
-        .fill(SapientiaTheme.divider)
-        .frame(height: 1)
-
-      if page.isFinal {
-        Button("Amen") { finish() }
-          .buttonStyle(BlueprintPrimaryButtonStyle())
-          .padding(.horizontal, SapientiaTheme.space8)
-          .padding(.top, SapientiaTheme.space2)
-      } else {
-        HStack(alignment: .center, spacing: SapientiaTheme.space4) {
-          if let note = page.footerNote {
-            Text(note)
-              .font(.sapientiaItalic(14))
-              .foregroundColor(SapientiaTheme.muted)
-          }
-          Spacer(minLength: 0)
-          Button(page.actionLabel) { advance() }
-            .buttonStyle(BlueprintSecondaryButtonStyle(fontSize: 16))
-        }
-        .padding(.horizontal, SapientiaTheme.space8)
-      }
-    }
-    .padding(.bottom, SapientiaTheme.space6)
+    OfficeReaderFooter(page: page, onAdvance: advance, onFinish: finish)
   }
 
   private var unavailable: some View {
-    VStack(spacing: SapientiaTheme.space4) {
-      Text("The office is unavailable.")
-        .font(.sapientiaHeading(22))
-        .foregroundColor(SapientiaTheme.text)
-      Text("Its texts could not be read from the app bundle.")
-        .font(.sapientiaBody(15))
-        .foregroundColor(SapientiaTheme.muted)
-      Button("Close") { dismiss() }
-        .buttonStyle(BlueprintSecondaryButtonStyle())
-        .padding(.top, SapientiaTheme.space4)
-    }
-    .padding(SapientiaTheme.space8)
-    .multilineTextAlignment(.center)
+    OfficeUnavailableView(
+      title: "The office is unavailable.",
+      detail: "Its texts could not be read from the app bundle."
+    ) { dismiss() }
   }
 
   // MARK: - Actions

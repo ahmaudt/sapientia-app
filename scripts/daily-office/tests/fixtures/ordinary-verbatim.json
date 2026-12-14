@@ -1,0 +1,832 @@
+{
+ "absolution": {
+  "title": "",
+  "subtitle": "",
+  "rubric": "If a Priest or Deacon officiates, he says.",
+  "lines": [
+   {
+    "speaker": "Officiant",
+    "text": "May the Almighty and merciful Lord grant us absolution and remission of all our sins, true repentance, amendment of life, and the grace and consolation of his Holy Spirit. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "alma-redemptoris": {
+  "title": "Alma Redemptoris Mater.",
+  "subtitle": "",
+  "rubric": "From Advent through Candlemas:",
+  "lines": [
+   {
+    "speaker": "All",
+    "text": "Gracious Mother of our Redeemer, for ever abiding."
+   },
+   {
+    "speaker": "All",
+    "text": "Heaven's gateway, and star of ocean, O succour the people,"
+   },
+   {
+    "speaker": "All",
+    "text": "Who, though falling, strive to rise again."
+   },
+   {
+    "speaker": "All",
+    "text": "Thou Maiden who barest thy holy Creator, to the wonder of all nature;"
+   },
+   {
+    "speaker": "All",
+    "text": "Ever Virgin, after, as before thou receivedst that Ave"
+   },
+   {
+    "speaker": "All",
+    "text": "From the mouth of Gabriel; have compassion on us sinners."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "The Angel of the Lord announced unto Mary."
+   },
+   {
+    "speaker": "People",
+    "text": "And she conceived by the Holy Ghost."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Let us pray."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "WE beseech thee, O Lord, pour thy grace into our hearts: that, as we have known the Incarnation of thy Son Jesus Christ by the message of an Angel; so by his ✠ Cross and Passion we may be brought unto the glory of his Resurrection; through the same Jesus Christ thy Son our Lord. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "alma-redemptoris-christmas": {
+  "title": "Alma Redemptoris Mater.",
+  "subtitle": "",
+  "rubric": "From Advent through Candlemas:",
+  "lines": [
+   {
+    "speaker": "All",
+    "text": "Gracious Mother of our Redeemer, for ever abiding."
+   },
+   {
+    "speaker": "All",
+    "text": "Heaven's gateway, and star of ocean, O succour the people,"
+   },
+   {
+    "speaker": "All",
+    "text": "Who, though falling, strive to rise again."
+   },
+   {
+    "speaker": "All",
+    "text": "Thou Maiden who barest thy holy Creator, to the wonder of all nature;"
+   },
+   {
+    "speaker": "All",
+    "text": "Ever Virgin, after, as before thou receivedst that Ave"
+   },
+   {
+    "speaker": "All",
+    "text": "From the mouth of Gabriel; have compassion on us sinners."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "After Childbearing, O Virgin, thou didst remain inviolate."
+   },
+   {
+    "speaker": "People",
+    "text": "Intercede for us, O Mother of God."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Let us pray."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "O GOD, who by the fruitful virginity of Blessed Mary hast bestowed upon mankind the reward of eternal salvation: grant, we beseech thee, that we may know the help of her intercession, through whom we have been accounted worthy to receive the Author of our life, Jesus Christ thy Son our Lord. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "ave-regina": {
+  "title": "Ave, Regina Coelorum.",
+  "subtitle": "",
+  "rubric": "After Candlemas and through Wednesday in Holy Week:",
+  "lines": [
+   {
+    "speaker": "All",
+    "text": "QUEEN of the heavens, we hail thee,"
+   },
+   {
+    "speaker": "All",
+    "text": "Hail thee, Lady of all the Angels;"
+   },
+   {
+    "speaker": "All",
+    "text": "Thou the dawn, the door of morning"
+   },
+   {
+    "speaker": "All",
+    "text": "Whence the world's true light is risen:"
+   },
+   {
+    "speaker": "All",
+    "text": "Joy to thee, O Virgin glorious,"
+   },
+   {
+    "speaker": "All",
+    "text": "Beautiful beyond all other;"
+   },
+   {
+    "speaker": "All",
+    "text": "Hail, and farewell, O most gracious,"
+   },
+   {
+    "speaker": "All",
+    "text": "Intercede for us alway to Jesus."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Vouchsafe that I may praise thee, O holy Virgin."
+   },
+   {
+    "speaker": "People",
+    "text": "Give me strength against thine enemies."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Let us pray."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "GRANT us, O merciful God, protection in our weakness: that we who celebrate the memory of the holy Mother of God may, through the aid of her intercession, rise again from our sins. Through the same Christ our Lord. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "cantemus-domino": {
+  "title": "Cantemus Domino. The Song of Moses",
+  "subtitle": "Exodus 15:1-6, 11-13, 17-18",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "I WILL sing unto the Lord, for he hath triumphed gloriously; * the horse and his rider hath he thrown into the sea."
+   },
+   {
+    "speaker": "",
+    "text": "The Lord is my strength and song; * and he is become my salvation:"
+   },
+   {
+    "speaker": "",
+    "text": "He is my God and I will prepare him an habitation; * my father's God and I will exalt him."
+   },
+   {
+    "speaker": "",
+    "text": "The Lord is a man of war; * the Lord is his Name."
+   },
+   {
+    "speaker": "",
+    "text": "Pharaoh's chariots and his host hath he cast into the sea; * his chosen captains also are drowned in the Red Sea."
+   },
+   {
+    "speaker": "",
+    "text": "The depths have covered them; * they sank into the bottom as a stone."
+   },
+   {
+    "speaker": "",
+    "text": "Thy right hand, O Lord, is become glorious in power: * thy right hand, O Lord, hath dashed in pieces the enemy."
+   },
+   {
+    "speaker": "",
+    "text": "Who is like unto thee, O Lord, among the gods? * who is like thee, glorious in holiness, fearful in praises, doing wonders?"
+   },
+   {
+    "speaker": "",
+    "text": "Thou stretchedst out thy right hand; * the earth swallowed them."
+   },
+   {
+    "speaker": "",
+    "text": "Thou in thy mercy led forth the people which thou hast redeemed; * thou hast guided them in thy strength unto thy holy habitation."
+   },
+   {
+    "speaker": "",
+    "text": "Thou shalt bring them in, and plant them * in the mountain of thine inheritance,"
+   },
+   {
+    "speaker": "",
+    "text": "In the place, O Lord, which thou hast made for thee to dwell in; * in the sanctuary, O Lord, which thy hands have established."
+   },
+   {
+    "speaker": "",
+    "text": "The Lord shall reign * for ever and for ever."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ },
+ "ecce-deus": {
+  "title": "Ecce, Deus. The First Song of Isaiah",
+  "subtitle": "Isaiah 12:2-6",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "BEHOLD, God is my salvation; * I will trust and not be afraid:"
+   },
+   {
+    "speaker": "",
+    "text": "For the Lord God is my strength and my song; * he also is become my salvation."
+   },
+   {
+    "speaker": "",
+    "text": "Therefore with joy shall ye draw water * out of the wells of salvation."
+   },
+   {
+    "speaker": "",
+    "text": "And in that day shall ye say, * Praise the Lord, call upon his Name;"
+   },
+   {
+    "speaker": "",
+    "text": "Declare his doings among the people; * make mention that his Name is exalted."
+   },
+   {
+    "speaker": "",
+    "text": "Sing unto the Lord, for he hath done excellent things, * this is known in all the earth."
+   },
+   {
+    "speaker": "",
+    "text": "Cry out and shout, thou inhabitant of Zion; * for great is the Holy One of Israel in the midst of thee."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ },
+ "ep-responsory-alleluia": {
+  "title": "The Evening Responsory.",
+  "subtitle": "",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "Officiant",
+    "text": "✠ O LORD, open thou our lips."
+   },
+   {
+    "speaker": "People",
+    "text": "And our mouth shall show forth thy praise."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "✠ O GOD, make speed to save us."
+   },
+   {
+    "speaker": "People",
+    "text": "O LORD, make haste to help us."
+   },
+   {
+    "speaker": "All",
+    "text": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "All",
+    "text": "As it was in the beginning, is now and ever shall be, world without end. Amen.",
+    "gloria": true
+   },
+   {
+    "speaker": "All",
+    "text": "Alleluia."
+   }
+  ],
+  "pointed": false
+ },
+ "exhortation": {
+  "title": "",
+  "subtitle": "",
+  "rubric": "Or this exhortation, especially during Lent.",
+  "lines": [
+   {
+    "speaker": "Officiant",
+    "text": "DEARLY beloved, we have come together in the presence of Almighty God our heavenly Father, to render thanks for the great benefits that we have received at his hands, to set forth his most worthy praise, to hear his holy Word, and to ask, for ourselves and on behalf of others, those things that are necessary for our life and our salvation. And so that we may prepare ourselves in heart and mind to worship him, let us kneel in silence, and with penitent and obedient hearts confess our sins, that we may obtain forgiveness by his infinite goodness and mercy."
+   }
+  ],
+  "pointed": false
+ },
+ "grace-alleluia": {
+  "title": "The Grace",
+  "subtitle": "(2 Cor. xiii. 14.)",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "Officiant",
+    "text": "Let us bless the Lord. Alleluia. Alleluia."
+   },
+   {
+    "speaker": "People",
+    "text": "Thanks be to God. Alleluia. Alleluia."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "THE ✠ grace of our Lord Jesus Christ, and the love of God, and the fellowship of the Holy Ghost, be with us all evermore. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "invitatory-christmas": {
+  "title": "Christmas Invitatory.",
+  "subtitle": "",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "BEHOLD a virgin shall conceive and bear a son: * and shall call his Name Immanuel."
+   },
+   {
+    "speaker": "",
+    "text": "Unto us a child is born: * unto us a son is given."
+   },
+   {
+    "speaker": "",
+    "text": "In this was manifested the love of God towards us: * because that God sent his Only Begotten Son into the world that we might live through him."
+   },
+   {
+    "speaker": "",
+    "text": "Blessed be the God and Father of our Lord Jesus Christ: * who hath blessed us with all spiritual blessings in heavenly places in Christ."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ },
+ "invitatory-good-friday": {
+  "title": "Good Friday Invitatory.",
+  "subtitle": "",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "Behold the Lamb of God: * which taketh away the sin of the world."
+   },
+   {
+    "speaker": "",
+    "text": "He was wounded for our transgressions: * He was bruised for our iniquities."
+   },
+   {
+    "speaker": "",
+    "text": "The chastisement of our peace was upon him: * And with his stripes we are healed."
+   },
+   {
+    "speaker": "",
+    "text": "Herein is love, not that we loved God, but that he loved us: * and sent his Son to be the propitiation for our sins."
+   },
+   {
+    "speaker": "",
+    "text": "Worthy is the Lamb that was slain to receive power and riches and wisdom and strength: * and honor and glory and blessing."
+   }
+  ],
+  "pointed": true
+ },
+ "invitatory-whitsuntide": {
+  "title": "Whitsuntide Invitatory.",
+  "subtitle": "Ps 98:1, Ac 2:33, Gal 4:6, 2 Cor 3:18",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "O SING unto the Lord a new song: * for he hath done marvellous things."
+   },
+   {
+    "speaker": "",
+    "text": "Christ, being by the right hand of God exalted, and having received of the Father the promise of the Holy Ghost: * hath shed forth this, which ye now see and hear."
+   },
+   {
+    "speaker": "",
+    "text": "And because ye are sons: * God hath sent forth the Spirit of his Son into our hearts, crying, Abba, Father."
+   },
+   {
+    "speaker": "",
+    "text": "We all, with open face: * beholding as in a glass the glory of the Lord,"
+   },
+   {
+    "speaker": "",
+    "text": "Are changed into the same image from glory to glory: * even as by the Spirit of the Lord."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ },
+ "kyrie-pantokrator": {
+  "title": "Kyrie Pantokrator.",
+  "subtitle": "Prayer of Manasseh 1-2, 4, 6-7, 11-15.",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "Antiphon: Thou, O Lord, according to thy great goodness hast promised repentence and forgiveness * to them that have sinned against thee."
+   },
+   {
+    "speaker": "",
+    "text": "O Lord, Almighty God of our fathers, * Abraham, Isaac, and Jacob, and of their righteous seed;"
+   },
+   {
+    "speaker": "",
+    "text": "Who hast made heaven and earth, * with all the ornament thereof;"
+   },
+   {
+    "speaker": "",
+    "text": "Whom all men fear, * and tremble before thy power."
+   },
+   {
+    "speaker": "",
+    "text": "But thy merciful promise * is unmeasurable and unsearchable;"
+   },
+   {
+    "speaker": "",
+    "text": "For thou art the most high Lord, of great compassion, long-suffering, very merciful, * and repentest of the evils of men."
+   },
+   {
+    "speaker": "",
+    "text": "Thou, O Lord, according to thy great goodness hast promised repentence and forgiveness * to them that have sinned against thee."
+   },
+   {
+    "speaker": "",
+    "text": "And of thine infinite mercies hast appointed repentence unto sinners, * that they may be saved."
+   },
+   {
+    "speaker": "",
+    "text": "Now therefore I bow the knee of my heart, * beseeching thee of grace."
+   },
+   {
+    "speaker": "",
+    "text": "I have sinned, O Lord, I have sinned, * and I acknowledge mine iniquities:"
+   },
+   {
+    "speaker": "",
+    "text": "Wherefore I humbly beseech thee, forgive me, O Lord, forgive me * and destroy me not with mine iniquities."
+   },
+   {
+    "speaker": "",
+    "text": "Be not angry with me for ever, by reserving evil for me: * neither condemn me into the lower parts of the earth."
+   },
+   {
+    "speaker": "",
+    "text": "For thou art the God, even the God of them that repent: * and in me thou wilt show all thy goodness."
+   },
+   {
+    "speaker": "",
+    "text": "For thou wilt save me, that am unworthy, * according to thy great mercy."
+   },
+   {
+    "speaker": "",
+    "text": "Therefore I will praise thee for ever all the days of my life: * for all the powers of the heavens do praise thee,"
+   },
+   {
+    "speaker": "",
+    "text": "And thine is the glory * for ever and ever. Amen."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "Antiphon: Thou, O Lord, according to thy great goodness hast promised repentence and forgiveness * to them that have sinned against thee."
+   }
+  ],
+  "pointed": true
+ },
+ "mp-responsory-alleluia": {
+  "title": "The Morning Responsory.",
+  "subtitle": "",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "Officiant",
+    "text": "✠ O LORD, open thou our lips."
+   },
+   {
+    "speaker": "People",
+    "text": "And our mouth shall show forth thy praise."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "✠ O GOD, make speed to save us."
+   },
+   {
+    "speaker": "People",
+    "text": "O LORD, make haste to help us."
+   },
+   {
+    "speaker": "All",
+    "text": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "All",
+    "text": "As it was in the beginning, is now and ever shall be, world without end. Amen.",
+    "gloria": true
+   },
+   {
+    "speaker": "All",
+    "text": "Alleluia."
+   }
+  ],
+  "pointed": false
+ },
+ "phos-hilaron": {
+  "title": "Phos hilaron.",
+  "subtitle": "",
+  "rubric": "The following, or some other suitable hymn, may be sung or said.",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "O GRACIOUS Light,"
+   },
+   {
+    "speaker": "",
+    "text": "pure brightness of the everliving Father in heaven,"
+   },
+   {
+    "speaker": "",
+    "text": "O Jesus Christ, holy and blessed!"
+   },
+   {
+    "speaker": "",
+    "text": "Now as we come to the setting of the sun,"
+   },
+   {
+    "speaker": "",
+    "text": "and our eyes behold the vesper light,"
+   },
+   {
+    "speaker": "",
+    "text": "we sing thy praises, O God: Father, Son, and Holy Spirit."
+   },
+   {
+    "speaker": "",
+    "text": "Thou art worthy at all times to be praised by happy voices,"
+   },
+   {
+    "speaker": "",
+    "text": "O Son of God, O Giver of life,"
+   },
+   {
+    "speaker": "",
+    "text": "and to be glorified through all the worlds."
+   }
+  ],
+  "pointed": false
+ },
+ "regina-coeli": {
+  "title": "Regina Coeli.",
+  "subtitle": "",
+  "rubric": "During Eastertide until First Evensong of Trinity Sunday:",
+  "lines": [
+   {
+    "speaker": "All",
+    "text": "O Queen of heaven, be joyful, alleluia;"
+   },
+   {
+    "speaker": "All",
+    "text": "Because he whom so meetly thou barest, alleluia,"
+   },
+   {
+    "speaker": "All",
+    "text": "Hath arisen, as he promised, alleluia:"
+   },
+   {
+    "speaker": "All",
+    "text": "Pray for us to the Father, alleluia."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Rejoice and be glad, O Virgin Mary, alleluia."
+   },
+   {
+    "speaker": "People",
+    "text": "For the Lord is risen indeed, alleluia."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Let us pray."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "O GOD, who, by the resurrection of thy Son Jesus Christ didst vouchsafe to give gladness unto the world: Grant, we beseech thee, that we, being holpen by the Virgin Mary, his Mother, may attain unto the joys of everlasting life. Through the same Christ our Lord. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "salvator-mundi": {
+  "title": "Salvator Mundi.",
+  "subtitle": "",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "O SAVIOUR of the world, the Son, Lord Jesus, * stir up thy strength, and help us, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "By thy Cross and precious Blood thou hast redeemed us; * save us and help us, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "Thou didst save thy disciples when they were ready to perish: * hear us and save us, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "Let the pitifulness of thy great mercy * loose us from our sins, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "Make thyself known as our Saviour and mighty Deliverer: * O save us that we may praise thee, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "Draw near from the throne of thy glory, according to thy promise: * look down and hear our crying, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "Come now and dwell with us, O Lord Christ Jesus: * Abide with us for ever, we humbly beseech thee."
+   },
+   {
+    "speaker": "",
+    "text": "And when thou shalt appear with power and great glory: * may we be made like unto thee, in thy glorious Kingdom."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ },
+ "salve-regina": {
+  "title": "Salve Regina.",
+  "subtitle": "",
+  "rubric": "From First Evensong of Trinity Sunday until the Eve of Advent Sunday:",
+  "lines": [
+   {
+    "speaker": "All",
+    "text": "Hail, holy Queen, Mother of mercy,"
+   },
+   {
+    "speaker": "All",
+    "text": "our life, our sweetness, and our hope."
+   },
+   {
+    "speaker": "All",
+    "text": "To thee do we cry, poor banished children of Eve;"
+   },
+   {
+    "speaker": "All",
+    "text": "to thee do we send up our sighs,"
+   },
+   {
+    "speaker": "All",
+    "text": "mourning and weeping in this vale of tears."
+   },
+   {
+    "speaker": "All",
+    "text": "Turn then, most gracious advocate,"
+   },
+   {
+    "speaker": "All",
+    "text": "thine eyes of mercy towards us;"
+   },
+   {
+    "speaker": "All",
+    "text": "and after this our exile,"
+   },
+   {
+    "speaker": "All",
+    "text": "show unto us the blessed fruit of thy womb, Jesus."
+   },
+   {
+    "speaker": "All",
+    "text": "O clement, O loving, O sweet Virgin Mary."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Pray for us, O holy Mother of God."
+   },
+   {
+    "speaker": "People",
+    "text": "That we may be made worthy of the promises of Christ."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Let us pray."
+   },
+   {
+    "speaker": "Officiant",
+    "text": "Almighty and everlasting God, who by the cooperation of the Holy Ghost, didst prepare the body and soul of the glorious Virgin Mother Mary to become a habitation meet for thy Son: Grant that as we rejoice in her commemoration, we may be delivered by her loving intercession from our present evils and from eternal death. Through the same Christ our Lord. Amen."
+   }
+  ],
+  "pointed": false
+ },
+ "surge-illuminare": {
+  "title": "Surge, Illuminare. The Third Song of Isaiah",
+  "subtitle": "Isaiah 60:1-3, 11a, 14c, 18-19",
+  "rubric": "",
+  "lines": [
+   {
+    "speaker": "",
+    "text": "ARISE, shine; for thy light is come, * and the glory of the Lord is risen upon thee."
+   },
+   {
+    "speaker": "",
+    "text": "For, behold, the darkness shall cover the earth; * and gross darkness the people:"
+   },
+   {
+    "speaker": "",
+    "text": "But the Lord shall arise upon thee, * and his glory shall be seen upon thee."
+   },
+   {
+    "speaker": "",
+    "text": "And the Gentiles shall come to thy light, * and kings to the brightness of thy rising."
+   },
+   {
+    "speaker": "",
+    "text": "Therefore thy gates shall be open continually; * they shall not be shut day nor night."
+   },
+   {
+    "speaker": "",
+    "text": "They shall call thee, The City of the Lord, * The Zion of the Holy One of Israel."
+   },
+   {
+    "speaker": "",
+    "text": "Violence shall no more be heard in thy land, * wasting nor destruction within thy borders."
+   },
+   {
+    "speaker": "",
+    "text": "But thou shalt call thy walls, Salvation, * and thy gates Praise."
+   },
+   {
+    "speaker": "",
+    "text": "The sun shall no more be thy light by day; * neither for brightness shall the moon give light unto thee:"
+   },
+   {
+    "speaker": "",
+    "text": "But the Lord shall be unto thee an everlasting light, * and thy God thy glory."
+   },
+   {
+    "speaker": "",
+    "text": "Glory be to the Father, and to the Son, * and to the Holy Ghost.",
+    "gloria": true
+   },
+   {
+    "speaker": "",
+    "text": "As it was in the beginning, is now and ever shall be, * world without end. Amen.",
+    "gloria": true
+   }
+  ],
+  "pointed": true
+ }
+}

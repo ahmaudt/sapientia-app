@@ -1,0 +1,362 @@
+{
+ "choices": [
+  {
+   "date": "2026-11-30",
+   "office": "ep",
+   "took": "96, 100",
+   "set_aside": "116-117"
+  },
+  {
+   "date": "2026-11-30",
+   "office": "ep",
+   "took": "Ez 47:1-12 or Sir 14:20-end",
+   "set_aside": "Sir 14:20-end"
+  },
+  {
+   "date": "2026-11-30",
+   "office": "ep",
+   "took": "Jn 12:20-32 or 1 Cor 4:9-16",
+   "set_aside": "1 Cor 4:9-16"
+  },
+  {
+   "date": "2026-12-28",
+   "office": "ep",
+   "took": "Bar 4:21-27 or Gn 37:13-20",
+   "set_aside": "Gn 37:13-20"
+  },
+  {
+   "date": "2027-01-25",
+   "office": "ep",
+   "took": "119:XII-XIV",
+   "set_aside": "96, 98"
+  },
+  {
+   "date": "2027-01-25",
+   "office": "ep",
+   "took": "Jer 1:4-10 or Sir 39:1-10",
+   "set_aside": "Sir 39:1-10"
+  },
+  {
+   "date": "2027-01-25",
+   "office": "ep",
+   "took": "Phil 3:1-14 or Acts 26:1-23",
+   "set_aside": "Acts 26:1-23"
+  },
+  {
+   "date": "2027-03-28",
+   "office": "ep",
+   "took": "113-114",
+   "set_aside": "118"
+  },
+  {
+   "date": "2027-04-22",
+   "office": "ep",
+   "took": "59-60",
+   "set_aside": "114-115"
+  },
+  {
+   "date": "2027-05-03",
+   "office": "ep",
+   "took": "139",
+   "set_aside": "119:IV-V"
+  },
+  {
+   "date": "2027-05-03",
+   "office": "ep",
+   "took": "Jb 23:1-12 or Is 30:15-21",
+   "set_aside": "Is 30:15-21"
+  },
+  {
+   "date": "2027-05-03",
+   "office": "ep",
+   "took": "Jn 1:43-end or Jn 17:1-8",
+   "set_aside": "Jn 17:1-8"
+  },
+  {
+   "date": "2027-05-05",
+   "office": "ep",
+   "took": "Dn 3:29-37 (Song of the Three Children 29-37) or Ez 1:4-5,26-end",
+   "set_aside": "Ez 1:4-5,26-end"
+  },
+  {
+   "date": "2027-05-05",
+   "office": "ep",
+   "took": "Mt 28:16-end or Mk 16:14-19",
+   "set_aside": "Mk 16:14-19"
+  },
+  {
+   "date": "2027-05-14",
+   "office": "ep",
+   "took": "33",
+   "set_aside": "48, 122"
+  },
+  {
+   "date": "2027-05-14",
+   "office": "ep",
+   "took": "1 Sm 16:1-13 or 1 Sm 2:27-35",
+   "set_aside": "1 Sm 2:27-35"
+  },
+  {
+   "date": "2027-05-14",
+   "office": "ep",
+   "took": "1 Cor 4:1-8 or Mt 11:25-end",
+   "set_aside": "Mt 11:25-end"
+  },
+  {
+   "date": "2027-06-10",
+   "office": "ep",
+   "took": "59-60",
+   "set_aside": "8, 84"
+  },
+  {
+   "date": "2027-07-22",
+   "office": "ep",
+   "took": "41-42",
+   "set_aside": "13, 16"
+  },
+  {
+   "date": "2027-07-22",
+   "office": "ep",
+   "took": "Zep 3:14-end or 1 Sm 16:14-end",
+   "set_aside": "1 Sm 16:14-end"
+  },
+  {
+   "date": "2027-07-22",
+   "office": "ep",
+   "took": "Mk 15:40-end or Lk 8:1-3",
+   "set_aside": "Lk 8:1-3"
+  },
+  {
+   "date": "2027-08-24",
+   "office": "ep",
+   "took": "15, 67",
+   "set_aside": "112-113"
+  },
+  {
+   "date": "2027-08-24",
+   "office": "ep",
+   "took": "Is 49:1-13 or Gn 28:10-17",
+   "set_aside": "Gn 28:10-17"
+  },
+  {
+   "date": "2027-08-24",
+   "office": "ep",
+   "took": "Mt 10:16-22 or Jn 1:43-end",
+   "set_aside": "Jn 1:43-end"
+  },
+  {
+   "date": "2027-09-08",
+   "office": "ep",
+   "took": "122,127,147",
+   "set_aside": "110-111, 113"
+  },
+  {
+   "date": "2027-09-08",
+   "office": "ep",
+   "took": "Ez 44:1-4 or 1 Sm 1:19-28",
+   "set_aside": "1 Sm 1:19-28"
+  },
+  {
+   "date": "2027-09-08",
+   "office": "ep",
+   "took": "Rv 7:9-12 or Gal 4:1-7",
+   "set_aside": "Gal 4:1-7"
+  },
+  {
+   "date": "2027-09-24",
+   "office": "ep",
+   "took": "111, 127, 147",
+   "set_aside": "110, 113, 122"
+  },
+  {
+   "date": "2027-09-24",
+   "office": "ep",
+   "took": "1 Sm 2:1-10 or Wis 9:1-12",
+   "set_aside": "Wis 9:1-12"
+  },
+  {
+   "date": "2027-09-24",
+   "office": "ep",
+   "took": "Mt 1:18-23 or Gal 4:1-5",
+   "set_aside": "Gal 4:1-5"
+  },
+  {
+   "date": "2027-09-29",
+   "office": "ep",
+   "took": "34, 150",
+   "set_aside": "89:I"
+  },
+  {
+   "date": "2027-09-29",
+   "office": "ep",
+   "took": "Dn 10:4-end or Dn 12:1-4",
+   "set_aside": "Dn 12:1-4"
+  },
+  {
+   "date": "2027-09-29",
+   "office": "ep",
+   "took": "Rv 5 or Rv 8:1-6",
+   "set_aside": "Rv 8:1-6"
+  },
+  {
+   "date": "2027-10-18",
+   "office": "ep",
+   "took": "67, 96",
+   "set_aside": "41, 43"
+  },
+  {
+   "date": "2027-10-18",
+   "office": "ep",
+   "took": "Sir 38:1-14 or Is 55",
+   "set_aside": "Is 55"
+  },
+  {
+   "date": "2027-10-18",
+   "office": "ep",
+   "took": "Col 4:7-end or Lk 1:1-4",
+   "set_aside": "Lk 1:1-4"
+  },
+  {
+   "date": "2027-10-28",
+   "office": "ep",
+   "took": "116-117",
+   "set_aside": "18:I"
+  },
+  {
+   "date": "2027-10-28",
+   "office": "ep",
+   "took": "Jer 3:11-18 or Sir 15:11-20",
+   "set_aside": "Sir 15:11-20"
+  },
+  {
+   "date": "2027-10-28",
+   "office": "ep",
+   "took": "Eph 2:11-end or Jas 1:12-end",
+   "set_aside": "Jas 1:12-end"
+  },
+  {
+   "date": "2027-11-30",
+   "office": "ep",
+   "took": "96, 100",
+   "set_aside": "116-117"
+  },
+  {
+   "date": "2027-11-30",
+   "office": "ep",
+   "took": "Ez 47:1-12 or Sir 14:20-end",
+   "set_aside": "Sir 14:20-end"
+  },
+  {
+   "date": "2027-11-30",
+   "office": "ep",
+   "took": "Jn 12:20-32 or 1 Cor 4:9-16",
+   "set_aside": "1 Cor 4:9-16"
+  },
+  {
+   "date": "2027-12-28",
+   "office": "ep",
+   "took": "Bar 4:21-27 or Gn 37:13-20",
+   "set_aside": "Gn 37:13-20"
+  }
+ ],
+ "te_deum_disagreements": [],
+ "set_aside_rows": [
+  {
+   "date": "2027-07-26",
+   "office": "MP",
+   "why": "region Can",
+   "psalms": "19",
+   "lessons": "Ex 20:1-17 ♦ Mt 13:18-23"
+  },
+  {
+   "date": "2027-07-26",
+   "office": "EP",
+   "why": "region Can",
+   "psalms": "36",
+   "lessons": "Jer 2:1-3, 7-8, 12-13 ♦ Mt 13:10-17"
+  },
+  {
+   "date": "2027-09-24",
+   "office": "MP",
+   "why": "local (Cathedral)",
+   "psalms": "69",
+   "lessons": "1 Mc 7:1-20 ♦ 1 Thes 2:1-16"
+  },
+  {
+   "date": "2027-09-24",
+   "office": "EP",
+   "why": "local (Cathedral)",
+   "psalms": "73",
+   "lessons": "1 Mc 7:21-end ♦ Jn 19:31-end"
+  },
+  {
+   "date": "2027-09-25",
+   "office": "EP 1",
+   "why": "local (Cathedral)",
+   "psalms": "110, 113, 122",
+   "lessons": "Wis 9:1-12 ♦ Gal 4:1-5"
+  },
+  {
+   "date": "2027-09-26",
+   "office": "MP",
+   "why": "local (Cathedral)",
+   "psalms": "45-46, 87",
+   "lessons": "Is 52:7-12 ♦ Heb 2:5-end"
+  },
+  {
+   "date": "2027-09-26",
+   "office": "EP 2",
+   "why": "local (Cathedral)",
+   "psalms": "111, 127, 147 or 110, 113, 122",
+   "lessons": "1 Sm 2:1-10 or Wis 9:1-12 ♦ Mt 1:18-23 or Gal 4:1-5"
+  }
+ ],
+ "ordinary_sources": {
+  "absolution": "PenitentialRite",
+  "alma-redemptoris": "AlmaRedemptorisMaterHymn + AngelusPrayer",
+  "alma-redemptoris-christmas": "AlmaRedemptorisMaterHymn + InviolatePrayer",
+  "apostles-creed": "ApostlesCreed",
+  "ave-regina": "AveReginaCoelorum",
+  "benedicite": "Benedicite",
+  "benedictus": "Benedictus",
+  "benedictus-es": "Benedictus_es",
+  "cantemus-domino": "CantemusDomino",
+  "chrysostom": "Closing",
+  "collect-aid": "CollectForAid",
+  "collect-grace": "CollectForGrace",
+  "collect-peace-ep": "CollectForPeaceEvening",
+  "collect-peace-mp": "CollectForPeaceMorning",
+  "confession-bidding": "PenitentialRite",
+  "ecce-deus": "EcceDeus",
+  "ep-responsory": "ResponsoryE",
+  "ep-responsory-alleluia": "ResponsoryE with checkAlleluia()",
+  "ep-suffrages": "SuffragesA",
+  "exhortation": "Exhortation",
+  "general-confession": "PenitentialRite",
+  "grace": "Closing",
+  "grace-alleluia": "Closing with ClosingAlleluia",
+  "invitatory-christmas": "ChristmasInvitatory",
+  "invitatory-good-friday": "GoodFridayInvitatory",
+  "invitatory-whitsuntide": "WhitsuntideInvitatory",
+  "jubilate": "JubilateDeo",
+  "kyrie-pantokrator": "KyriePantokrator",
+  "lesser-litany": "PaterNoster (lay column)",
+  "lesser-litany-clergy": "PaterNoster (clergy column)",
+  "lesson-announce": "Lesson()",
+  "lesson-ending": "EndLesson",
+  "lords-prayer": "PaterNoster",
+  "magnificat": "Magnificat",
+  "mp-responsory": "Responsory",
+  "mp-responsory-alleluia": "Responsory with checkAlleluia()",
+  "mp-suffrages": "SuffragesA",
+  "nunc-dimittis": "Nunc_dimittis",
+  "pascha-nostrum": "Paschanostrum",
+  "phos-hilaron": "PhosHilaron (first column)",
+  "regina-coeli": "ReginaCoeli",
+  "salvator-mundi": "SalvatorMundi",
+  "salve-regina": "SalveRegina",
+  "surge-illuminare": "SurgeIlluminare",
+  "te-deum": "TeDeum",
+  "venite": "Venite"
+ }
+}

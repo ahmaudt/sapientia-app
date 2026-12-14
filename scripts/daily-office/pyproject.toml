@@ -1,0 +1,16 @@
+[project]
+name = "sapientia-daily-office"
+version = "0.1.0"
+description = "Build-time pipeline: Ordo + RSV-2CE + 1928 Coverdale psalter + covert ordinary -> daily-office.json"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: needs the Ignatius RSV-2CE .epub (DAILY_OFFICE_BIBLE_EPUB)",
+]

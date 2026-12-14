@@ -75,7 +75,7 @@ struct OfficePageView: View {
 
   private func devotionPage(_ devotion: Devotion, note: String) -> some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space6) {
-      kicker(devotion.title)
+      officeKicker(devotion.title)
 
       Text(note)
         .readingRubric()
@@ -100,7 +100,7 @@ struct OfficePageView: View {
   private func openingPage(responsory: [Versicle], gloria: [Versicle], hymn: Hymn) -> some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space6) {
       VStack(alignment: .leading, spacing: SapientiaTheme.space3) {
-        kicker("The Responsory")
+        officeKicker("The Responsory")
         // The Gloria answers the opening versicle and is said straight on from
         // it, so it is set in the same voice — one continuous responsory, not
         // a separate labelled block. (After a psalm it *is* labelled, because
@@ -116,7 +116,7 @@ struct OfficePageView: View {
       rule()
 
       VStack(alignment: .leading, spacing: SapientiaTheme.space4) {
-        kicker("Office Hymn · \(hymn.latin)")
+        officeKicker("Office Hymn · \(hymn.latin)")
         ForEach(Array(hymn.verses.enumerated()), id: \.offset) { _, verse in
           Text(verse)
             .readingText()
@@ -134,7 +134,7 @@ struct OfficePageView: View {
 
   private func psalmPage(_ psalm: Psalm, gloria: String) -> some View {
     VStack(alignment: .leading, spacing: SapientiaTheme.space4) {
-      kicker("\(psalm.number) · \(psalm.latin)")
+      officeKicker("\(psalm.number) · \(psalm.latin)")
 
       VStack(alignment: .leading, spacing: SapientiaTheme.space2) {
         ForEach(Array(psalm.verses.enumerated()), id: \.offset) { index, verse in
@@ -213,7 +213,7 @@ extension OfficeFinalSection {
     case .chapter:
       VStack(alignment: .leading, spacing: SapientiaTheme.space3) {
         if let title {
-          kicker(title)
+          officeKicker(title)
         }
         Text(body)
           .readingText()
@@ -233,7 +233,7 @@ extension OfficeFinalSection {
     case .collect:
       VStack(alignment: .leading, spacing: SapientiaTheme.space3) {
         if let title {
-          kicker(title)
+          officeKicker(title)
         }
         Text(body)
           .readingText()
@@ -256,7 +256,7 @@ extension OfficeFinalSection {
 // MARK: - Kicker
 
 /// The section label over each part of the office: tracked capitals in rubric.
-private func kicker(_ text: String) -> some View {
+func officeKicker(_ text: String) -> some View {
   Text(text)
     .font(.sapientiaLabel(12))
     .kerning(1.9)
