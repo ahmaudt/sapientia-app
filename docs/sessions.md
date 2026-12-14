@@ -4,7 +4,8 @@ A running summary of coding sessions, newest first. See `AGENTS.md` for what bel
 
 ## 2026-12-14 — Home shows Morning and Evening Prayer
 
-**Built** on `feature/home-daily-office` (not yet released).
+**Shipped** — `feature/home-daily-office` squashed to `develop` (`39a4547`); `release/1.3.2`
+uploaded 1.3.2 (2) to TestFlight (delivery `efd349ca-0375-4b86-b81d-b95942f6fd3c`).
 
 - Home's office section is now "The Daily Office" (was "The Little Hours"). Morning and Evening
   Prayer appear in it, ordered by time among the Little Hours, but only when their reminder is
