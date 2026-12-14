@@ -2,6 +2,45 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-13 — Morning and Evening Prayer, released as 1.3.0
+
+**Shipped** — `feature/morning-evening-prayer` (`cd280a5`) squashed to `develop` as `b7ab5ec`;
+`release/1.3.0` uploaded 1.3.0 (2) to TestFlight (delivery `d2660dfe-eede-484a-bd07-8037fd3c32f5`).
+
+- Morning Prayer (Matins) and Evening Prayer (Evensong) in the office reader, from a new section
+  on The Hours. Ten pages each: preparation, responsory and invitatory, the psalms, two lessons
+  each followed by its canticle, creed and prayers, the collects; Evensong ends on the Marian
+  antiphon.
+- `scripts/daily-office/` builds `daily-office.json` the St. Bede way: every day in coverage is
+  complete or listed in `anomalies.json`, which fails the build. 2026-11-29 to 2027-12-31, 398
+  days, 1,232 passages, 0 anomalies; deterministic, and a fresh clone rebuilds it byte for byte.
+- Sources: the 2027 Ordo for what is appointed; RSV-2CE from the Ignatius ePub for the lessons;
+  the 1928 BCP Coverdale psalter (all 59 verses of Pss 120–128 already in `offices-data.js` match
+  1928, 13 differ from 1662); covert.org only for the fixed order, each text checked against its
+  1928/1662 original with an explicit allowlist.
+
+**Decided**
+
+- covert.org supplies only what does not change day to day. Its gaps in the Little Hours (the
+  Angelus named but not printed) are why.
+- RSV-2CE for the TestFlight beta only. Before the App Store: permission from the NCC and
+  Ignatius, or a public-domain translation. The acknowledgements claim no permission.
+- The Ordo's psalms are used, not covert's 30-day cycle; the Ordo is the primary source and the
+  lectionary permits either. In "or" cells the first option is taken (43 days,
+  `build-report.json`).
+- Morning and Evening Prayer record nothing at Amen and stay out of the week grid, whose
+  denominator counts the Little Hours.
+- `scripts/daily-office/sources/**` is stored byte-exact (`.gitattributes -text`): the manifest's
+  sha256 checks would fail on a line-ending-normalised checkout.
+
+**Open**
+
+- The bundle ends 2027-12-31; the 2028 Ordo must be added before Advent 2027.
+- The general confession and collect for grace wording is covert's; not yet checked against a
+  printed DW:DO.
+- Notices for Matins and Evensong (`DailyOfficeNotificationScheduler`, `c28a0e4`) are still
+  unwired.
+
 ## 2026-12-13 — The prayer-book redesign, released as 1.2.0
 
 **Shipped** — `feature/prayer-book-redesign` (`4d66994`) squashed to `develop` as `56aee28`;
