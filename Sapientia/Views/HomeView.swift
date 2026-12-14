@@ -38,9 +38,10 @@ struct HomeView: View {
   // Settings View
   @State var showSettingsView = false
 
-  // The Little Hours
+  // The Daily Office
   @State var showTheHoursView = false
   @State var hourToPray: LittleHour? = nil
+  @State var officeToPray: DailyOffice? = nil
 
   // Active session view
   @State var showActiveProfileSessionView = false
@@ -137,7 +138,8 @@ struct HomeView: View {
         },
         onNewSession: { showStartProfilePicker = true },
         onOpenHours: { showTheHoursView = true },
-        onPrayHour: { hour in hourToPray = hour }
+        onPrayHour: { hour in hourToPray = hour },
+        onPrayOffice: { office in officeToPray = office }
       )
     )
     .refreshable {

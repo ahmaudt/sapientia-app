@@ -50,6 +50,9 @@ extension HomeView {
         // Praying straight from Home, without the intervening Hours screen.
         OfficeReaderView(hour: hour)
       }
+      .fullScreenCover(item: $officeToPray) { office in
+        DailyOfficeReaderView(office: office)
+      }
       .sheet(item: $profileToShowStats) { profile in
         ProfileInsightsView(profile: profile)
       }

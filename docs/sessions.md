@@ -2,6 +2,27 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-14 — Home shows Morning and Evening Prayer
+
+**Built** on `feature/home-daily-office` (not yet released).
+
+- Home's office section is now "The Daily Office" (was "The Little Hours"). Morning and Evening
+  Prayer appear in it, ordered by time among the Little Hours, but only when their reminder is
+  on. Tapping one opens `DailyOfficeReaderView`.
+- `LittleHoursSection` was renamed to `HomeOfficeSection`, and its tests to
+  `HomeOfficeSectionTests`. Little Hours rows still come from `LittleHoursRowModel`.
+
+**Decided**
+
+- Morning and Evening Prayer rows show only their reminder time, with no kept or "Pray" state,
+  because those offices are not recorded in `KeptHoursStore`. The summary still counts only the
+  Little Hours as kept. Its "next" clause names Matins or Evensong when one is the next office to
+  come ("None kept yet · Matins at 8:45").
+- Little Hours with their reminder off are still listed (dimmed), as before. Only Morning and
+  Evening Prayer are filtered by reminder.
+
+**Open** — Tapping a Morning or Evening Prayer row on Home has not been tried on a device.
+
 ## 2026-12-14 — Reminders for Morning and Evening Prayer
 
 **Shipped** — `feature/morning-evening-reminders` squashed to `develop`; `release/1.3.1` uploaded

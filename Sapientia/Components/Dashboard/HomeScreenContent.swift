@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The Home screen's scrollable content (screen 02): date header, alerts,
-/// feast card, the day's Little Hours, rules list, stats grid, and the
+/// feast card, the day's office, rules list, stats grid, and the
 /// New-session CTA. Pure presentation — all behavior arrives through
 /// `HomeScreenActions`.
 struct HomeScreenActions {
@@ -18,6 +18,7 @@ struct HomeScreenActions {
   let onNewSession: () -> Void
   let onOpenHours: () -> Void
   let onPrayHour: (LittleHour) -> Void
+  let onPrayOffice: (DailyOffice) -> Void
 }
 
 struct HomeScreenContent: View {
@@ -68,9 +69,10 @@ struct HomeScreenContent: View {
 
         // The day's office sits beside the day's feast. Shown whether or not
         // any rules exist — a user with no profiles still prays.
-        LittleHoursSection(
+        HomeOfficeSection(
           onOpenHours: actions.onOpenHours,
-          onPrayHour: actions.onPrayHour
+          onPrayHour: actions.onPrayHour,
+          onPrayOffice: actions.onPrayOffice
         )
         .padding(.horizontal, 16)
 
