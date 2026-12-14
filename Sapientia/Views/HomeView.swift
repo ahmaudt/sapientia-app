@@ -204,6 +204,7 @@ struct HomeView: View {
         refreshAlerts()
         CollectReminderScheduler().reschedule()
         OfficeNotificationScheduler().reschedule()
+        DailyOfficeNotificationScheduler().reschedule()
       } else if newPhase == .background {
         unloadApp()
       }
@@ -217,6 +218,7 @@ struct HomeView: View {
       // windows fresh and restores anything an older build had removed.
       CollectReminderScheduler().reschedule()
       OfficeNotificationScheduler().reschedule()
+      DailyOfficeNotificationScheduler().reschedule()
     }
     .onReceive(strategyManager.$errorMessage) { errorMessage in
       guard let message = errorMessage, !showActiveProfileSessionView else { return }

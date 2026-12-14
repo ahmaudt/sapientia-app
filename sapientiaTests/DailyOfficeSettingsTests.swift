@@ -30,9 +30,11 @@ final class DailyOfficeSettingsTests: XCTestCase {
     XCTAssertEqual(DailyOfficeSettings.minutes(for: .compline), 21 * 60)
   }
 
-  func testAllThreeOfficesRemindByDefault() {
+  /// A reminder is something the user creates: an update must not start
+  /// ringing offices nobody asked for.
+  func testNoOfficeRemindsUntilTurnedOn() {
     for office in DailyOffice.allCases {
-      XCTAssertTrue(DailyOfficeSettings.isEnabled(office), "\(office.rawValue) should default on")
+      XCTAssertFalse(DailyOfficeSettings.isEnabled(office), "\(office.rawValue) should default off")
     }
   }
 
@@ -69,8 +71,10 @@ final class DailyOfficeSettingsTests: XCTestCase {
   func testDisablingAnOfficePersistsAndLeavesTheOthersOn() {
     DailyOfficeSettings.setEnabled(false, for: .evensong)
     XCTAssertFalse(DailyOfficeSettings.isEnabled(.evensong))
+    XCTAssertFalse(DailyOfficeSettings.isEnabled(.matins))
+    DailyOfficeSettings.setEnabled(true, for: .matins)
     XCTAssertTrue(DailyOfficeSettings.isEnabled(.matins))
-    XCTAssertTrue(DailyOfficeSettings.isEnabled(.compline))
+    XCTAssertFalse(DailyOfficeSettings.isEnabled(.evensong))
   }
 
   func testSundayPreferencePersists() {
@@ -91,13 +95,13 @@ final class DailyOfficeSettingsTests: XCTestCase {
 
   func testResetRestoresEveryDefault() {
     DailyOfficeSettings.setMinutes(1, for: .matins)
-    DailyOfficeSettings.setEnabled(false, for: .compline)
+    DailyOfficeSettings.setEnabled(true, for: .compline)
     DailyOfficeSettings.remindsOnSundays = false
 
     DailyOfficeSettings.reset()
 
     XCTAssertEqual(DailyOfficeSettings.minutes(for: .matins), 8 * 60 + 45)
-    XCTAssertTrue(DailyOfficeSettings.isEnabled(.compline))
+    XCTAssertFalse(DailyOfficeSettings.isEnabled(.compline))
     XCTAssertTrue(DailyOfficeSettings.remindsOnSundays)
   }
 }

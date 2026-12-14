@@ -221,4 +221,14 @@ final class TimersUtilNotificationScopeTests: XCTestCase {
     XCTAssertFalse(center.removed.contains("collect-2026-08-27-0600"))
     XCTAssertTrue(center.removed.contains("reminder-abc"))
   }
+
+  /// Morning and Evening Prayer make the same promise as the Little Hours.
+  func testCancelAllNotificationsSparesMorningAndEveningPrayer() {
+    let center = NotificationCenterMock()
+    center.pending = ["daily-2026-12-14-matins", "daily-2026-12-14-evensong", "reminder-abc"]
+
+    TimersUtil.cancelNonSessionNotifications(center: center)
+
+    XCTAssertEqual(center.removed, ["reminder-abc"])
+  }
 }

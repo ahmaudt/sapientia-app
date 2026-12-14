@@ -15,6 +15,16 @@ struct PrayerReminderRow: Equatable {
   let isEnabled: Bool
 }
 
+/// A Morning or Evening Prayer row on the reminders screen.
+struct DailyOfficeReminderRow: Equatable {
+  let office: DailyOffice
+  /// "Morning Prayer — Matins", as The Hours lists it.
+  let title: String
+  let caption: String
+  let timeLabel: String
+  let isEnabled: Bool
+}
+
 struct PrayerNoticePreview: Equatable {
   let title: String
   let body: String
@@ -43,6 +53,23 @@ enum PrayerRemindersModel {
         caption: "\(office?.hourPhrase ?? "").",
         timeLabel: LittleHoursRowModel.timeLabel(LittleHoursSettings.minutes(for: hour)),
         isEnabled: LittleHoursSettings.isEnabled(hour))
+    }
+  }
+
+  // MARK: - Morning and Evening Prayer
+
+  /// The offices the reader carries. Compline is scheduled by the same code
+  /// but has no reader, so it is not offered here.
+  static let remindableOffices: [DailyOffice] = [.matins, .evensong]
+
+  static func dailyOfficeRows() -> [DailyOfficeReminderRow] {
+    remindableOffices.map { office in
+      DailyOfficeReminderRow(
+        office: office,
+        title: office == .matins ? "Morning Prayer — Matins" : "Evening Prayer — Evensong",
+        caption: office == .matins ? "The morning office." : "The evening office.",
+        timeLabel: LittleHoursRowModel.timeLabel(DailyOfficeSettings.minutes(for: office)),
+        isEnabled: DailyOfficeSettings.isEnabled(office))
     }
   }
 
@@ -99,6 +126,7 @@ enum PrayerRemindersModel {
 struct RemindersEditor {
   var reschedule: () -> Void = { OfficeNotificationScheduler().reschedule() }
   var rescheduleCollect: () -> Void = { CollectReminderScheduler().reschedule() }
+  var rescheduleDailyOffice: () -> Void = { DailyOfficeNotificationScheduler().reschedule() }
 
   func setTime(_ minutes: Int, for hour: LittleHour) {
     LittleHoursSettings.setMinutes(minutes, for: hour)
@@ -118,6 +146,23 @@ struct RemindersEditor {
   func setRemindsDuringSession(_ value: Bool) {
     LittleHoursSettings.remindsDuringSession = value
     reschedule()
+  }
+
+  // MARK: - Morning and Evening Prayer
+
+  func setDailyOfficeEnabled(_ enabled: Bool, for office: DailyOffice) {
+    DailyOfficeSettings.setEnabled(enabled, for: office)
+    rescheduleDailyOffice()
+  }
+
+  func setDailyOfficeTime(_ minutes: Int, for office: DailyOffice) {
+    DailyOfficeSettings.setMinutes(minutes, for: office)
+    rescheduleDailyOffice()
+  }
+
+  func setDailyOfficeRemindsOnSundays(_ value: Bool) {
+    DailyOfficeSettings.remindsOnSundays = value
+    rescheduleDailyOffice()
   }
 
   // MARK: - The Collect

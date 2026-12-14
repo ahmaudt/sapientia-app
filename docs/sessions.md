@@ -2,6 +2,25 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-14 — Reminders for Morning and Evening Prayer
+
+**Built** on `feature/morning-evening-reminders` (not yet released).
+
+- Reminders now has a "Morning and Evening Prayer" section above the Little Hours: a time and a
+  switch for each office (8:45 and 17:30 by default), plus "On Sundays" once either is on.
+- `DailyOfficeNotificationScheduler` is wired in: it reschedules on launch, on returning to the
+  foreground, when a session starts or stops, and on every edit.
+- Session cleanup (`TimersUtil.preservedPrefixes`) now spares `daily-` notices. Its comment said
+  it already did; it did not.
+
+**Decided**
+
+- These reminders are **opt-in** (`DailyOfficeSettings.isEnabled` defaults to false, previously
+  true), so updating the app does not start ringing offices nobody asked for. Compline is still
+  scheduled by the same code but has no switch, so it stays off.
+- The Little Hours' Sunday switch is renamed "Little Hours on Sundays", because the offices now
+  have their own.
+
 ## 2026-12-13 — Morning and Evening Prayer, released as 1.3.0
 
 **Shipped** — `feature/morning-evening-prayer` (`cd280a5`) squashed to `develop` as `b7ab5ec`;
@@ -38,8 +57,6 @@ A running summary of coding sessions, newest first. See `AGENTS.md` for what bel
 - The bundle ends 2027-12-31; the 2028 Ordo must be added before Advent 2027.
 - The general confession and collect for grace wording is covert's; not yet checked against a
   printed DW:DO.
-- Notices for Matins and Evensong (`DailyOfficeNotificationScheduler`, `c28a0e4`) are still
-  unwired.
 
 ## 2026-12-13 — The prayer-book redesign, released as 1.2.0
 

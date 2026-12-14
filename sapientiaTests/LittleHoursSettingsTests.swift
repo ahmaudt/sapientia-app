@@ -30,7 +30,7 @@ final class LittleHoursSettingsTests: XCTestCase {
   }
 
   func testSundaysAreQuietByDefaultAndSessionsAreNot() {
-    // Screen 29: "Quiet. Matins and Evensong belong to the parish."
+    // Screen 29: "Little Hours on Sundays: Quiet. The day belongs to the parish."
     XCTAssertFalse(LittleHoursSettings.remindsOnSundays)
     // Screen 29: "The notice still comes; the office is never blocked."
     XCTAssertTrue(LittleHoursSettings.remindsDuringSession)

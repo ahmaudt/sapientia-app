@@ -15,6 +15,10 @@ struct PrayerRemindersView: View {
   @State private var authorization: UNAuthorizationStatus = .authorized
   @State private var hourBeingTimed: LittleHour?
 
+  @State private var officeRows: [DailyOfficeReminderRow] = PrayerRemindersModel.dailyOfficeRows()
+  @State private var officesOnSundays = DailyOfficeSettings.remindsOnSundays
+  @State private var officeBeingTimed: DailyOffice?
+
   @State private var collectEnabled = CollectReminderSettings.isEnabled
   @State private var collectDays = CollectReminderSettings.whichDays
   @State private var collectTimes = CollectReminderSettings.times
@@ -41,6 +45,7 @@ struct PrayerRemindersView: View {
           settingsLink
         }
 
+        dailyOfficeSection
         hoursSection
         collectSection
         conductSection
@@ -52,6 +57,12 @@ struct PrayerRemindersView: View {
       ReminderTimePicker(initialMinutes: LittleHoursSettings.minutes(for: hour)) { minutes in
         editor.setTime(minutes, for: hour)
         rows = PrayerRemindersModel.rows()
+      }
+    }
+    .sheet(item: $officeBeingTimed) { office in
+      ReminderTimePicker(initialMinutes: DailyOfficeSettings.minutes(for: office)) { minutes in
+        editor.setDailyOfficeTime(minutes, for: office)
+        officeRows = PrayerRemindersModel.dailyOfficeRows()
       }
     }
     .sheet(item: $collectSlotBeingTimed) { slot in
@@ -89,49 +100,85 @@ struct PrayerRemindersView: View {
     .buttonStyle(.plain)
   }
 
+  private var dailyOfficeSection: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      SectionHeaderLabel(title: "Morning and Evening Prayer")
+      ForEach(officeRows, id: \.office) { row in
+        officeRow(
+          title: row.title, caption: row.caption, timeLabel: row.timeLabel,
+          onTime: { officeBeingTimed = row.office },
+          isOn: Binding(
+            get: { row.isEnabled },
+            set: { newValue in
+              editor.setDailyOfficeEnabled(newValue, for: row.office)
+              officeRows = PrayerRemindersModel.dailyOfficeRows()
+            }))
+      }
+      if officeRows.contains(where: \.isEnabled) {
+        CustomToggle(
+          title: "On Sundays",
+          description: "Sunday is when these offices most belong to the parish.",
+          isOn: Binding(
+            get: { officesOnSundays },
+            set: { newValue in
+              officesOnSundays = newValue
+              editor.setDailyOfficeRemindsOnSundays(newValue)
+            })
+        )
+      }
+    }
+  }
+
   private var hoursSection: some View {
     VStack(alignment: .leading, spacing: 0) {
       SectionHeaderLabel(title: "The Little Hours")
       ForEach(rows, id: \.hour) { row in
-        HStack(alignment: .center, spacing: SapientiaTheme.space3) {
-          VStack(alignment: .leading, spacing: 2) {
-            Text(row.title)
-              .font(.sapientiaBody(17))
-              .foregroundColor(SapientiaTheme.text)
-            Text(row.caption)
-              .font(.sapientiaBody(13))
-              .foregroundColor(SapientiaTheme.muted)
-          }
-          Spacer(minLength: SapientiaTheme.space3)
-
-          Button {
-            hourBeingTimed = row.hour
-          } label: {
-            Text(row.timeLabel)
-              .font(.sapientiaHeading(20))
-              .foregroundColor(SapientiaTheme.accent700)
-          }
-          .buttonStyle(.plain)
-          .accessibilityLabel("Change the time for \(row.title)")
-
-          Toggle(
-            "",
-            isOn: Binding(
-              get: { row.isEnabled },
-              set: { newValue in
-                editor.setEnabled(newValue, for: row.hour)
-                rows = PrayerRemindersModel.rows()
-              })
-          )
-          .labelsHidden()
-          .toggleStyle(BlueprintToggleStyle())
-          .frame(width: 44)
-        }
-        .padding(.vertical, SapientiaTheme.space4)
-        .overlay(alignment: .bottom) {
-          Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
-        }
+        officeRow(
+          title: row.title, caption: row.caption, timeLabel: row.timeLabel,
+          onTime: { hourBeingTimed = row.hour },
+          isOn: Binding(
+            get: { row.isEnabled },
+            set: { newValue in
+              editor.setEnabled(newValue, for: row.hour)
+              rows = PrayerRemindersModel.rows()
+            }))
       }
+    }
+  }
+
+  /// A ruled office row: name and caption, the time to tap, and its switch.
+  private func officeRow(
+    title: String, caption: String, timeLabel: String,
+    onTime: @escaping () -> Void, isOn: Binding<Bool>
+  ) -> some View {
+    HStack(alignment: .center, spacing: SapientiaTheme.space3) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text(title)
+          .font(.sapientiaBody(17))
+          .foregroundColor(SapientiaTheme.text)
+        Text(caption)
+          .font(.sapientiaBody(13))
+          .foregroundColor(SapientiaTheme.muted)
+      }
+      Spacer(minLength: SapientiaTheme.space3)
+
+      Button(action: onTime) {
+        Text(timeLabel)
+          .font(.sapientiaHeading(20))
+          .foregroundColor(SapientiaTheme.accent700)
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Change the time for \(title)")
+
+      Toggle("", isOn: isOn)
+        .labelsHidden()
+        .toggleStyle(BlueprintToggleStyle())
+        .frame(width: 44)
+        .accessibilityLabel("Remind me of \(title)")
+    }
+    .padding(.vertical, SapientiaTheme.space4)
+    .overlay(alignment: .bottom) {
+      Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
     }
   }
 
@@ -266,8 +313,8 @@ struct PrayerRemindersView: View {
           })
       )
       CustomToggle(
-        title: "On Sundays",
-        description: "Quiet. Matins and Evensong belong to the parish.",
+        title: "Little Hours on Sundays",
+        description: "Quiet. The day belongs to the parish.",
         isOn: Binding(
           get: { remindsOnSundays },
           set: { newValue in
@@ -348,6 +395,8 @@ struct PrayerRemindersView: View {
   private func refresh() {
     refreshCollect()
     rows = PrayerRemindersModel.rows()
+    officeRows = PrayerRemindersModel.dailyOfficeRows()
+    officesOnSundays = DailyOfficeSettings.remindsOnSundays
     remindsOnSundays = LittleHoursSettings.remindsOnSundays
     remindsDuringSession = LittleHoursSettings.remindsDuringSession
     center.authorizationStatus { status in

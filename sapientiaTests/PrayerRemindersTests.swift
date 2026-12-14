@@ -131,6 +131,59 @@ final class PrayerRemindersTests: XCTestCase {
       rescheduleCount, 4, "an edit that does not reschedule does nothing until relaunch")
   }
 
+  // MARK: - Morning and Evening Prayer
+
+  func testTheScreenOffersMorningAndEveningPrayerOffByDefault() {
+    DailyOfficeSettings.reset()
+    defer { DailyOfficeSettings.reset() }
+    let rows = PrayerRemindersModel.dailyOfficeRows()
+
+    XCTAssertEqual(rows.map(\.office), [.matins, .evensong])
+    XCTAssertEqual(rows.map(\.title), ["Morning Prayer — Matins", "Evening Prayer — Evensong"])
+    XCTAssertEqual(rows.map(\.timeLabel), ["8:45", "17:30"])
+    XCTAssertEqual(rows.map(\.isEnabled), [false, false])
+  }
+
+  func testTurningOnMorningPrayerSchedulesItAndNothingElse() {
+    DailyOfficeSettings.reset()
+    defer { DailyOfficeSettings.reset() }
+    let center = RemindersCenterMock()
+    let editor = RemindersEditor(
+      reschedule: { XCTFail("the Little Hours were rescheduled") },
+      rescheduleDailyOffice: { [self] in
+        DailyOfficeNotificationScheduler(center: center, calendar: calendar)
+          .reschedule(from: thursday)
+      })
+
+    editor.setDailyOfficeEnabled(true, for: .matins)
+    editor.setDailyOfficeTime(7 * 60, for: .matins)
+
+    XCTAssertTrue(DailyOfficeSettings.isEnabled(.matins))
+    XCTAssertEqual(PrayerRemindersModel.dailyOfficeRows().first?.timeLabel, "7:00")
+    // The mock keeps every add; the last reschedule is what stays pending.
+    let matins = center.added.filter { $0.identifier.hasPrefix("daily-") }
+      .suffix(DailyOfficeNotificationScheduler.windowInDays)
+    XCTAssertEqual(matins.count, DailyOfficeNotificationScheduler.windowInDays)
+    XCTAssertTrue(matins.allSatisfy { $0.identifier.hasSuffix("-matins") })
+    XCTAssertTrue(
+      matins.allSatisfy { ($0.trigger as? UNCalendarNotificationTrigger)?.dateComponents.hour == 7 }
+    )
+  }
+
+  func testEveryMorningAndEveningPrayerEditReschedules() {
+    DailyOfficeSettings.reset()
+    defer { DailyOfficeSettings.reset() }
+    var count = 0
+    let editor = RemindersEditor(rescheduleDailyOffice: { count += 1 })
+
+    editor.setDailyOfficeEnabled(true, for: .evensong)
+    editor.setDailyOfficeTime(18 * 60, for: .evensong)
+    editor.setDailyOfficeRemindsOnSundays(false)
+
+    XCTAssertEqual(count, 3)
+    XCTAssertFalse(DailyOfficeSettings.remindsOnSundays)
+  }
+
   func testConductSwitchesPersist() {
     editor().setRemindsDuringSession(false)
     XCTAssertFalse(LittleHoursSettings.remindsDuringSession)

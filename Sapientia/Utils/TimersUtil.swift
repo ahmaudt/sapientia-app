@@ -220,9 +220,11 @@ class TimersUtil {
   ///   never blocked ("The notice still comes; the office is never blocked"),
   ///   so wiping these when a rule begins would break the promise the
   ///   reminders screen makes.
+  /// - `daily-` — Morning and Evening Prayer, under the same promise.
   private static let preservedPrefixes = [
     CollectReminderScheduler.identifierPrefix,
     OfficeNotificationScheduler.identifierPrefix,
+    DailyOfficeNotificationScheduler.identifierPrefix,
   ]
 
   /// Clear the session's own pending notifications, leaving everything in

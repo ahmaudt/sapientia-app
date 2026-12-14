@@ -63,6 +63,8 @@ final class DailyOfficeNotificationTests: XCTestCase {
     calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(identifier: "America/Edmonton")!
     DailyOfficeSettings.reset()
+    // Offices are opt-in; most tests below exercise every office turned on.
+    for office in DailyOffice.allCases { DailyOfficeSettings.setEnabled(true, for: office) }
   }
 
   override func tearDown() {
@@ -77,8 +79,15 @@ final class DailyOfficeNotificationTests: XCTestCase {
 
   // MARK: - The window
 
+  func testNothingIsScheduledUntilAnOfficeIsTurnedOn() {
+    DailyOfficeSettings.reset()
+    let center = DailyOfficeCenterMock()
+    scheduler(center).reschedule(from: monday())
+    XCTAssertTrue(center.added.isEmpty)
+  }
+
   /// Sundays remind by default here, so the full nine days carry notices.
-  func testDefaultsScheduleTwentySevenAcrossNineDays() {
+  func testEveryOfficeOnSchedulesTwentySevenAcrossNineDays() {
     let center = DailyOfficeCenterMock()
     scheduler(center).reschedule(from: monday())
     XCTAssertEqual(center.added.count, 27)

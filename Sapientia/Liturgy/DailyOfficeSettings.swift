@@ -61,13 +61,11 @@ enum DailyOfficeSettings {
     suite.set(minutes, forKey: Key.minutes(office))
   }
 
-  /// Same reasoning as `minutes(for:)`: `bool(forKey:)` reports false for an
-  /// absent key, but every office reminds until the user says otherwise.
+  /// Off until the user turns an office on from the reminders screen: these
+  /// notices are created, not imposed, so an update never starts ringing
+  /// offices nobody asked for. (Compline has no switch yet, so stays off.)
   static func isEnabled(_ office: DailyOffice) -> Bool {
-    guard let stored = suite.object(forKey: Key.enabled(office)) as? Bool else {
-      return true
-    }
-    return stored
+    (suite.object(forKey: Key.enabled(office)) as? Bool) ?? false
   }
 
   static func setEnabled(_ enabled: Bool, for office: DailyOffice) {

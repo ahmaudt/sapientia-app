@@ -1,16 +1,16 @@
 import Foundation
 import UserNotifications
 
-/// Schedules the notices for **Matins, Evensong and Compline** - the three
-/// offices the app announces but does not carry.
+/// Schedules the notices for **Matins, Evensong and Compline**, each off
+/// until turned on from the reminders screen (Compline has no switch yet).
 ///
 /// Not to be confused with `OfficeNotificationScheduler`, which covers the
 /// **Little Hours** (Terce, Sext and None). The names are close; the two
 /// differ in what they schedule and in two behaviours:
 ///
 /// - **No kept-hours skip.** A Little Hour already prayed in the app gets no
-///   notice that day. Nothing can mark these three prayed - there is no
-///   reader - so every enabled office is announced every day.
+///   notice that day. Morning and Evening Prayer record nothing at Amen, so
+///   every enabled office is announced every day.
 /// - **Sundays remind by default**, the inverse of the Little Hours. Sunday
 ///   is the day these offices most belong to the parish, which makes it the
 ///   day the call matters most.

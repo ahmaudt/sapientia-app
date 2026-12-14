@@ -189,6 +189,7 @@ extension HomeView {
     strategyManager.cleanUpGhostSchedules(context: context)
     refreshAlerts()
     CollectReminderScheduler().reschedule()
+    DailyOfficeNotificationScheduler().reschedule()
   }
 
   func refreshAlerts() {
