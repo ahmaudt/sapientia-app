@@ -4,7 +4,8 @@ A running summary of coding sessions, newest first. See `AGENTS.md` for what bel
 
 ## 2026-12-14 — Reminders for Morning and Evening Prayer
 
-**Built** on `feature/morning-evening-reminders` (not yet released).
+**Shipped** — `feature/morning-evening-reminders` squashed to `develop`; `release/1.3.1` uploaded
+1.3.1 (2) to TestFlight (delivery `e152975c-49bf-46bc-be76-7b03c80a84ed`).
 
 - Reminders now has a "Morning and Evening Prayer" section above the Little Hours: a time and a
   switch for each office (8:45 and 17:30 by default), plus "On Sundays" once either is on.
