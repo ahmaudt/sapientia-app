@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Screen 25 — the day's three hours, with the week's observance beneath.
+/// Screen 25 — the day's offices, with the week's observance beneath.
 struct TheHoursView: View {
   var day: Date = Date()
   var store: KeptHoursStore = KeptHoursStore()
@@ -42,7 +42,10 @@ struct TheHoursView: View {
     .fullScreenCover(item: $officeToPray) { office in
       DailyOfficeReaderView(
         office: office, day: day,
-        sequence: DailyOfficeSequence(calendar: calendar, liturgy: liturgy))
+        sequence: DailyOfficeSequence(calendar: calendar, liturgy: liturgy),
+        completion: OfficeCompletion(store: store)
+      )
+      .onDisappear { refreshToken += 1 }
     }
     .fullScreenCover(isPresented: $showReminders) {
       PrayerRemindersView()
@@ -56,15 +59,24 @@ struct TheHoursView: View {
 
       VStack(alignment: .leading, spacing: 0) {
         SectionHeaderLabel(title: "Morning and Evening Prayer")
-        ForEach([DailyOffice.matins, .evensong], id: \.self) { office in
-          DailyOfficeRowView(office: office) { officeToPray = office }
+        ForEach(
+          DailyOfficeRowModel.rows(on: day, now: now, store: store, calendar: calendar),
+          id: \.office
+        ) { row in
+          OfficeRowView(
+            title: row.title, caption: row.caption, state: row.state,
+            trailingLabel: row.trailingLabel
+          ) { officeToPray = row.office }
         }
       }
 
       VStack(alignment: .leading, spacing: 0) {
         SectionHeaderLabel(title: "The Little Hours")
         ForEach(rows(now: now), id: \.hour) { row in
-          LittleHourRowView(row: row) { hourToPray = row.hour }
+          OfficeRowView(
+            title: row.title, caption: row.caption, state: row.state,
+            trailingLabel: row.trailingLabel
+          ) { hourToPray = row.hour }
         }
       }
 
@@ -109,21 +121,25 @@ struct TheHoursView: View {
 
 // MARK: - One row
 
-struct LittleHourRowView: View {
-  let row: LittleHourRow
+/// A Little Hour or Morning or Evening Prayer: the same states, drawn alike.
+struct OfficeRowView: View {
+  let title: String
+  let caption: String
+  let state: LittleHourState
+  let trailingLabel: String
   let onTap: () -> Void
 
   var body: some View {
     Button(action: onTap) {
       HStack(alignment: .center, spacing: SapientiaTheme.space4) {
         VStack(alignment: .leading, spacing: 2) {
-          Text(row.title)
+          Text(title)
             .font(.sapientiaHeading(20))
             .foregroundColor(SapientiaTheme.text)
-          Text(row.caption)
+          Text(caption)
             .font(.sapientiaBody(13))
             .foregroundColor(
-              row.state == .current
+              state == .current
                 ? SapientiaTheme.accent700
                 : SapientiaTheme.muted)
         }
@@ -131,10 +147,10 @@ struct LittleHourRowView: View {
         trailing
       }
       .padding(.vertical, SapientiaTheme.space4)
-      .padding(.horizontal, row.state == .current ? SapientiaTheme.space4 : 0)
-      .background(row.state == .current ? SapientiaTheme.accent100 : Color.clear)
+      .padding(.horizontal, state == .current ? SapientiaTheme.space4 : 0)
+      .background(state == .current ? SapientiaTheme.accent100 : Color.clear)
       // The current row bleeds to the card edge, as screen 25 draws it.
-      .padding(.horizontal, row.state == .current ? -SapientiaTheme.space4 : 0)
+      .padding(.horizontal, state == .current ? -SapientiaTheme.space4 : 0)
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
@@ -145,9 +161,9 @@ struct LittleHourRowView: View {
 
   @ViewBuilder
   private var trailing: some View {
-    switch row.state {
+    switch state {
     case .kept:
-      Text(row.trailingLabel)
+      Text(trailingLabel)
         .font(.sapientiaBody(11))
         .foregroundColor(SapientiaTheme.accent800)
         .padding(.horizontal, 10)
@@ -162,53 +178,13 @@ struct LittleHourRowView: View {
         .background(SapientiaTheme.accent)
         .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
     case .upcoming:
-      Text(row.trailingLabel)
+      Text(trailingLabel)
         .font(.sapientiaBody(15))
         .foregroundColor(SapientiaTheme.text.opacity(0.45))
     case .disabled:
-      Text(row.trailingLabel)
+      Text(trailingLabel)
         .font(.sapientiaBody(15))
         .foregroundColor(SapientiaTheme.text.opacity(0.28))
-    }
-  }
-}
-
-// MARK: - Morning and Evening Prayer rows
-
-struct DailyOfficeRowView: View {
-  let office: DailyOffice
-  let onTap: () -> Void
-
-  var body: some View {
-    Button(action: onTap) {
-      HStack(alignment: .center, spacing: SapientiaTheme.space4) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text("\(DailyOfficeReaderModel.name(office)) — \(office.displayName)")
-            .font(.sapientiaHeading(20))
-            .foregroundColor(SapientiaTheme.text)
-          Text(caption)
-            .font(.sapientiaBody(13))
-            .foregroundColor(SapientiaTheme.muted)
-        }
-        Spacer(minLength: SapientiaTheme.space3)
-        Text("Read")
-          .font(.sapientiaBody(15))
-          .foregroundColor(SapientiaTheme.accent700)
-      }
-      .padding(.vertical, SapientiaTheme.space4)
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .overlay(alignment: .bottom) {
-      Rectangle().fill(SapientiaTheme.divider).frame(height: 1)
-    }
-  }
-
-  private var caption: String {
-    switch office {
-    case .matins: return "The psalms and lessons of the day, the Te Deum or its canticle, the Benedictus."
-    case .evensong: return "The psalms and lessons of the day, the Magnificat and the Nunc dimittis."
-    case .compline: return ""
     }
   }
 }

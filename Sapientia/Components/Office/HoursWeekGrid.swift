@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The observance grid on screen 25: seven columns of three cells — one row
-/// per hour, Terce, Sext, None — over a blueprint card.
+/// The observance grid on screen 25: seven columns, one row per office —
+/// Terce, Sext, None, with Matins above and Evensong below when their reminder
+/// is on or they were prayed that week — over a blueprint card.
 struct HoursWeekGrid: View {
   let week: KeptHoursWeek
 
@@ -39,7 +40,7 @@ struct HoursWeekGrid: View {
         }
         .padding(.top, SapientiaTheme.space2)
 
-        Text("Rows are Terce, Sext, None. \(week.caption)")
+        Text("Rows are \(week.rowNames.joined(separator: ", ")). \(week.caption)")
           .font(.sapientiaBody(13))
           .lineSpacing(3)
           .foregroundColor(SapientiaTheme.muted)

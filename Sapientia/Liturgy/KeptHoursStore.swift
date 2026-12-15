@@ -1,12 +1,14 @@
 import Foundation
 
-/// Which hours have been prayed, and when.
+/// Which hours have been prayed, and when: the Little Hours, and Morning and
+/// Evening Prayer.
 ///
 /// A kept hour is one small dated fact with no relations and nothing to query,
 /// so it lives in the app-group `UserDefaults` beside `PrayerSettings` rather
 /// than becoming a third SwiftData model needing a schema migration.
 ///
-/// Entries are keyed `"yyyy-MM-dd|terce"`. The date component is always the
+/// Entries are keyed `"yyyy-MM-dd|terce"` or `"yyyy-MM-dd|matins"`; the two
+/// enums' raw values never collide. The date component is always the
 /// day the office was *opened for*, supplied by the caller — never `Date()`
 /// read at write time, which would file an Amen tapped at 00:02 against the
 /// wrong day.
@@ -57,8 +59,8 @@ struct KeptHoursStore {
     dayFormatter.string(from: date)
   }
 
-  private func key(_ hour: LittleHour, on date: Date) -> String {
-    "\(dayKey(for: date))|\(hour.rawValue)"
+  private func key(_ name: String, on date: Date) -> String {
+    "\(dayKey(for: date))|\(name)"
   }
 
   private var entries: [String: String] {
@@ -68,16 +70,40 @@ struct KeptHoursStore {
   // MARK: - Reading
 
   func wasKept(_ hour: LittleHour, on date: Date) -> Bool {
-    entries[key(hour, on: date)] != nil
+    wasKept(hour.rawValue, on: date)
   }
 
   func keptAt(_ hour: LittleHour, on date: Date) -> Date? {
-    guard let stamp = entries[key(hour, on: date)] else { return nil }
-    return ISO8601DateFormatter().date(from: stamp)
+    keptAt(hour.rawValue, on: date)
   }
 
   func keptTimeLabel(_ hour: LittleHour, on date: Date) -> String? {
-    guard let kept = keptAt(hour, on: date) else { return nil }
+    keptTimeLabel(hour.rawValue, on: date)
+  }
+
+  func wasKept(_ office: DailyOffice, on date: Date) -> Bool {
+    wasKept(office.rawValue, on: date)
+  }
+
+  func keptAt(_ office: DailyOffice, on date: Date) -> Date? {
+    keptAt(office.rawValue, on: date)
+  }
+
+  func keptTimeLabel(_ office: DailyOffice, on date: Date) -> String? {
+    keptTimeLabel(office.rawValue, on: date)
+  }
+
+  private func wasKept(_ name: String, on date: Date) -> Bool {
+    entries[key(name, on: date)] != nil
+  }
+
+  private func keptAt(_ name: String, on date: Date) -> Date? {
+    guard let stamp = entries[key(name, on: date)] else { return nil }
+    return ISO8601DateFormatter().date(from: stamp)
+  }
+
+  private func keptTimeLabel(_ name: String, on date: Date) -> String? {
+    guard let kept = keptAt(name, on: date) else { return nil }
     return timeLabelFormatter.string(from: kept)
   }
 
@@ -91,8 +117,16 @@ struct KeptHoursStore {
   ///   - day: the day the office was opened for.
   ///   - time: when the Amen was actually tapped, which may be a later day.
   func record(_ hour: LittleHour, on day: Date, at time: Date) {
+    record(hour.rawValue, on: day, at: time)
+  }
+
+  func record(_ office: DailyOffice, on day: Date, at time: Date) {
+    record(office.rawValue, on: day, at: time)
+  }
+
+  private func record(_ name: String, on day: Date, at time: Date) {
     var updated = pruned(entries, relativeTo: day)
-    updated[key(hour, on: day)] = ISO8601DateFormatter().string(from: time)
+    updated[key(name, on: day)] = ISO8601DateFormatter().string(from: time)
     suite.set(updated, forKey: Self.storageKey)
   }
 

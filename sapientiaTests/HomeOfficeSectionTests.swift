@@ -40,6 +40,14 @@ final class HomeOfficeSectionTests: XCTestCase {
     HomeOfficeSectionModel.summary(on: day, now: now, store: store, calendar: calendar)
   }
 
+  /// The Morning and Evening Prayer rows Home shows.
+  private func officeRows(now: Date) -> [DailyOfficeRow] {
+    rows(now: now).compactMap { row -> DailyOfficeRow? in
+      if case .dailyOffice(let office) = row { return office }
+      return nil
+    }
+  }
+
   /// Rows reduced to what the reader sees first: the office's name.
   private func titles(now: Date) -> [String] {
     rows(now: now).map { row in
@@ -87,6 +95,36 @@ final class HomeOfficeSectionTests: XCTestCase {
     XCTAssertEqual(homeLittleHours, hoursScreen)
   }
 
+  /// The same guarantee for Morning and Evening Prayer: Home lists The Hours'
+  /// own rows for the offices whose reminder is on.
+  func testHomeOfficeRowsAreIdenticalToTheHoursScreenRows() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+    store.record(.matins, on: day, at: at(8, 51))
+
+    let now = at(18)
+    let hoursScreen = DailyOfficeRowModel.rows(
+      on: day, now: now, store: store, calendar: calendar)
+    XCTAssertEqual(officeRows(now: now), hoursScreen)
+  }
+
+  /// The reported defect: a kept office shows when it was prayed, as a kept
+  /// Little Hour does.
+  func testHomeShowsWhenMorningPrayerWasPrayed() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    store.record(.matins, on: day, at: at(8, 51))
+
+    let matins = officeRows(now: at(10)).first
+    XCTAssertEqual(matins?.state, .kept)
+    XCTAssertEqual(matins?.trailingLabel, "Prayed 8:51")
+  }
+
+  func testAnOfficeOwedNowOffersToBePrayed() {
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+    XCTAssertEqual(officeRows(now: at(17)).first?.state, .upcoming)
+    XCTAssertEqual(officeRows(now: at(18)).first?.state, .current)
+  }
+
   /// Reminders for Morning and Evening Prayer are opt-in; without them the
   /// section is the Little Hours alone, as before.
   func testMorningAndEveningPrayerAreAbsentWithoutReminders() {
@@ -125,10 +163,7 @@ final class HomeOfficeSectionTests: XCTestCase {
         "Midmorning — Terce", "Morning Prayer — Matins", "Midday — Sext",
         "Midafternoon — None",
       ])
-    XCTAssertEqual(
-      rows(now: at(7))[1],
-      .dailyOffice(
-        DailyOfficeHomeRow(office: .matins, title: "Morning Prayer — Matins", timeLabel: "10:30")))
+    XCTAssertEqual(officeRows(now: at(7)).first?.trailingLabel, "10:30")
   }
 
   /// Compline has a scheduler but no reader, so even an enabled preference
@@ -150,11 +185,12 @@ final class HomeOfficeSectionTests: XCTestCase {
     XCTAssertEqual(summary(now: at(7)), "None kept yet · Matins at 8:45")
   }
 
-  /// An hour owed now outranks an office still to come.
+  /// An hour owed now outranks an office still to come, and an office with a
+  /// reminder counts toward the day.
   func testSummaryNamesTheOfficeOwedNow() {
     DailyOfficeSettings.setEnabled(true, for: .evensong)
     store.record(.terce, on: day, at: at(9, 4))
-    XCTAssertEqual(summary(now: at(12, 30)), "One of three kept · Sext now")
+    XCTAssertEqual(summary(now: at(12, 30)), "One of four kept · Sext now")
   }
 
   func testSummaryWhenTheDayIsComplete() {
@@ -164,13 +200,16 @@ final class HomeOfficeSectionTests: XCTestCase {
     XCTAssertEqual(summary(now: at(16)), "All three hours kept.")
   }
 
-  func testSummaryWhenTheLittleHoursAreKeptAndEveningPrayerIsToCome() {
+  func testSummaryCountsEveningPrayerUntilItIsKept() {
     DailyOfficeSettings.setEnabled(true, for: .evensong)
     for hour in LittleHour.allCases {
       store.record(hour, on: day, at: at(9))
     }
-    XCTAssertEqual(summary(now: at(16)), "All three hours kept · Evensong at 17:30")
-    XCTAssertEqual(summary(now: at(18)), "All three hours kept.")
+    XCTAssertEqual(summary(now: at(16)), "Three of four kept · Evensong at 17:30")
+    XCTAssertEqual(summary(now: at(18)), "Three of four kept · Evensong now")
+
+    store.record(.evensong, on: day, at: at(18, 10))
+    XCTAssertEqual(summary(now: at(19)), "All four hours kept.")
   }
 
   func testSummaryCountsOnlyEnabledHours() {
@@ -196,8 +235,6 @@ final class HomeOfficeSectionTests: XCTestCase {
     XCTAssertEqual(summary(now: at(12)), "No hours are set.")
   }
 
-  /// With the Little Hours off there is nothing to count kept, but an office
-  /// with a reminder still has a time worth naming.
   func testSummaryWithOnlyMorningAndEveningPrayerSet() {
     for hour in LittleHour.allCases {
       LittleHoursSettings.setEnabled(false, for: hour)
@@ -205,8 +242,13 @@ final class HomeOfficeSectionTests: XCTestCase {
     DailyOfficeSettings.setEnabled(true, for: .matins)
     DailyOfficeSettings.setEnabled(true, for: .evensong)
 
-    XCTAssertEqual(summary(now: at(7)), "Matins at 8:45")
-    XCTAssertEqual(summary(now: at(12)), "Evensong at 17:30")
-    XCTAssertEqual(summary(now: at(18)), "Nothing more is due today.")
+    XCTAssertEqual(summary(now: at(7)), "None kept yet · Matins at 8:45")
+    XCTAssertEqual(summary(now: at(12)), "None kept yet · Matins now")
+
+    store.record(.matins, on: day, at: at(9))
+    XCTAssertEqual(summary(now: at(12)), "One of two kept · Evensong at 17:30")
+
+    store.record(.evensong, on: day, at: at(18))
+    XCTAssertEqual(summary(now: at(19)), "Both hours kept.")
   }
 }

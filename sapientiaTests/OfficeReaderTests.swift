@@ -126,6 +126,22 @@ final class OfficeReaderTests: XCTestCase {
     XCTAssertTrue(rescheduled, "a kept hour must cancel its own pending notice")
   }
 
+  func testAmenOnMorningPrayerRecordsItAndReschedulesItsNotices() {
+    var littleHoursRescheduled = false
+    var officesRescheduled = false
+    OfficeCompletion(
+      store: store,
+      reschedule: { littleHoursRescheduled = true },
+      rescheduleDailyOffice: { officesRescheduled = true }
+    )
+    .amen(.matins, on: friday, at: Self.makeDate(2026, 8, 7, 8, 51))
+
+    XCTAssertTrue(store.wasKept(.matins, on: friday))
+    XCTAssertEqual(store.keptTimeLabel(.matins, on: friday), "8:51")
+    XCTAssertTrue(officesRescheduled, "a kept office must cancel its own pending notice")
+    XCTAssertFalse(littleHoursRescheduled)
+  }
+
   func testLeavingWithoutAmenRecordsNothingAndReschedulesNothing() {
     var rescheduled = false
     _ = completion { rescheduled = true }

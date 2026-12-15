@@ -149,7 +149,8 @@ final class DailyOfficeNotificationTests: XCTestCase {
       .compline: (21, 0),
     ]
     for (office, time) in expected {
-      let trigger = center.request(withIdentifier: "daily-2026-08-24-\(office.rawValue)")?
+      let trigger =
+        center.request(withIdentifier: "daily-2026-08-24-\(office.rawValue)")?
         .trigger as? UNCalendarNotificationTrigger
       XCTAssertEqual(trigger?.dateComponents.hour, time.0, office.rawValue)
       XCTAssertEqual(trigger?.dateComponents.minute, time.1, office.rawValue)
@@ -197,6 +198,22 @@ final class DailyOfficeNotificationTests: XCTestCase {
   }
 
   // MARK: - Clearing
+
+  /// As for the Little Hours: an office already prayed is not announced again.
+  func testAnOfficeAlreadyPrayedIsNotAnnounced() {
+    let store = KeptHoursStore(calendar: calendar)
+    store.reset()
+    defer { store.reset() }
+    store.record(.matins, on: monday(), at: date(2026, 8, 24, 8))
+
+    let center = DailyOfficeCenterMock()
+    DailyOfficeNotificationScheduler(center: center, calendar: calendar, store: store)
+      .reschedule(from: date(2026, 8, 24, 6))
+
+    XCTAssertTrue(center.identifiers(containing: "2026-08-24-matins").isEmpty)
+    XCTAssertEqual(center.identifiers(containing: "2026-08-24-evensong").count, 1)
+    XCTAssertEqual(center.identifiers(containing: "2026-08-25-matins").count, 1)
+  }
 
   func testReschedulingClearsOnlyItsOwnPreviousNotices() {
     let center = DailyOfficeCenterMock()

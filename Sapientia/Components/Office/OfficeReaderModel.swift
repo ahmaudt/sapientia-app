@@ -158,6 +158,7 @@ enum OfficeReaderModel {
 struct OfficeCompletion {
   var store: KeptHoursStore = KeptHoursStore()
   var reschedule: () -> Void = { OfficeNotificationScheduler().reschedule() }
+  var rescheduleDailyOffice: () -> Void = { DailyOfficeNotificationScheduler().reschedule() }
 
   /// - Parameters:
   ///   - day: the day the reader was opened for, not the current date.
@@ -165,5 +166,11 @@ struct OfficeCompletion {
   func amen(_ hour: LittleHour, on day: Date, at time: Date = Date()) {
     store.record(hour, on: day, at: time)
     reschedule()
+  }
+
+  /// Morning or Evening Prayer: the same record, and its own notices.
+  func amen(_ office: DailyOffice, on day: Date, at time: Date = Date()) {
+    store.record(office, on: day, at: time)
+    rescheduleDailyOffice()
   }
 }

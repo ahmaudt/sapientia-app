@@ -14,8 +14,8 @@ import Foundation
 ///   displayed but read by no scheduler; the promise it describes is kept by
 ///   `TimersUtil.preservedPrefixes` sparing this file's identifier prefix.
 ///
-/// No derived counts either (`enabledHourCount` and friends) - those exist to
-/// feed the week grid, which these offices never enter.
+/// No derived counts either (`enabledHourCount` and friends): the week grid
+/// reads `isEnabled` and `remindsOnSundays` directly.
 enum DailyOfficeSettings {
   private static let suite = UserDefaults(
     suiteName: "group.com.artempleton.sapientia"

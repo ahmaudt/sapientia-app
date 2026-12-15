@@ -35,11 +35,13 @@ final class TheHoursViewTests: XCTestCase {
     store = KeptHoursStore(calendar: calendar)
     store.reset()
     LittleHoursSettings.reset()
+    DailyOfficeSettings.reset()
   }
 
   override func tearDown() {
     store.reset()
     LittleHoursSettings.reset()
+    DailyOfficeSettings.reset()
     store = nil
     calendar = nil
     super.tearDown()
@@ -145,5 +147,61 @@ final class TheHoursViewTests: XCTestCase {
 
     XCTAssertEqual(row(.sext, now: at(11, 59)).state, .upcoming)
     XCTAssertEqual(row(.sext, now: at(12, 0)).state, .current)
+  }
+
+  // MARK: - Morning and Evening Prayer
+
+  private func officeRows(now: Date) -> [DailyOfficeRow] {
+    DailyOfficeRowModel.rows(on: day, now: now, store: store, calendar: calendar)
+  }
+
+  private func officeRow(_ office: DailyOffice, now: Date) -> DailyOfficeRow {
+    officeRows(now: now).first { $0.office == office }!
+  }
+
+  func testMorningAndEveningPrayerAreListedInOrder() {
+    XCTAssertEqual(officeRows(now: at(7)).map(\.office), [.matins, .evensong])
+    XCTAssertEqual(
+      officeRows(now: at(7)).map(\.title),
+      ["Morning Prayer — Matins", "Evening Prayer — Evensong"])
+  }
+
+  func testAnOfficeWithoutAReminderIsListedButAsksNothing() {
+    let row = officeRow(.matins, now: at(10))
+    XCTAssertEqual(row.state, .disabled)
+    XCTAssertEqual(row.trailingLabel, "8:45")
+  }
+
+  func testAKeptOfficeShowsWhenItWasPrayed() {
+    store.record(.matins, on: day, at: at(8, 51))
+    let row = officeRow(.matins, now: at(10))
+    XCTAssertEqual(row.state, .kept)
+    XCTAssertEqual(row.trailingLabel, "Prayed 8:51")
+  }
+
+  func testAnOverdueOfficeWithAReminderIsCurrent() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+
+    XCTAssertEqual(officeRow(.matins, now: at(8)).state, .upcoming)
+    XCTAssertEqual(officeRow(.matins, now: at(9)).state, .current)
+    XCTAssertEqual(officeRow(.evensong, now: at(9)).state, .upcoming)
+  }
+
+  func testOnceMorningPrayerIsKeptEveningPrayerBecomesCurrentInItsTurn() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+    store.record(.matins, on: day, at: at(8, 50))
+
+    XCTAssertEqual(officeRow(.evensong, now: at(17)).state, .upcoming)
+    XCTAssertEqual(officeRow(.evensong, now: at(18)).state, .current)
+  }
+
+  /// The offices keep their own turn: Morning Prayer owed does not take the
+  /// place of the Little Hour owed.
+  func testAnOfficeOwedDoesNotDisplaceTheLittleHourOwed() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    XCTAssertEqual(officeRow(.matins, now: at(9, 30)).state, .current)
+    XCTAssertEqual(row(.terce, now: at(9, 30)).state, .current)
   }
 }

@@ -27,11 +27,13 @@ final class KeptHoursTests: XCTestCase {
     store = KeptHoursStore(calendar: calendar)
     store.reset()
     LittleHoursSettings.reset()
+    DailyOfficeSettings.reset()
   }
 
   override func tearDown() {
     store.reset()
     LittleHoursSettings.reset()
+    DailyOfficeSettings.reset()
     store = nil
     calendar = nil
     super.tearDown()
@@ -79,6 +81,27 @@ final class KeptHoursTests: XCTestCase {
 
     XCTAssertTrue(store.wasKept(.nones, on: officeDay))
     XCTAssertFalse(store.wasKept(.nones, on: date(2026, 8, 28)))
+  }
+
+  func testMorningPrayerIsRecordedAndReadBackLikeAnHour() {
+    let day = date(2026, 8, 7)
+    store.record(.matins, on: day, at: date(2026, 8, 7, 8, 51))
+
+    XCTAssertTrue(store.wasKept(.matins, on: day))
+    XCTAssertEqual(store.keptTimeLabel(.matins, on: day), "8:51")
+    XCTAssertFalse(store.wasKept(.evensong, on: day))
+  }
+
+  /// One store, distinct keys: keeping an office must not mark a Little Hour
+  /// kept, nor the reverse.
+  func testOfficesAndLittleHoursAreKeptIndependently() {
+    let day = date(2026, 8, 7)
+    store.record(.terce, on: day, at: day)
+    XCTAssertFalse(store.wasKept(.matins, on: day))
+
+    store.record(.evensong, on: day, at: day)
+    XCTAssertFalse(store.wasKept(.sext, on: day))
+    XCTAssertEqual(store.entryCount, 2)
   }
 
   // MARK: - Pruning
@@ -188,5 +211,59 @@ final class KeptHoursTests: XCTestCase {
     XCTAssertEqual(week.denominator, 12)
     XCTAssertEqual(week.keptCount, 12, "every required hour kept, and no more")
     XCTAssertLessThanOrEqual(week.keptCount, week.denominator)
+  }
+
+  // MARK: - Morning and Evening Prayer in the week
+
+  func testOfficesWithoutRemindersStayOutOfTheGrid() {
+    let week = aggregate(weekOf: date(2026, 8, 27))
+    XCTAssertEqual(week.rowNames, ["Terce", "Sext", "None"])
+    XCTAssertEqual(week.days[1].cells.count, 3)
+  }
+
+  func testOfficesWithRemindersJoinTheGridAndTheDenominator() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+    let week = aggregate(weekOf: date(2026, 8, 27))
+
+    XCTAssertEqual(week.rowNames, ["Matins", "Terce", "Sext", "None", "Evensong"])
+    // The Little Hours keep Sunday quiet (6 x 3); the offices remind on it (7 x 2).
+    XCTAssertEqual(week.denominator, 32)
+    XCTAssertEqual(
+      week.days[0].cells, [.notKept, .notRequired, .notRequired, .notRequired, .notKept])
+  }
+
+  func testKeptOfficesCountTowardTheWeek() {
+    DailyOfficeSettings.setEnabled(true, for: .matins)
+    let monday = date(2026, 8, 24)
+    store.record(.matins, on: monday, at: monday)
+    store.record(.terce, on: monday, at: monday)
+
+    let week = aggregate(weekOf: date(2026, 8, 27))
+    XCTAssertEqual(week.days[1].cells, [.kept, .kept, .notKept, .notKept])
+    XCTAssertEqual(week.keptCount, 2)
+    XCTAssertEqual(week.denominator, 25, "18 Little Hours + 7 Matins")
+  }
+
+  func testAnOfficeQuietOnSundaysIsNotOwedThatDay() {
+    DailyOfficeSettings.setEnabled(true, for: .evensong)
+    DailyOfficeSettings.remindsOnSundays = false
+    let week = aggregate(weekOf: date(2026, 8, 27))
+
+    XCTAssertEqual(week.denominator, 24, "18 Little Hours + 6 Evensong")
+    XCTAssertEqual(week.days[0].cells.last, .notRequired)
+  }
+
+  /// As with a Little Hour kept on a quiet Sunday: shown, but outside the ratio.
+  func testAnOfficePrayedWithoutAReminderShowsButIsNotOwed() {
+    let tuesday = date(2026, 8, 25)
+    store.record(.evensong, on: tuesday, at: tuesday)
+
+    let week = aggregate(weekOf: date(2026, 8, 27))
+    XCTAssertEqual(week.rowNames, ["Terce", "Sext", "None", "Evensong"])
+    XCTAssertEqual(week.days[2].cells.last, .kept)
+    XCTAssertEqual(week.days[3].cells.last, .notRequired)
+    XCTAssertEqual(week.keptCount, 0)
+    XCTAssertEqual(week.denominator, 18)
   }
 }

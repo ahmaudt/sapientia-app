@@ -2,6 +2,37 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-15 — Morning and Evening Prayer kept like the Little Hours
+
+**Shipped** — `fix/daily-office-completion-tracking` squashed to `develop`; released as 1.3.3.
+
+- Amen in Morning or Evening Prayer now records the office in `KeptHoursStore` (new `DailyOffice`
+  overloads, same dictionary). Home and The Hours show "Prayed 8:51", "Pray" when owed, the time
+  when still to come, and dimmed when the reminder is off (The Hours only; Home still lists them
+  only with a reminder). The Home summary counts them.
+- A kept office's notification is skipped that day, as for the Little Hours.
+- The week grid gains a Matins row above and an Evensong row below, when the reminder is on or
+  the office was prayed that week. Each office follows its own Sunday setting; the denominator now
+  counts owed cells.
+- `LittleHourRowView` and `DailyOfficeRowView` became one `OfficeRowView`.
+
+**Decided**
+
+- "Owed now" is judged separately for each family. An unprayed Matins (perhaps said at the parish)
+  must never take the "Pray" button away from the Little Hour owed.
+- No computer use and no simulator screenshots: the user has sensitive data on this machine and
+  checks the UI by hand.
+
+**Open**
+
+- Xcode updated to 27.3 without its first-launch components (`CoreSimulator is out of date`), so
+  no simulator ran until the user ran `sudo xcodebuild -runFirstLaunch` in their own Terminal
+  (`!` in the session cannot prompt for a password). Then `make test`: 356 passed, 0 failed.
+- The app itself has not been exercised on a device or simulator by the agent; the user is
+  checking it by hand from the TestFlight build.
+- Stale comment in `OfficeNotificationScheduler` (lines 17-22) still says Matins and Evensong have
+  nothing to open.
+
 ## 2026-12-14 — Home shows Morning and Evening Prayer
 
 **Shipped** — `feature/home-daily-office` squashed to `develop` (`39a4547`); `release/1.3.2`

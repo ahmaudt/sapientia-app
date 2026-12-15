@@ -1,14 +1,15 @@
 import Foundation
 
-// The three offices Sapientia announces but does not carry.
+// The three offices Sapientia announces: Matins, Evensong and Compline.
 //
-// Matins, Evensong and Compline are prayed at the parish or from a physical
-// copy of Divine Worship: Daily Office. None of their text ships here - this
-// type exists so a notice can name them and a preference can time them.
+// Morning and Evening Prayer also have a reader (`DailyOfficeReaderView`);
+// Compline is announced only, to be prayed from a physical copy of Divine
+// Worship: Daily Office.
 //
-// Deliberately separate from `LittleHour`. That enum feeds `KeptHoursStore`,
-// the week grid's denominator and the office reader; these offices enter none
-// of it, and adding cases there would have dragged all three in.
+// Deliberately separate from `LittleHour`, whose cases drive the Little Hours'
+// reader, dataset and reminders. Morning and Evening Prayer are kept in the
+// same `KeptHoursStore` and week grid through their own overloads; adding
+// cases to `LittleHour` would have dragged Compline, which has no reader, in.
 
 /// One of the three offices announced by notice alone.
 ///

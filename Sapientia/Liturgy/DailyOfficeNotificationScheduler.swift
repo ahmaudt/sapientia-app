@@ -6,14 +6,12 @@ import UserNotifications
 ///
 /// Not to be confused with `OfficeNotificationScheduler`, which covers the
 /// **Little Hours** (Terce, Sext and None). The names are close; the two
-/// differ in what they schedule and in two behaviours:
+/// differ in what they schedule and in one behaviour: **Sundays remind by
+/// default**, the inverse of the Little Hours. Sunday is the day these offices
+/// most belong to the parish, which makes it the day the call matters most.
 ///
-/// - **No kept-hours skip.** A Little Hour already prayed in the app gets no
-///   notice that day. Morning and Evening Prayer record nothing at Amen, so
-///   every enabled office is announced every day.
-/// - **Sundays remind by default**, the inverse of the Little Hours. Sunday
-///   is the day these offices most belong to the parish, which makes it the
-///   day the call matters most.
+/// Like the Little Hours, an office already prayed in the app gets no notice
+/// that day.
 ///
 /// The body names the day rather than repeating fixed copy, which is why this
 /// is a rolling window of one-shot triggers rather than three repeating ones:
@@ -33,6 +31,7 @@ struct DailyOfficeNotificationScheduler {
   var center: UserNotificationCentering = SystemNotificationCenter()
   var calendar: Calendar = .current
   var liturgy: OrdinariateCalendar = OrdinariateCalendar()
+  var store: KeptHoursStore = KeptHoursStore()
 
   func reschedule(from startDate: Date = Date()) {
     center.pendingRequestIdentifiers { identifiers in
@@ -56,6 +55,8 @@ struct DailyOfficeNotificationScheduler {
 
     for office in DailyOffice.allCases {
       guard DailyOfficeSettings.isEnabled(office) else { continue }
+      // As for the Little Hours: an office already prayed is not announced.
+      guard !store.wasKept(office, on: day) else { continue }
       guard let request = request(for: office, on: day) else { continue }
       center.add(request)
     }

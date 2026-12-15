@@ -3,13 +3,14 @@ import SwiftUI
 /// Morning or Evening Prayer, page by page, in the same chrome as the Little
 /// Hours.
 ///
-/// Nothing is recorded at Amen: these offices stay out of the kept-hours
-/// store and its week grid, whose eighteen-hour denominator counts the Little
-/// Hours alone.
+/// Amen records the office as kept, exactly as the Little Hours' reader does.
 struct DailyOfficeReaderView: View {
   let office: DailyOffice
+  /// The day the office is being prayed for. Recorded against this, never
+  /// against `Date()` at Amen time.
   var day: Date = Date()
   var sequence: DailyOfficeSequence = DailyOfficeSequence()
+  var completion: OfficeCompletion = OfficeCompletion()
 
   @Environment(\.dismiss) private var dismiss
   @State private var pageIndex = 0
@@ -38,7 +39,7 @@ struct DailyOfficeReaderView: View {
           }
           // A new page starts at its beginning.
           .id(pageIndex)
-          OfficeReaderFooter(page: chrome, onAdvance: advance, onFinish: { dismiss() })
+          OfficeReaderFooter(page: chrome, onAdvance: advance, onFinish: finish)
         }
       } else {
         OfficeUnavailableView(
@@ -63,6 +64,11 @@ struct DailyOfficeReaderView: View {
     withAnimation(.easeInOut(duration: 0.18)) {
       pageIndex += 1
     }
+  }
+
+  private func finish() {
+    completion.amen(office, on: day, at: Date())
+    dismiss()
   }
 }
 
