@@ -4,7 +4,8 @@ A running summary of coding sessions, newest first. See `AGENTS.md` for what bel
 
 ## 2026-12-15 — Morning and Evening Prayer kept like the Little Hours
 
-**Shipped** — `fix/daily-office-completion-tracking` squashed to `develop`; released as 1.3.3.
+**Shipped** — `fix/daily-office-completion-tracking` squashed to `develop` (`502187e`);
+`release/1.3.3` uploaded 1.3.3 (2) to TestFlight (delivery `587a5263-4140-421f-89d7-b0de9f4a5e6d`).
 
 - Amen in Morning or Evening Prayer now records the office in `KeptHoursStore` (new `DailyOffice`
   overloads, same dictionary). Home and The Hours show "Prayed 8:51", "Pray" when owed, the time
