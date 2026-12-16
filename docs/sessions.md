@@ -4,7 +4,9 @@ A running summary of coding sessions, newest first. See `AGENTS.md` for what bel
 
 ## 2026-12-16 — The office reader can turn back a page
 
-**Built** on `fix/office-reader-back-navigation` (from `develop`).
+**Shipped** — `fix/office-reader-back-navigation` squashed to `develop` (`a35520f`);
+`release/1.3.4` uploaded 1.3.4 (2) to TestFlight (delivery `45efb3ff-0ba9-4502-8669-1676c1208a16`).
+The user's long-pending `.gitignore` line (`.worktrees/`) committed separately (`6d09b87`).
 
 - Every page of the office but the first now has a chevron at the left of the footer, beside
   Continue or Amen, that turns back one page. It lives in the shared `OfficeReaderFooter`, so
