@@ -104,6 +104,19 @@ final class OfficeReaderTests: XCTestCase {
     XCTAssertTrue(last.isFinal)
   }
 
+  func testEveryPageButTheFirstCanGoBack() {
+    // Terce: the opening cannot go back; every later page can, the Amen page
+    // included, so a psalm can be said again before finishing.
+    let terce = sequence.pages(for: .terce, on: friday)
+    XCTAssertFalse(model(.terce, at: 0).canGoBack)
+    for index in 1..<terce.count {
+      XCTAssertTrue(model(.terce, at: index).canGoBack, "page \(index)")
+    }
+    // Sext begins with its devotion, so the devotion is the page with no way back.
+    XCTAssertFalse(model(.sext, at: 0).canGoBack)
+    XCTAssertTrue(model(.sext, at: 1).canGoBack)
+  }
+
   func testSextIsSixPagesAndStillEndsInAmen() {
     let pages = sequence.pages(for: .sext, on: friday)
     XCTAssertEqual(pages.count, 6)

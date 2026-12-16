@@ -1,8 +1,8 @@
 import SwiftUI
 
 // The reader's chrome, shared by the Little Hours and by Morning and Evening
-// Prayer: the hour in rubric and the day above, a hairline, and Continue or
-// Amen below.
+// Prayer: the hour in rubric and the day above, a hairline, and below it a way
+// back to the previous page beside Continue or Amen.
 
 struct OfficeReaderHeader: View {
   let leading: String
@@ -51,6 +51,7 @@ struct OfficeReaderHeader: View {
 
 struct OfficeReaderFooter: View {
   let page: OfficeReaderPage
+  let onBack: () -> Void
   let onAdvance: () -> Void
   let onFinish: () -> Void
 
@@ -61,12 +62,16 @@ struct OfficeReaderFooter: View {
         .frame(height: 1)
 
       if page.isFinal {
-        Button("Amen", action: onFinish)
-          .buttonStyle(BlueprintPrimaryButtonStyle())
-          .padding(.horizontal, SapientiaTheme.space8)
-          .padding(.top, SapientiaTheme.space2)
+        HStack(alignment: .center, spacing: SapientiaTheme.space4) {
+          backButton
+          Button("Amen", action: onFinish)
+            .buttonStyle(BlueprintPrimaryButtonStyle())
+        }
+        .padding(.horizontal, SapientiaTheme.space8)
+        .padding(.top, SapientiaTheme.space2)
       } else {
         HStack(alignment: .center, spacing: SapientiaTheme.space4) {
+          backButton
           if let note = page.footerNote {
             Text(note)
               .font(.sapientiaItalic(14))
@@ -80,6 +85,22 @@ struct OfficeReaderFooter: View {
       }
     }
     .padding(.bottom, SapientiaTheme.space6)
+  }
+
+  /// The designs give only Continue, so a page once turned could not be read
+  /// again. A chevron, flush with the text above it, turns back one page.
+  @ViewBuilder private var backButton: some View {
+    if page.canGoBack {
+      Button(action: onBack) {
+        Image(systemName: "chevron.left")
+          .font(.system(size: 17, weight: .regular))
+          .foregroundColor(SapientiaTheme.text)
+          .frame(width: 44, height: 44, alignment: .leading)
+          .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Previous page")
+    }
   }
 }
 

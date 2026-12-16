@@ -15,6 +15,8 @@ struct OfficeReaderPage: Equatable {
   /// "Continue" on every page but the last, which is "Amen".
   let actionLabel: String
   let isFinal: Bool
+  /// Every page but the first can turn back to the one before it.
+  let canGoBack: Bool
 }
 
 /// One block of the final page. Enumerated so tests can assert the *order*
@@ -48,6 +50,7 @@ enum OfficeReaderModel {
   ) -> OfficeReaderPage {
     let day = liturgy.day(for: date)
     let isFinal = index == total - 1
+    let canGoBack = index > 0
     let leading = hourName(hour, liturgy: liturgy)
 
     switch page {
@@ -57,7 +60,8 @@ enum OfficeReaderModel {
         headerTrailing: devotion.title,
         footerNote: "Said before the Office.",
         actionLabel: "Continue",
-        isFinal: false)
+        isFinal: false,
+        canGoBack: canGoBack)
 
     case .opening:
       return OfficeReaderPage(
@@ -65,7 +69,8 @@ enum OfficeReaderModel {
         headerTrailing: day.dayName,
         footerNote: "\(index + 1) of \(total) · the Psalms follow",
         actionLabel: "Continue",
-        isFinal: false)
+        isFinal: false,
+        canGoBack: canGoBack)
 
     case .psalm(_, let position, let count, _):
       return OfficeReaderPage(
@@ -73,7 +78,8 @@ enum OfficeReaderModel {
         headerTrailing: "Psalm \(position) of \(count)",
         footerNote: "The pause is at the asterisk.",
         actionLabel: "Continue",
-        isFinal: false)
+        isFinal: false,
+        canGoBack: canGoBack)
 
     case .chapterAndCollect:
       return OfficeReaderPage(
@@ -83,7 +89,8 @@ enum OfficeReaderModel {
         // footer carries no separate note.
         footerNote: nil,
         actionLabel: "Amen",
-        isFinal: isFinal)
+        isFinal: isFinal,
+        canGoBack: canGoBack)
     }
   }
 

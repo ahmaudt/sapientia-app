@@ -230,6 +230,18 @@ final class DailyOfficeSequenceTests: XCTestCase {
     XCTAssertEqual(chrome.first?.headerLeading, "Evensong")
   }
 
+  func testEveryPageButTheFirstCanGoBack() {
+    let pages = sequence(Self.book()).pages(for: .evensong, on: Self.saturday)
+    let chrome = pages.indices.map {
+      DailyOfficeReaderModel.describe(pages[$0], at: $0, of: pages.count, office: .evensong)
+    }
+    XCTAssertGreaterThan(chrome.count, 2)
+    XCTAssertFalse(chrome.first!.canGoBack)
+    XCTAssertEqual(chrome.dropFirst().filter { !$0.canGoBack }.count, 0)
+    // Including the Amen page.
+    XCTAssertTrue(chrome.last!.canGoBack)
+  }
+
   func testVerseNumbersAreFoundButWordsAreNot() {
     // Rendering is a Text; assert the parse it relies on instead.
     let matches = "1 O LORD, sure. 2 For thou hast. 7–8 Therefore".matches(

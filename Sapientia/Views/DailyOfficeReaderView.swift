@@ -39,7 +39,7 @@ struct DailyOfficeReaderView: View {
           }
           // A new page starts at its beginning.
           .id(pageIndex)
-          OfficeReaderFooter(page: chrome, onAdvance: advance, onFinish: finish)
+          OfficeReaderFooter(page: chrome, onBack: goBack, onAdvance: advance, onFinish: finish)
         }
       } else {
         OfficeUnavailableView(
@@ -63,6 +63,13 @@ struct DailyOfficeReaderView: View {
     guard pageIndex < pages.count - 1 else { return }
     withAnimation(.easeInOut(duration: 0.18)) {
       pageIndex += 1
+    }
+  }
+
+  private func goBack() {
+    guard pageIndex > 0 else { return }
+    withAnimation(.easeInOut(duration: 0.18)) {
+      pageIndex -= 1
     }
   }
 
@@ -109,7 +116,8 @@ enum DailyOfficeReaderModel {
       headerTrailing: trailing,
       footerNote: isFinal ? nil : note,
       actionLabel: "Continue",
-      isFinal: isFinal)
+      isFinal: isFinal,
+      canGoBack: index > 0)
   }
 
   static func unavailableDetail(sequence: DailyOfficeSequence, on day: Date) -> String {

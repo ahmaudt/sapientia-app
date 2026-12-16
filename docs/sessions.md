@@ -2,6 +2,29 @@
 
 A running summary of coding sessions, newest first. See `AGENTS.md` for what belongs in an entry.
 
+## 2026-12-16 — The office reader can turn back a page
+
+**Built** on `fix/office-reader-back-navigation` (from `develop`).
+
+- Every page of the office but the first now has a chevron at the left of the footer, beside
+  Continue or Amen, that turns back one page. It lives in the shared `OfficeReaderFooter`, so
+  the Little Hours and Morning and Evening Prayer both have it. `OfficeReaderPage.canGoBack`
+  carries the rule, tested for Terce, Sext (whose devotion is the first page) and Evensong.
+
+**Decided**
+
+- Not a regression: the reader designs and the Little Hours plan gave only Continue, so a page,
+  once turned, could never be read again.
+- A plain chevron rather than an outlined "Back" button: it sits beside the full-width Amen
+  without a mismatched height and adds little to a footer whose progress note already wraps on
+  narrow phones.
+
+**Open**
+
+- Unit suite green (358 passed). The reader itself was not exercised by the agent: no screen
+  access, and an in-process accessibility probe found no tree without VoiceOver running. The
+  user checks the chevron by hand.
+
 ## 2026-12-15 — Morning and Evening Prayer kept like the Little Hours
 
 **Shipped** — `fix/daily-office-completion-tracking` squashed to `develop` (`502187e`);

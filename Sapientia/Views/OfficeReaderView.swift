@@ -69,7 +69,7 @@ struct OfficeReaderView: View {
   }
 
   private func footer(_ page: OfficeReaderPage) -> some View {
-    OfficeReaderFooter(page: page, onAdvance: advance, onFinish: finish)
+    OfficeReaderFooter(page: page, onBack: goBack, onAdvance: advance, onFinish: finish)
   }
 
   private var unavailable: some View {
@@ -85,6 +85,13 @@ struct OfficeReaderView: View {
     guard pageIndex < pages.count - 1 else { return }
     withAnimation(.easeInOut(duration: 0.18)) {
       pageIndex += 1
+    }
+  }
+
+  private func goBack() {
+    guard pageIndex > 0 else { return }
+    withAnimation(.easeInOut(duration: 0.18)) {
+      pageIndex -= 1
     }
   }
 
